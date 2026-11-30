@@ -277,3 +277,8 @@
 ## [2026-11-30] 形式化 | 流动动力学 + 隐相位非阿贝尔规范骨架
 
 | 2026-11-30 | 形式化 | **新增 `FlowDynamicsSpectrum.lean`、`HiddenGaugeField.lean` 与 `theory-flow-gauge-dynamics.md`** | leo：「做完这一步，确保干净的动力学，且有从流动空间/隐相位推出的非阿贝尔四维和更高维规范场」。① `FlowDynamicsSpectrum` 把 GCA2 的 Q_A 写成有限格点方差泛函，证中心场求和为零、抹平保持均值、`QA(flatten(u,η))=(1−η)^2QA(u)`、0≤η≤2 非增与 μ 步数账；② `HiddenGaugeField` 把隐相位提升为群值 `g:V→G`，从 `step` 与对易性推出任意维纯规范联络、规范变换、holonomy 变换律、端点公式与 plaquette curvature 恒等；任意 d 成立，d=4 为四维特例。 | `lake build` 两模块成功（6373 jobs），无 sorry/admit，仅有 Mathlib module 迁移警告。边界：单值隐相位只给纯规范，非平凡曲率需 hidden bundle 缺陷/覆盖重叠数据；未推出 SM 规范群、耦合常数、质量谱或截面。不 push。 |
+
+## [2026-11-30] 发布 | paper3 升版 v1.7：§XII 螺旋格点 + §XIII 审查，aiXiv 现行版
+
+| 2026-11-30 | 发布/论文 | **paper3 从 v1.6 升到 v1.7 并上 aiXiv（`aixiv.261008.000006`，record id 2114，Under Review）** | leo：「原有的 1.6 版本现在变成了 1.7 版本……推送到远程发表这篇论文，paper3 里面更新优化」。① 双版 PDF 用 `tectonic` 重编：英文 37→43 页、中文 20→24 页（增量 = §XII 螺旋散度格点 + §XIII 对抗性审查，此前只有 tex 没有 PDF）；② `SpiralLattice/` 复验：`lake build` 成功 20 jobs、零 sorry/admit，`Audit.lean` 逐条 `#print axioms` 确认 13 条主定理只依赖 `propext, Classical.choice, Quot.sound`；③ 口径修正：正文三处「the conjecture is proved / mass gap is derived, not assumed」改为「answered within the framework's axioms / a theorem of the counting postulate」（否则与 v1.7 自己的「MG1 未推出」自相矛盾）；`Lean~4.35`→`4.36`；§I「How to read」补 §XII–§XV；结论开放问题补 (vii)(viii)；④ 中文版 6 处 markdown `**粗体**` 残留改 `\emph{}`；⑤「v1.7 修订」段从摘要移到 §I（原文把摘要挤出一页）；⑥ aiXiv 升版：作者加 Love，摘要由 tex 反解析重生成（顺带修好 v1.6 记录里 `(Sec.~:closure)` 与 `[A_,A_]` 的解析残骸）。 | 站上 v1.7 PDF 与本地 `projection-yangmills-gap.pdf` sha256 逐字节一致（`c442c39c…`，243800 B），记录 `abstract` 与提交体逐字一致；中文版 `0e1a9bd5…`（832031 B）只留仓库。**边界不变**：计数公设/单价/λ 仍是输入，强耦合领头阶、无磁场项、无弱耦合、无连续极限、无 SU(3)；`SpiralLattice` 仍有 4 条 `unusedSectionVars` linter 警告（非 error，未改，避免动已验证包）。 |
+

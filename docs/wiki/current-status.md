@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-11-30 session：paper3 升版 v1.7 发布（aiXiv 现行版）
+
+- paper3 双版 PDF 重编（tectonic，0 error / 0 缺字形）：英文 43 页、中文 24 页，增量即 §XII（螺旋散度格点的弦定理、间隙定理、色进动）与 §XIII（对抗性审查）。
+- 口径修正三处：正文「the conjecture is proved」→「answered within the framework's axioms」；「mass gap is derived, not assumed」→「a theorem of the counting postulate」；`Lean~4.35`→`4.36`。中文版 6 处 markdown 粗体残留改 `\emph{}`；「v1.7 修订」段从摘要移入 §I。
+- 结论开放问题补 (vii) 计数律按 `m²=NM₀²` 推出或改用线性律、(viii) 磁场项与弱耦合。
+- 发布：aiXiv `aixiv.261008.000006` → **v1.7**（record id 2114，Under Review，authors = Yuanjie Liu / Love）；站上 PDF sha256 `c442c39c…`（243800 B）与本地逐字节一致，abstract 与提交体一致。
+- `SpiralLattice/` 复验：`lake build` 20 jobs 成功、零 sorry，13 条主定理 axiom 只含 `propext / Classical.choice / Quot.sound`；仍有 4 条 `unusedSectionVars` linter 警告（非 error，未动）。
+- 诚实边界不变：计数公设、`M₀`、`λ` 仍是输入；强耦合领头阶、无磁场项、无弱耦合、无连续极限、无 SU(3)；`m∝N` 与 `m²=NM₀²` 不可同真，阶梯不在定理之列。
+
 ## ★ 2026-11-30 session：流动动力学 + 隐相位非阿贝尔规范骨架
 
 - 新增 `ProjectionPhysics/Explorations/FlowDynamicsSpectrum.lean`：有限格点 Q_A 方差泛函与抹平动力学；证 `QA(flatten(u,η))=(1−η)^2 QA(u)`、`QA` 非增条件与 μ 步数账 `1−μ_n=(1−η)^n(1−μ0)`。

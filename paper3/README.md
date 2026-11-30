@@ -21,7 +21,8 @@
 - **新增 §13 对预言的对抗性审查**：对照 Athenodorou–Teper 2020 连续极限胶球比值——阶梯 χ² = 19.6（5 个比值，p ≈ 0.002），15.7% 的随机谱拟合得一样好；强耦合领头阶 2⁺⁺/0⁺⁺ 简并偏离 45σ；物理格点 + 强耦合与 LHAASO 洛伦兹界相差 ~10¹¹·⁵；字面的「螺旋 = 正负电荷」会禁闭电子；夸克/轻子无预言。
 - **口径更正**：定理给出 m ∝ N 而非 m² ∝ N，公设 MG1 未被推出；摘要追加 v1.7 段，§Honest assessment 开头加修订说明。
 - 参考文献新增：Wilson 1974、Kogut–Susskind 1975、Osterwalder–Seiler 1978、Guth 1980、Fröhlich–Spencer 1982、Münster 1981、Athenodorou–Teper 2020、LHAASO 2024、Wong 1970。
-- **PDF 未重编**：本次修改在沙盒中用 revtex/ctex 预览替身验证可编译（0 error、0 未定义引用），正式 PDF 需在本地运行 `tectonic` 重新生成。
+- **PDF 已重编（2026-11-30）**：`tectonic` 双版零 error、零缺字形（`Missing character` 计数 0）；英文 37→43 页、中文 20→24 页，增量即 §XII–§XIII。同时把「v1.7 修订」段从摘要移到 §I（原放摘要会把摘要挤出一页）。
+- **v1.7 收尾口径修正（2026-11-30）**：正文三处仍写「the conjecture is proved」/「mass gap is derived, not assumed」，与 v1.7 自己的结论（计数公设未推出）冲突——改为「answered within the framework's axioms」「a theorem of the counting postulate」；`Lean~4.35` → `4.36`（toolchain 实际 v4.36.0）；§I「How to read」补 §XII–§XV；结论开放问题补 (vii) 计数律按 m²=NM₀² 推出或改用线性律、(viii) 磁场项与弱耦合。中文版另有 6 处 markdown `**粗体**` 残留，已改 `\emph{}`。
 
 ## 编译
 
@@ -32,7 +33,7 @@ cd paper3 && tectonic projection-yangmills-gap-zh.tex
 
 ## 结构
 
-13 节：1 Introduction → 2 Postulates（流动空间 / 质量=条数 / 电荷=散度 / 四力=莱布尼茨分解，每条带 Reading）→ 3 Mass gap from discreteness（MG1–MG4）→ 4 Self-interaction（YM1–YM3b）→ 5 Lattice Yang–Mills（CA3–CA6）→ 6 Continuum is intrinsic（采样非极限）→ 7 Continuum-limit mechanism（CA8–CA10）→ 8 Strict estimates（L1–L3）→ 9 The assembled chain（CA7/CA10）→ 10 Relation to the Yang–Mills problem as posed → **11 The count comes from the field（2026-11-01 新增）** → 12 Honest assessment → 13 Conclusion + 开放问题清单。
+15 节：1 Introduction → 2 Postulates（流动空间 / 质量=条数 / 电荷=散度 / 四力=莱布尼茨分解，每条带 Reading）→ 3 Mass gap from discreteness（MG1–MG4）→ 4 Self-interaction（YM1–YM3b）→ 5 Lattice Yang–Mills（CA3–CA6）→ 6 Continuum is intrinsic（采样非极限）→ 7 Continuum-limit mechanism（CA8–CA10）→ 8 Strict estimates（L1–L3）→ 9 The assembled chain（CA7/CA10）→ 10 Relation to the Yang–Mills problem as posed → **11 The count comes from the field（2026-11-01 新增）** → **12 The spiral-divergence lattice（v1.7 新增，SpiralLattice）** → **13 Adversarial audit（v1.7 新增）** → 14 Honest assessment → 15 Conclusion + 开放问题清单（v1.7 补 vii/viii）。
 
 16 定理 + 5 公设，每条定理前有直觉段、后有 Reading 解读段；具体数字（YM1 λ=½ n=10 → (½)²⁰≈10⁻⁶、L1 常数 6=2×3、MG4 整数胶球）钉住抽象结果。格言：英文版 Thales「Water is the origin of all things.」/ 中文版《道德经》「有物混成，先天地生。」（老子 第二十五章）。
 
@@ -71,10 +72,11 @@ cd paper3 && tectonic projection-yangmills-gap-zh.tex
 
 ## 状态
 
-**已发布**：aiXiv **`aixiv.261008.000006`**（2026-10-16 首次上线，现行 **v1.5**）。中文版留仓库。
+**已发布**：aiXiv **`aixiv.261008.000006`**（2026-10-16 首次上线，现行 **v1.7**，record id 2114，2026-11-30 升版）。中文版留仓库。
 标题以记录为准：《Counting, Not Confinement: The Yang–Mills Conjecture in the Flowing-Space Gauge Theory》。
 
-- **v1.6（submission 1729，2026-11-03）＝ 现行版**：公式链六处补齐（N 可达规则 + 不可达集 / CA3-CA4 降为定义 / 链条等号改 ⇒ 并标 identification / ⊔ 误用改 m²(N)=0 或 ≥M₀² / M₀ 状态与 ±10・±21 MeV 误差 / 结论口径改「answered within the framework, not solved in its standard formulation」）
+- **v1.7（2026-11-30，record id 2114，status Under Review）＝ 现行版**：§XII 螺旋散度格点（弦定理 / 间隙定理 / 色进动）+ §XIII 对抗性审查 + 口径更正（m ∝ N，MG1 未推出）；作者加 Love。站上 PDF 与本地 `projection-yangmills-gap.pdf` sha256 逐字节一致（`c442c39c…`，243800 B）；中文 PDF `0e1a9bd5…`（832031 B，24 页，未上 aiXiv）。
+- v1.6（submission 1729，2026-11-03）：公式链六处补齐（N 可达规则 + 不可达集 / CA3-CA4 降为定义 / 链条等号改 ⇒ 并标 identification / ⊔ 误用改 m²(N)=0 或 ≥M₀² / M₀ 状态与 ±10・±21 MeV 误差 / 结论口径改「answered within the framework, not solved in its standard formulation」）
 - v1.5（submission 1718，2026-11-02）＝ §XI 之后的正文（ALIGN 判据那版）
 - 站上 v1.6 PDF 与本地 `projection-yangmills-gap.pdf` sha256 逐字节一致（`2ceee066…`，213976 B）
 - 口径：结论「框架内已答、标准表述未解」；前提与死线写在 §XI 与诚实评估正文里

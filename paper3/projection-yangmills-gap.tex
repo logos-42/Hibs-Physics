@@ -69,20 +69,6 @@ framework, and the proof is complete within the framework's
 axioms.  Translation of the intrinsic continuum into the standard
 Wightman axioms is posed explicitly as the open program.
 
-\emph{Revision v1.7.}  A standalone Lean package that depends only on the Lean
-core library proves, from four postulates in which every lattice site is a
-spiral divergence, a string theorem ($\sum_\ell E_\ell^2\ge\|x-y\|_1$ on
-$\mathbb{Z}^d$) and a gap theorem ($\sum_\ell E_\ell^2\in\{0,4,6,\dots\}$) at
-leading order in strong coupling, and shows that the commutator
-$[A_\mu,A_\nu]$ enters through colour precession (Sec.~\ref{sec:spiral}).
-These theorems give $m\propto N$ rather than $m^2\propto N$, so the counting
-postulate MG1 is not derived by them.  An adversarial audit against continuum
-lattice data (Sec.~\ref{sec:audit}) finds that the glueball ladder fits with
-$\chi^2=19.6$ for five ratios and cannot be distinguished from random spectra,
-that a physical lattice at strong coupling conflicts with Lorentz-invariance
-bounds by about eleven orders of magnitude, and that the framework makes no
-quark-model prediction.  The results are formal theorems about lattice
-postulates; they are not a solution of the Yang--Mills problem as posed.
 \end{abstract}
 
 \maketitle
@@ -173,7 +159,12 @@ commutator (CC8), and the partition function is a genuine Bochner
 integral bounded by the total measure of the configuration space
 (CC9), with a concrete four-dimensional group instance (CC10).  The
 position is therefore not a retreat: the framework's proof is
-complete within its own gauge theory.  What it does not do is
+complete within its own gauge theory, given its postulates.  What the
+lattice theorems of Sec.~\ref{sec:spiral} add is a check on one of
+them, and it is a negative one: at leading order in strong coupling
+they supply the integer and a gap, but the law they give is
+$m\propto N$, so they do not derive the counting postulate
+$m^2=NM_0^2$.  What the paper does not do is
 translate the framework's intrinsic continuum into the standard
 Wightman axiom system; that translation is a translation of
 languages, stated as the open program, not a gap in the framework's
@@ -182,12 +173,30 @@ program dies, are stated in Sec.~\ref{sec:honest}.  What the paper does claim is
 narrower and verifiable: the two facts named by the problem are the
 same mechanism, and every step is a machine-checked theorem.
 
+\paragraph{What v1.7 changes.}
+A standalone Lean package that depends only on the Lean core library proves,
+from four postulates in which every lattice site is a spiral divergence, a
+string theorem ($\sum_\ell E_\ell^2\ge\|x-y\|_1$ on $\mathbb{Z}^d$) and a gap
+theorem ($\sum_\ell E_\ell^2\in\{0,4,6,\dots\}$) at leading order in strong
+coupling, and shows that the commutator $[A_\mu,A_\nu]$ enters through colour
+precession (Sec.~\ref{sec:spiral}).  These theorems give $m\propto N$ rather
+than $m^2\propto N$, so the counting postulate MG1 is not derived by them.  An
+adversarial audit against continuum lattice data (Sec.~\ref{sec:audit}) finds
+that the glueball ladder fits with $\chi^2=19.6$ for five ratios and cannot be
+distinguished from random spectra, that a physical lattice at strong coupling
+conflicts with Lorentz-invariance bounds by about eleven orders of magnitude,
+and that the framework makes no quark-model prediction.  The results are formal
+theorems about lattice postulates; they are not a solution of the Yang--Mills
+problem as posed.
+
 \paragraph{How to read this paper.}
 Sections~II--IV carry the central claim (postulates; mass gap from
 discreteness; self-interaction from noncommutativity) and suffice for
 the reader who wants it.  Sections~V--VIII give the lattice mechanics
-and its strict estimates; Sec.~IX assembles the full chain;
-Secs.~X--XI assess honestly and list the open problems.  The
+and its strict estimates; Sec.~IX assembles the full chain; Sec.~X states the relation to the problem
+as posed and Sec.~XI carries the count from the field;
+Secs.~XII--XIII prove the lattice theorems of v1.7 and audit them against
+data; Secs.~XIV--XV assess honestly and list the open problems.  The
 motivation --- how the framework grew from the Riemann hypothesis ---
 is told in Sec.~II; the dialogue with existing physics is in
 Sec.~IX.
@@ -1579,7 +1588,7 @@ postulated count by theorems on a lattice.  It starts from the cleanest
 version of the divergence postulate and proves, at leading order in strong
 coupling, that two opposite divergences are joined by a flux string and that
 the lightest closed excitation is a single plaquette.  Every statement below
-is machine-checked in a standalone Lean~4.35 package, \texttt{SpiralLattice},
+is machine-checked in a standalone Lean~4.36 package, \texttt{SpiralLattice},
 that depends on the Lean core library only (no Mathlib) and builds in a few
 seconds; the axiom report of every main theorem lists only
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
@@ -1840,16 +1849,17 @@ $10^4$--$10^5\sigma$ (\texttt{MB4}) and a free price is unfalsifiable
 (Sec.~\ref{sec:closure}).
 
 \paragraph{What is proved, and the position taken.}
-The argument completed here is the proof of the classical
-Yang--Mills conjecture in its own right: the four-dimensional
-equation and the non-abelian gauge field theory.  Quantum field
+The argument completed here is the proof of the Yang--Mills
+conjecture within the framework: the four-dimensional equation and
+the non-abelian gauge field theory are the framework's own
+substrate, not imports from the standard formulation.  Quantum field
 theory, in this view, is one particular description under a special
 static assumption; the flowing-space gauge theory is the underlying
 construction from which that description is a projection.  The
 position is therefore not ``we have not proved it'' but the
-opposite: the two facts named by the conjecture are theorems of the
-four-dimensional non-abelian gauge theory of the flowing-space
-framework.  What is derived is precisely what the framework's
+opposite: the two facts named by the conjecture are theorems of
+the four-dimensional non-abelian gauge field theory built on the
+flowing medium.  What is derived is precisely what the framework's
 postulates can support: the gap follows once the counting law is
 given, and the self-interaction is a theorem about sink
 noncommutativity whose identification with $[A_\mu,A_\nu]$ is
@@ -1876,8 +1886,10 @@ normalized measure (CC9) --- the interacting field is carried by the
 framework's own construction, with the non-abelian group instance
 stated as the open type-level item (CC10 instantiates the abelian
 $T^4$).
-\item \emph{The mass gap is derived, not assumed.}  The discreteness
-of the mass spectrum is a theorem of the counting postulate, the
+\item \emph{The mass gap is a theorem of the counting postulate.}  The
+discreteness of the mass spectrum follows from the counting postulate
+--- which the lattice theorems of Sec.~\ref{sec:spiral} do not derive,
+their law being $m\propto N$ and not $m^2\propto N$ --- the
 electron--photon transition is an integer jump (MG3), the interval
 $(0,M_0^2)$ is empty (MG2b), and the glueball mass squared is an
 integer (MG4).
@@ -1896,8 +1908,8 @@ system is a translation of languages, stated as the open program
 values $\lambda$, $M_0$ are inputs awaiting derivation from the flow
 dynamics; and the full Haar-product instance over the finite lattice
 is a stated program.  None of these is a gap in the framework's own
-proof: within the gauge theory of the flowing-space framework, the
-conjecture is proved.
+proof: within the framework's axioms the conjecture is answered, and
+the one axiom that still does the work of an input is named.
 
 \paragraph{Death conditions.}
 The program dies if (a)~a physical self-interaction is found that has
@@ -1975,7 +1987,11 @@ Lean~4 with zero \texttt{sorry}, and the two facts named by the conjecture
 postulates rather than being assumed; what is not supplied is the
 translation into the Wightman/Osterwalder--Schrader setting (no measure, no
 reflection positivity, no continuum limit), and one postulate --- the
-counting law --- remains an input.
+counting law --- remains an input.  Section~\ref{sec:spiral} states the price
+of that residue precisely: at leading order in strong coupling the lattice
+theorems supply the integer (as winding) and a gap $\Delta=2g^2/a$, but their
+law is $m\propto N$, so the ladder in mass squared is not among the theorems,
+and the audit of Sec.~\ref{sec:audit} accepts that verdict against the data.
 
 The open items assemble into a short list of problems in the spirit
 of Hilbert's program \cite{hilbert1900mathematische}, now as the
@@ -1996,7 +2012,12 @@ $0^{-+}$ state $X(2370)$ measured by BESIII
 \cite{morningstar1999glueball,chen2006glueball,besiii2026lightest};
 (vi)~find a physical observable for the sink noncommutativity
 $\lambda^2(v_q-v_p)$ --- the framework's candidate signature of
-self-interaction.  Each is a well-posed question that this paper
+self-interaction; (vii)~derive the counting law in the form in which it is
+used, $m^2=NM_0^2$, or replace it by the linear law that the spiral-lattice
+theorems give and re-derive the ladder from that; (viii)~include the magnetic
+(plaquette) term and the weak-coupling regime in those theorems, so that they
+can be confronted with the continuum glueball spectrum and not only with their
+own strong-coupling limit.  Each is a well-posed question that this paper
 leaves with the boundary stated rather than blurred.  The road is
 followed precisely; the mountain is climbed only a little, just
 enough to be sure it is a mountain
@@ -2009,7 +2030,7 @@ The authors declare no competing interests.
 The Lean~4 formalization and the numerical verification scripts
 supporting this paper are available in the public repositories
 \path{https://github.com/logos-42/YangMillsPhysics} and
-\path{https://github.com/logos-42/Hibs-Physics}.  The dependency-free Lean~4.35
+\path{https://github.com/logos-42/Hibs-Physics}.  The dependency-free Lean~4.36
 package of Sec.~\ref{sec:spiral} and the scripts behind Sec.~\ref{sec:audit}
 are in the directory \path{SpiralLattice/} of the latter repository.  The
 glueball data are taken from Ref.~\cite{athenodorou2020glueball}; no new
