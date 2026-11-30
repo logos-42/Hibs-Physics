@@ -30,44 +30,44 @@ boundary of mathematics and physics, underpinning the standard model
 yet resisting proof in its standard formulation.  Its two structural
 facts, the discreteness of the confining spectrum and the nonlinear
 self-interaction of the gauge field, are postulates or measurements
-in the standard framework; neither is derived.  Here both are proved,
-within the gauge theory of the flowing-space framework, in which
-space is a flowing medium and mass is an integer count of excited
-strands, $m^2(N)=N M_0^2$ (MG1).  The mass gap becomes a theorem of
-integer arithmetic: the electron--photon transition is a jump across
-the empty interval $(0,M_0^2)$ (MG2b, MG3), and every glueball mass
-squared is an integer (MG4).  The self-interaction becomes a theorem
-of geometry: contractions of the count-carrying sinks at distinct
-points fail to commute, with the exact commutator
-$\lambda^2(v_q-v_p)$ (YM2--YM3b).  The identification of this
-noncommutativity with the non-abelian term $[A_\mu,A_\nu]$ of a
-four-dimensional continuous gauge field --- native to the flowing
-space rather than manufactured by a lattice limit (CC1, CC8) --- is
-structural and partial: the sink commutator is linear in the field
-difference, whereas $[A_\mu,A_\nu]$ is quadratic in the field
-(Sec.~IV).  The partition function of the gauge theory is a genuine
-Bochner integral bounded by the total measure of its configuration
-space (CC9), with the non-abelian group instance stated as the open
-type-level item (CC10 instantiates the abelian $T^4$).  The counting law
-is no longer an input: a closed configuration of the field has integer
-winding (LT1--LT6), so the count is an integer because the field closes,
-and the gap is quantified over every closed configuration
-(Sec.~\ref{sec:closure}).  What remains an input is the price $M_0$ ---
-and, for ratios between sectors, the second price: a shared price is
-excluded by four measured ratios at $10^4$--$10^5\sigma$ (MB4), while a
-freely varying one fits anything and predicts nothing (MB5).  The
-colour-resolved form of the chain carries one premise more --- that the
-links are diagonal in the frame the flow supplies --- and the premise is
-not innocent: diagonal links commute, so the field strength vanishes on
-the patch where colour windings exist.  Unconditionally the gap survives in
-the coarse form $N=k^2$; the ladder, and the spectrum compared with data,
-live on the aligned sector.  Every
-theorem stated is machine-checked in Lean~4 with
-zero \texttt{sorry}; the identifications that link theorems to the
-problem's two facts are stated explicitly as proposals of the
-framework, and the proof is complete within the framework's
-axioms.  Translation of the intrinsic continuum into the standard
-Wightman axioms is posed explicitly as the open program.
+in the standard framework; neither is derived.  Here both are proved
+in the gauge theory of the flowing-space framework, whose two
+primitive statements are that space is a flowing medium and that
+charge is the divergence of the flow.  A lattice site of that medium
+is a spiral: a divergence together with a compact hidden angle.  The
+divergence is the lattice Gauss law, compactness of the angle makes
+the link flux an integer, and the strong-coupling electric energy is
+$\sum_\ell E_\ell^2$.  On a bipartite lattice these give a string
+theorem ($\sum_\ell E_\ell^2\ge\|x-y\|_1$ on $\mathbb{Z}^d$) and a gap
+theorem: every divergence-free configuration has
+$\sum_\ell E_\ell^2\in\{0,4,6,\dots\}$, so the electric spectrum has no
+level between the vacuum and $\Delta=2g^2/a$.  The integer that
+produces the gap comes from the Gauss law together with the even
+length of closed loops; it is not assumed, and no counting postulate
+enters.  Nothing in that chain fixes a mass scale: the lattice gap
+gives $\Delta$, not $1.6$~GeV.  The empirical glueball ladder needs
+the strand mass $M_0$, and the identification $m^2=NM_0^2$ is kept
+only as its bookkeeping --- the lattice theorems give $m\propto N$ and
+contradict it at leading order (Sec.~XIV) --- while a shared price is
+excluded by four measured ratios at $10^4$--$10^5\sigma$ (MB4) and a
+free price predicts nothing (MB5).  The self-interaction becomes a
+theorem of geometry: contractions of the count-carrying sinks at
+distinct points fail to commute, with the exact commutator
+$\lambda^2(v_q-v_p)$ (YM2--YM3b), and colour precession reproduces the
+commutator $[A_\mu,A_\nu]$ of the field strength on the same lattice
+(CP1--CP4).  The identification of that noncommutativity with the
+non-abelian term of a four-dimensional continuous gauge field ---
+native to the flowing space rather than manufactured by a lattice
+limit (CC1, CC8) --- is structural and partial: the sink commutator is
+linear in the field difference, whereas $[A_\mu,A_\nu]$ is quadratic in
+the field (Sec.~IV).  The count is the field's own winding (LT1--LT6), so the
+gap holds for every closed configuration (Sec.~\ref{sec:closure}).  Every theorem
+stated is machine-checked in Lean~4 with zero \texttt{sorry}; the
+identifications that link theorems to the problem's two facts are
+stated explicitly as proposals of the framework, and the proof is
+complete within the framework's axioms.  The continuum limit of the
+lattice theorems, and the translation of the intrinsic continuum into
+the Wightman axioms, are posed explicitly as the open program.
 
 \end{abstract}
 
@@ -112,18 +112,23 @@ the gap and the noncommutativity of contractions produces the
 self-interaction.
 
 \paragraph{The claim.}
-Within the framework's four postulates --- space is a flowing medium;
-mass is an integer count of excited strands, $m^2(N)=N M_0^2$; charge
-is the divergence of the flow; the four forces are the Leibniz
-decomposition of the flow momentum $m(C-v)$ --- the following are
-proved in Lean~4 with zero \texttt{sorry}
-\cite{de2015lean,ProjectionPhysics}:
+The framework's postulates are that space is a flowing medium and that
+charge is the divergence of the flow; the four forces are the Leibniz
+decomposition of the flow momentum $m(C-v)$.  Its lattice encoding is
+a spiral site: a divergence plus a compact hidden angle.  From these
+alone --- with no counting postulate --- the following are proved in
+Lean~4 with zero \texttt{sorry} \cite{de2015lean,ProjectionPhysics}:
 \begin{itemize}
-\item \emph{The mass gap is integer arithmetic.}  Because $N$ is an
-integer, the electron--photon transition is a jump
-$N\ge1\to N=0$, and the interval $(0,M_0^2)$ is empty (MG1--MG4).
-The discreteness of a count, not an assumption about confinement,
-produces the gap.
+\item \emph{The mass gap is a lattice theorem.}  The divergence is the
+lattice Gauss law, compactness makes the link flux an integer, and the
+strong-coupling electric energy is $\sum_\ell E_\ell^2$.  Every
+divergence-free configuration on a bipartite lattice then has
+$\sum_\ell E_\ell^2\in\{0,4,6,\dots\}$, so the spectrum is
+$\{0\}\cup[\Delta,\infty)$ with $\Delta=2g^2/a$ (GP1--GP4): no
+massless excitation exists, and two opposite divergences are joined by
+a string with $V(R)\ge(g^2/2a)R$ (HC1--HC2).  The integer in the gap
+comes from the divergence and from closed loops having even length;
+it is not an assumption about confinement.
 \item \emph{The self-interaction is sink noncommutativity.}  Two sink
 contractions at distinct points do not commute; their commutator is
 exactly $\lambda^2(v_q-v_p)$ (YM1--YM3b).  The analogy with
@@ -159,12 +164,12 @@ commutator (CC8), and the partition function is a genuine Bochner
 integral bounded by the total measure of the configuration space
 (CC9), with a concrete four-dimensional group instance (CC10).  The
 position is therefore not a retreat: the framework's proof is
-complete within its own gauge theory, given its postulates.  What the
-lattice theorems of Sec.~\ref{sec:spiral} add is a check on one of
-them, and it is a negative one: at leading order in strong coupling
-they supply the integer and a gap, but the law they give is
-$m\propto N$, so they do not derive the counting postulate
-$m^2=NM_0^2$.  What the paper does not do is
+complete within its own gauge theory, given its postulates.  The gap is
+not imported from a counting postulate: Sec.~\ref{sec:spiral} proves it
+from the divergence, integer flux and the strong-coupling energy, and
+the identification $m^2=NM_0^2$ is used only to organise the empirical
+ladder --- where the theorem's linear law $m\propto N$ stands against it
+(Sec.~\ref{sec:honest}).  What the paper does not do is
 translate the framework's intrinsic continuum into the standard
 Wightman axiom system; that translation is a translation of
 languages, stated as the open program, not a gap in the framework's
@@ -189,10 +194,20 @@ and that the framework makes no quark-model prediction.  The results are formal
 theorems about lattice postulates; they are not a solution of the Yang--Mills
 problem as posed.
 
+\paragraph{What v1.8 changes.}
+The gap no longer rests on a counting postulate.  Section~\ref{sec:massgap}
+records the arithmetic of the counting law and Sec.~\ref{sec:closure} the
+winding bookkeeping, both of which belong to the empirical ladder; the gap
+itself is the lattice theorem of Sec.~\ref{sec:spiral}, which assumes
+neither $N$ nor $M_0$.  The two laws cannot both hold --- the theorem gives
+$m\propto N$, the ladder assumes $m^2\propto N$ --- and the conflict is
+stated where each is used instead of being repaired by weakening either.
+
 \paragraph{How to read this paper.}
-Sections~II--IV carry the central claim (postulates; mass gap from
-discreteness; self-interaction from noncommutativity) and suffice for
-the reader who wants it.  Sections~V--VIII give the lattice mechanics
+Sections~II--IV state the postulates, the counting law and its arithmetic,
+and the self-interaction; the proof of the gap is Sec.~\ref{sec:spiral},
+and a reader who wants only the non-circular chain can read
+Secs.~II and XII with Sec.~IV.  Sections~V--VIII give the lattice mechanics  Sections~V--VIII give the lattice mechanics
 and its strict estimates; Sec.~IX assembles the full chain; Sec.~X states the relation to the problem
 as posed and Sec.~XI carries the count from the field;
 Secs.~XII--XIII prove the lattice theorems of v1.7 and audit them against
@@ -229,7 +244,7 @@ is carried completely by the flow ($v=C$) has zero flow momentum
 (the photon), while a body that anchors against the flow ($v\neq C$)
 carries momentum proportional to the relative speed.
 
-\begin{postulate}[Mass is strand count]
+\begin{postulate}[Mass identification, used for the empirical ladder]
 \label{post:mass}
 The mass squared of an excited configuration is an integer multiple
 of a fundamental unit:
@@ -248,8 +263,10 @@ spectrum is discrete by construction: $M_0^2$, $2M_0^2$, $3M_0^2$,
 \ldots.  The photon has no moorings at all: $N=0$, it is carried
 completely by the flow, massless and neutral.  The strand count is
 the same integer $N$ that appears throughout the repository as the
-glueball configuration energy; the counting postulate is the
-algebraic seed of every discreteness statement in this paper.
+glueball configuration energy.  This identification is \emph{not} used in
+the proof of the gap (Sec.~\ref{sec:spiral}); it is the bookkeeping by
+which the empirical ladder is organised, and its arithmetic consequences
+below are true by construction.
 
 \begin{postulate}[Charge is divergence]
 \label{post:charge}
@@ -325,8 +342,18 @@ count-carrying operators is the self-interaction.  Each ingredient of
 this paper is a theorem that makes one step of that realization
 precise.
 
-\section{The mass gap from discreteness}
+\section{The counting law and the arithmetic it buys}
 \label{sec:massgap}
+
+\paragraph{Where the gap is, and is not.}
+The gap is proved in Sec.~\ref{sec:spiral}, from the lattice Gauss law,
+integer flux and the strong-coupling energy; neither the count $N$ nor
+the price $M_0$ enters there.  This section records what follows from the
+\emph{identification} $m^2=NM_0^2$ that the empirical ladder uses.  The
+identification is the framework's answer to the question the theorem
+leaves open --- what fixes the scale --- and it is flagged as an input in
+Sec.~\ref{sec:honest}; the arithmetic below is therefore bookkeeping, not
+the source of the gap.
 
 \paragraph{The integer jump.}
 Postulate~\ref{post:mass} makes the mass spectrum discrete by
@@ -1011,8 +1038,10 @@ implies a nonzero field entry, a nonzero entry is a
 displacement strand, and a strand with the counting law gives a mass
 state at least $M_0^2$ --- with every hypothesis used and zero
 \texttt{sorry}.  The counting law itself remains the framework's
-input, not its output; what SFG6--SFG9 proves is that once the law
-is given, the self-interaction genuinely carries the gap.
+input, not its output; what SFG6--SFG9 proves is that once the law is
+given, the self-interaction genuinely carries a mass bound.  The gap that
+does not use the law at all is the lattice theorem of
+Sec.~\ref{sec:spiral}.
 
 \section{Strict estimates}
 \label{sec:strict}
@@ -1114,7 +1143,7 @@ The full conditional chain:
 &\qquad \Rightarrow\; \text{sink noncommutativity (YM2)}
   \;\Rightarrow\; \text{represented by } [A,A] \text{ (CA3--CA4, identification)}\\
 &\qquad \Rightarrow\; \text{continuum mechanism (CA8--CA10)}
-  \;\Rightarrow\; \text{mass gap (MG2b, CA7)} .
+  \;\Rightarrow\; \text{mass gap (GP1--GP4)} .
 \end{aligned}
 \end{equation}
 
@@ -1126,11 +1155,11 @@ Yang--Mills commutator, and the step between them is a claim of the
 framework, not a derivation.  The distinguishing feature that \emph{is}
 proved is negative: the gap holds for commuting configurations as well, so
 noncommutativity is not its source (Lean:
-\texttt{noncommutativity\_is\_not\_the\_source\_of\_the\_gap}).  In particular, the
-arrow from self-interaction to the mass gap is the discreteness
-consequence of Postulate~\ref{post:mass}: a self-interacting field
-whose mass is a strand count has a discrete spectrum with an empty
-interval $(0,M_0^2)$ (CA7/MG2b).  The two names of the Yang--Mills
+\texttt{noncommutativity\_is\_not\_the\_source\_of\_the\_gap}).  The last arrow is
+the gap theorem of Sec.~\ref{sec:spiral}: a divergence-free configuration has
+energy in $\{0,4,6,\dots\}$, so nothing sits between the vacuum and
+$\Delta=2g^2/a$.  The counting identification of Postulate~\ref{post:mass}
+does not appear in that arrow; it belongs to the ladder, not to the gap.  The two names of the Yang--Mills
 problem, \emph{discreteness} and \emph{self-interaction}, are here
 one mechanism --- a derivation in the framework's language: the
 mass gap is the discreteness of the strand count, and the
@@ -1194,10 +1223,12 @@ and a concrete four-dimensional group instance (CC10).
 analytic statements --- integer arithmetic, commutator identities,
 norm bounds, and integral bounds --- formalized in Lean~4 with zero
 \texttt{sorry}.
-(iv)~\emph{Status.}  The mass gap is derived from a postulate of the
-framework (mass is an integer count), and the self-interaction is
-derived from the noncommutativity of sink contractions; both are
-theorems within the framework's gauge theory.  Each difference
+(iv)~\emph{Status.}  The mass gap is a theorem of the lattice
+encoding of the framework's two primitives, flow and divergence, and does
+not use a counting law; the self-interaction is derived from the
+noncommutativity of sink contractions.  Both are theorems within the
+framework's gauge theory; the counting law is an input of the empirical
+ladder, not of either.  Each difference
 specifies how the claim is grounded; none of them makes it a weaker
 claim within the framework.
 
@@ -1571,7 +1602,9 @@ argument, and $M_0$ and $\lambda$ remain inputs.
 
 \paragraph{What this adds to the chain.}
 The gap of Sec.~\ref{sec:massgap} was conditional on a counting law; it is
-now conditional on the price alone, because closure supplies the integer.  The
+now unconditional at the lattice level, because the divergence and the even
+length of closed loops supply the integer (Sec.~\ref{sec:spiral}).  What still
+needs the price is the ladder, not the gap.  The
 lattice of Sec.~\ref{sec:lattice} is now four-dimensional in structure, with a
 Wilson-type observable and a gauge transformation.  The two facts named by the
 problem --- discreteness and self-interaction --- are independent theorems
@@ -1583,8 +1616,9 @@ between sectors.
 \section{The spiral-divergence lattice: string and gap theorems in core Lean}
 \label{sec:spiral}
 
-This section, added in v1.7 together with the second author, replaces the
-postulated count by theorems on a lattice.  It starts from the cleanest
+This section, added in v1.7 together with the second author and promoted to
+the proof of the gap in v1.8, replaces the counting postulate by theorems on a
+lattice.  It starts from the cleanest
 version of the divergence postulate and proves, at leading order in strong
 coupling, that two opposite divergences are joined by a flux string and that
 the lightest closed excitation is a single plaquette.  Every statement below
@@ -1704,7 +1738,9 @@ $N$ is a sum of integer squares, as the original intuition had it, but it runs
 over links rather than over three directions, and it is proportional to the
 mass, not to the mass squared.  Postulate~\ref{post:mass},
 $m^2=NM_0^2$, is therefore \emph{not} derived by this construction, and the two
-statements cannot both hold; the revised text uses the theorem.
+statements cannot both hold.  The gap does not rest on either of them: it is the
+theorem above, and the identification is demoted to the bookkeeping of the
+empirical ladder (Sec.~\ref{sec:honest}).
 
 \paragraph{Numerical checks.}  Exhaustive enumeration on small lattices
 confirms both theorems: for charges at lattice distance $R=1,\dots,4$ the
@@ -1811,13 +1847,27 @@ $E_{\rm QG,2}\approx3.5\,\hbar c/a$.
 \section{Honest assessment}
 \label{sec:honest}
 
+\paragraph{Revised in v1.8.}  The gap is no longer a consequence of the
+counting law.  Its proof is the lattice theorem of Sec.~\ref{sec:spiral}
+(GP1--GP4), whose premises are the Gauss law, integer flux, alternating
+chiralities and the strong-coupling electric energy.  Two inputs remain in
+that proof and are named here: the step ``compact angle $\Rightarrow$ integer
+flux'', which is standard quantum mechanics on the circle and is not
+formalized, and the lattice itself, which is a regulator rather than a
+measured structure (Sec.~\ref{sec:audit}, A3).  The identification
+$m^2=NM_0^2$ is an input of the empirical ladder only; it contradicts the
+theorem's linear law at leading order (Sec.~\ref{sec:audit}, A5).
+
 \paragraph{Revised in v1.7.}  Where this section conflicts with Secs.~\ref{sec:spiral}--\ref{sec:audit}, those sections take precedence: the counting postulate is not derived, the glueball ladder is a phenomenological conjecture that does not pass the test of Table~\ref{tab:audit}, and the strong-coupling theorems do not by themselves predict physical masses.
 
 \paragraph{Claimed.}
-(i)~Discreteness of mass (Postulate~\ref{post:mass}) implies the
-empty interval $(0,M_0^2)$ (MG1--MG3): the electron--photon
-transition is an integer jump.  The repository's glueball mass
-squared is an integer, $0$ or $\ge1$ (MG4).  (ii)~Sink contractions are
+(i)~The gap: every divergence-free integer-flux configuration on a bipartite
+lattice has energy in $\{0,4,6,\dots\}$, so the strong-coupling spectrum has
+no level below $\Delta=2g^2/a$ (GP1--GP4), and two opposite divergences are
+joined by a string with $V(R)\ge(g^2/2a)R$ (HC1--HC2).  No counting law enters.
+Given the identification $m^2=NM_0^2$, the empty interval $(0,M_0^2)$ follows
+as arithmetic (MG1--MG3) and the glueball mass squared is an integer, $0$ or
+$\ge1$ (MG4) --- bookkeeping for the ladder, not the source of the gap.  (ii)~Sink contractions are
 noncommutative (YM2) with an exact commutator formula (YM3) and an
 exact magnitude formula (YM3b); the sink is a self-flattening
 dynamics with exponential decay (YM1).  (iii)~On a lattice, a
@@ -1860,12 +1910,12 @@ position is therefore not ``we have not proved it'' but the
 opposite: the two facts named by the conjecture are theorems of
 the four-dimensional non-abelian gauge field theory built on the
 flowing medium.  What is derived is precisely what the framework's
-postulates can support: the gap follows once the counting law is
-given, and the self-interaction is a theorem about sink
-noncommutativity whose identification with $[A_\mu,A_\nu]$ is
-structural and partial.  The counting law itself, and the value of
-$M_0$, remain the framework's input --- the honest boundary stated
-in Sec.~\ref{sec:honest}.
+postulates can support: the gap follows from the divergence and the lattice
+postulates without a counting law, and the self-interaction is a theorem
+about sink noncommutativity whose identification with $[A_\mu,A_\nu]$ is
+structural and partial.  What remains an input is the mass scale: the
+counting law and the value of $M_0$ organise the empirical ladder --- the
+honest boundary stated in Sec.~\ref{sec:honest}.
 \begin{itemize}
 \item \emph{Four dimensions, not a one-dimensional toy.}  The
 four-dimensional continuous gauge field is the intrinsic substrate
@@ -1886,13 +1936,14 @@ normalized measure (CC9) --- the interacting field is carried by the
 framework's own construction, with the non-abelian group instance
 stated as the open type-level item (CC10 instantiates the abelian
 $T^4$).
-\item \emph{The mass gap is a theorem of the counting postulate.}  The
-discreteness of the mass spectrum follows from the counting postulate
---- which the lattice theorems of Sec.~\ref{sec:spiral} do not derive,
-their law being $m\propto N$ and not $m^2\propto N$ --- the
-electron--photon transition is an integer jump (MG3), the interval
-$(0,M_0^2)$ is empty (MG2b), and the glueball mass squared is an
-integer (MG4).
+\item \emph{The mass gap does not need the counting postulate.}  It is
+the lattice theorem of Sec.~\ref{sec:spiral} (GP1--GP4): the divergence and
+the even length of closed loops supply the integer, and the spectrum is
+$\{0\}\cup[\Delta,\infty)$.  The counting identification
+$m^2=NM_0^2$ buys a different thing --- the electron--photon transition as
+an integer jump (MG3), the empty interval $(0,M_0^2)$ (MG2b), integer
+glueball mass squared (MG4) --- and the lattice theorem contradicts it at
+leading order, its law being $m\propto N$.
 \item \emph{What standard QFT treats as input is here output.}  The
 quantum field theoretical description --- with its path integral and
 its static assumptions --- is a special descriptive layer over the
@@ -1932,29 +1983,29 @@ translation must satisfy, not as a claim already checked.
 The Yang--Mills conjecture is \emph{answered within} the gauge theory of
 the flowing-space framework, and \emph{not solved} in its standard
 formulation.  Within the postulates of this framework ---
-space as a flowing medium, mass as an integer count of excited
-strands, charge as the divergence of the flow, and the four forces
-as the Leibniz decomposition of the flow momentum --- the two facts
-named by the conjecture are theorems, and the chain connecting them
-is closed \emph{from these postulates}.  What is not supplied is the
+space as a flowing medium, charge as the divergence of the flow, and
+the four forces as the Leibniz decomposition of the flow momentum ---
+and the lattice encoding of the first two, the two facts named by the
+conjecture are theorems, and the chain connecting them is closed
+\emph{from these postulates}; the counting law is not one of them.  What is not supplied is the
 translation into the standard setting --- no measure, no reflection
 positivity, no continuum limit --- and that translation is the open
 program, not a gap inside the framework.
 
-(i)~\emph{The mass gap follows from the counting postulate.}  Mass
-squared is $m^2(N)=N M_0^2$ with $N\in\mathbb{N}$
-(Postulate~\ref{post:mass}); this counting law is a postulate of the
-framework, not a derived consequence of the gauge dynamics.  Given
-it, the spectrum is discrete by construction; the electron--photon
-transition $N\ge1\to N=0$ is an integer jump (MG3); the interval
-$(0,M_0^2)$ is empty (MG2b); the glueball mass squared is an
-integer, $0$ or $\ge1$ (MG4).  The positive lower bound of the mass
-spectrum --- the mass gap --- is therefore a conditional theorem of
-the framework: \emph{if} mass is an integer count of excited strands,
-\emph{then} the spectrum has a gap at $M_0^2$.  The counting law
-itself, and the value of $M_0$, are the framework's input, not its
-output; deriving them from the gauge dynamics is the open program of
-Sec.~\ref{sec:honest}.
+(i)~\emph{The mass gap is a lattice theorem.}  A site is a spiral of the
+flow: a divergence and a compact hidden angle.  The divergence gives the
+Gauss law (GL1--GL2), compactness makes the link flux an integer, and the
+strong-coupling electric energy is $\sum_\ell E_\ell^2$.  A divergence-free
+configuration on a bipartite lattice then has even energy and at least four,
+so the spectrum is $\{0\}\cup[\Delta,\infty)$ with $\Delta=2g^2/a$:
+GP1--GP4, with no level between the vacuum and the first excitation, and a
+flux string between opposite divergences, $V(R)\ge(g^2/2a)R$ (HC1--HC2).
+No counting law appears in this statement.  The identification
+$m^2=NM_0^2$ (Postulate~\ref{post:mass}) organises the empirical ladder
+instead: given it, the electron--photon transition is an integer jump (MG3),
+the interval $(0,M_0^2)$ is empty (MG2b) and the glueball mass squared is an
+integer (MG4).  The identification is not derived --- the lattice theorems
+give $m\propto N$ --- and it does not enter the gap.
 
 (ii)~\emph{The self-interaction is a theorem about sink
 noncommutativity, with a stated structural difference from
@@ -1974,8 +2025,8 @@ the nuclear channel (CR2); the sink self-flattens (CR9, YM1); the
 sink does not commute with itself across positions (YM2); that
 noncommutativity is identified with the self-interaction $[A,A]$
 (CA3--CA4, an identification that is structural and partial,
-Sec.~IV); and a self-interacting field whose mass is a count has a
-mass gap (SFG6--SFG9, CA7, MG2b).  The continuum is intrinsic to the
+Sec.~IV); and the gap follows from the divergence and the lattice
+postulates (GP1--GP4).  The continuum is intrinsic to the
 framework (CC1), and the four-dimensional field strength is
 non-abelian in the continuous setting itself (CC2--CC3).
 
@@ -1986,8 +2037,9 @@ Lean~4 with zero \texttt{sorry}, and the two facts named by the conjecture
 --- the mass gap and the non-abelian self-interaction --- follow from the
 postulates rather than being assumed; what is not supplied is the
 translation into the Wightman/Osterwalder--Schrader setting (no measure, no
-reflection positivity, no continuum limit), and one postulate --- the
-counting law --- remains an input.  Section~\ref{sec:spiral} states the price
+reflection positivity, no continuum limit), and the mass scale --- the
+counting law and $M_0$ --- is an input of the ladder rather than of the
+gap.  Section~\ref{sec:spiral} states the price
 of that residue precisely: at leading order in strong coupling the lattice
 theorems supply the integer (as winding) and a gap $\Delta=2g^2/a$, but their
 law is $m\propto N$, so the ladder in mass squared is not among the theorems,

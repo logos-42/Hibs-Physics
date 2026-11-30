@@ -24,6 +24,17 @@
 - **PDF 已重编（2026-11-30）**：`tectonic` 双版零 error、零缺字形（`Missing character` 计数 0）；英文 37→43 页、中文 20→24 页，增量即 §XII–§XIII。同时把「v1.7 修订」段从摘要移到 §I（原放摘要会把摘要挤出一页）。
 - **v1.7 收尾口径修正（2026-11-30）**：正文三处仍写「the conjecture is proved」/「mass gap is derived, not assumed」，与 v1.7 自己的结论（计数公设未推出）冲突——改为「answered within the framework's axioms」「a theorem of the counting postulate」；`Lean~4.35` → `4.36`（toolchain 实际 v4.36.0）；§I「How to read」补 §XII–§XV；结论开放问题补 (vii) 计数律按 m²=NM₀² 推出或改用线性律、(viii) 磁场项与弱耦合。中文版另有 6 处 markdown `**粗体**` 残留，已改 `\emph{}`。
 
+## v1.8（2026-11-30，无循环版）
+
+leo：「不应该把结论本身当成输入项写进去……我们应该已经从流动空间和散度推出了干净推论，不能循环。」
+
+- **主线换掉**：间隙不再由计数公设 MG1（$m^2=NM_0^2$）推出。现在的证明是 §XII 的格点定理：格点高斯定律（散度）+ 整数通量 + 交替手征 + 强耦合电场能量 ⟹ 无散度构型能量 $\in\{0,4,6,\dots\}$ ⟹ 谱 $\{0\}\cup[\Delta,\infty)$，$\Delta=2g^2/a$（GP1–GP4），并给出弦定理 $V(R)\ge(g^2/2a)R$（HC1–HC2）。这条链不出现 $N$，也不出现 $M_0$。
+- **MG1 降级**：从「公设 2（质量=条数）」降为「只用于经验阶梯的质量识别」，§II 标题改为「质量识别，只用于经验阶梯」，§III 改题「计数律，以及它换来的算术」，开头明确写「间隙证明在第 XII 节，本节只是记账」。
+- **冲突照登**：定理给 $m\propto N$，阶梯假设 $m^2\propto N$，两者不可同真（§XIII A5）；阶梯本就被数据排除（χ²=19.6/5、随机谱 15.7% 一样好、领头阶 45σ）。
+- **摘要重写**：从「质量=整数计数 ⇒ 间隙」改为「散度 + 紧致隐角 ⇒ 格点高斯 + 整数通量 ⇒ 间隙」，并把「这条链不给质量标度（给 Δ 不给 1.6 GeV）」写成摘要里的显式边界。
+- **诚实边界新增两条**：①「紧致角 ⟹ 整数通量」仍在标准量子力学层、未形式化；② 格点是正则化而非被测结构（§XIII A3，与 LHAASO 界差 ~10¹¹·⁵）。
+- 双版重编：英文 45 页、中文 25 页，tectonic 零 error、零缺字形；摘要压回单页（原来溢出到第 3 页）。
+
 ## 编译
 
 ```bash
@@ -72,10 +83,11 @@ cd paper3 && tectonic projection-yangmills-gap-zh.tex
 
 ## 状态
 
-**已发布**：aiXiv **`aixiv.261008.000006`**（2026-10-16 首次上线，现行 **v1.7**，record id 2114，2026-11-30 升版）。中文版留仓库。
+**已发布**：aiXiv **`aixiv.261008.000006`**（2026-10-16 首次上线，现行 **v1.8**，record id 2115，2026-11-30 升版）。中文版留仓库。
 标题以记录为准：《Counting, Not Confinement: The Yang–Mills Conjecture in the Flowing-Space Gauge Theory》。
 
-- **v1.7（2026-11-30，record id 2114，status Under Review）＝ 现行版**：§XII 螺旋散度格点（弦定理 / 间隙定理 / 色进动）+ §XIII 对抗性审查 + 口径更正（m ∝ N，MG1 未推出）；作者加 Love。站上 PDF 与本地 `projection-yangmills-gap.pdf` sha256 逐字节一致（`c442c39c…`，243800 B）；中文 PDF `0e1a9bd5…`（832031 B，24 页，未上 aiXiv）。
+- **v1.8（2026-11-30，record id 2115，Under Review）＝ 现行版**：无循环版——间隙由 §XII 格点定理给出，MG1 降级为经验阶梯的识别；英文 PDF `ab7a771b…`（249715 B）、中文 PDF `afb730d7…`（840464 B）；站上 PDF 与本地逐字节一致，站上 abstract 与 tex 反解析文本一致。
+- v1.7（2026-11-30，record id 2114）：§XII 螺旋散度格点（弦定理 / 间隙定理 / 色进动）+ §XIII 对抗性审查 + 口径更正（m ∝ N，MG1 未推出）；作者加 Love。站上 PDF 与本地 `projection-yangmills-gap.pdf` sha256 逐字节一致（`c442c39c…`，243800 B）；中文 PDF `0e1a9bd5…`（832031 B，24 页，未上 aiXiv）。
 - v1.6（submission 1729，2026-11-03）：公式链六处补齐（N 可达规则 + 不可达集 / CA3-CA4 降为定义 / 链条等号改 ⇒ 并标 identification / ⊔ 误用改 m²(N)=0 或 ≥M₀² / M₀ 状态与 ±10・±21 MeV 误差 / 结论口径改「answered within the framework, not solved in its standard formulation」）
 - v1.5（submission 1718，2026-11-02）＝ §XI 之后的正文（ALIGN 判据那版）
 - 站上 v1.6 PDF 与本地 `projection-yangmills-gap.pdf` sha256 逐字节一致（`2ceee066…`，213976 B）
