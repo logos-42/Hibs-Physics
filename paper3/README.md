@@ -83,10 +83,11 @@ cd paper3 && tectonic projection-yangmills-gap-zh.tex
 
 ## 状态
 
-**已发布**：aiXiv **`aixiv.261008.000006`**（2026-10-16 首次上线，现行 **v1.8**，record id 2115，2026-11-30 升版）。中文版留仓库。
+**已发布**：aiXiv **`aixiv.261008.000006`**（2026-10-16 首次上线，现行 **v1.9**，record id 2116，2026-11-30 升版）。中文版留仓库。
 标题以记录为准：《Counting, Not Confinement: The Yang–Mills Conjecture in the Flowing-Space Gauge Theory》。
 
-- **v1.8（2026-11-30，record id 2115，Under Review）＝ 现行版**：无循环版——间隙由 §XII 格点定理给出，MG1 降级为经验阶梯的识别；英文 PDF `ab7a771b…`（249715 B）、中文 PDF `afb730d7…`（840464 B）；站上 PDF 与本地逐字节一致，站上 abstract 与 tex 反解析文本一致。
+- **v1.9（2026-11-30，record id 2116，Under Review）＝ 现行版**：v1.8 的措辞收口——§III 里两处「间隙的全部内容就在于此 / 是定理而非假设」改成「这是识别所描绘的间隙；不靠它的定理在第 XII 节」；英文 PDF `1e0d4af6…`（45 页），中文 PDF `a6cab51e…`（25 页），站上逐字节一致。
+- v1.8（2026-11-30，record id 2115）：无循环版——间隙由 §XII 格点定理给出，MG1 降级为经验阶梯的识别；英文 PDF `ab7a771b…`（249715 B）、中文 PDF `afb730d7…`（840464 B）；站上 PDF 与本地逐字节一致，站上 abstract 与 tex 反解析文本一致。
 - v1.7（2026-11-30，record id 2114）：§XII 螺旋散度格点（弦定理 / 间隙定理 / 色进动）+ §XIII 对抗性审查 + 口径更正（m ∝ N，MG1 未推出）；作者加 Love。站上 PDF 与本地 `projection-yangmills-gap.pdf` sha256 逐字节一致（`c442c39c…`，243800 B）；中文 PDF `0e1a9bd5…`（832031 B，24 页，未上 aiXiv）。
 - v1.6（submission 1729，2026-11-03）：公式链六处补齐（N 可达规则 + 不可达集 / CA3-CA4 降为定义 / 链条等号改 ⇒ 并标 identification / ⊔ 误用改 m²(N)=0 或 ≥M₀² / M₀ 状态与 ±10・±21 MeV 误差 / 结论口径改「answered within the framework, not solved in its standard formulation」）
 - v1.5（submission 1718，2026-11-02）＝ §XI 之后的正文（ALIGN 判据那版）
