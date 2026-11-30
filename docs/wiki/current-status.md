@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-11-25
+last_confirmed: 2026-11-30
 audience: self
 stage: draft
 schema_version: 2
@@ -12,12 +12,93 @@ status: current
 
 # 当前状态
 
+## ★ 2026-11-30 session：流动动力学 + 隐相位非阿贝尔规范骨架
+
+- 新增 `ProjectionPhysics/Explorations/FlowDynamicsSpectrum.lean`：有限格点 Q_A 方差泛函与抹平动力学；证 `QA(flatten(u,η))=(1−η)^2 QA(u)`、`QA` 非增条件与 μ 步数账 `1−μ_n=(1−η)^n(1−μ0)`。
+- 新增 `ProjectionPhysics/Explorations/HiddenGaugeField.lean`：群值隐相位推出任意维纯规范联络 \(A_i=g^{-1}\partial_i g\)、规范变换、holonomy 变换、纯规范 endpoint 公式、plaquette curvature 恒等；任意 \(d\) 成立，`d=4` 是四维特例。
+- 编译：两模块 `lake build` 成功（6373 jobs），无 sorry/admit；新增 `theory-flow-gauge-dynamics.md` 并补 index/log。
+- 诚实边界：单值隐相位只给纯规范；非平凡曲率需 hidden bundle 缺陷/覆盖重叠数据；未推出 SM 规范群、耦合常数、质量谱、截面。按要求不 push。
+
+## ★ 2026-11-30 session：中微子桥接（PMNS/质量/截面）
+
+- 新增 `ProjectionPhysics/Explorations/NeutrinoBridge.lean`：把 PMNS、质量、截面接到流动态空间。
+- PMNS：定义 `Vec3`、`inner3` 与 `FlavourMassBridge`，证明 `toPMNSData` 的矩阵元就是味基/质量基重叠；三味正交归一性仍为显式输入。
+- 质量：定义 `massOfFlowState = M0*(1−μ)`，证非负条件与流动反向不变。
+- 截面：用 PMNS 重叠模方作为结构矩阵元，证非负与 \(G_F=0\Rightarrow\sigma=0\)。
+- 编译：`lake build ProjectionPhysics.Explorations.NeutrinoBridge` 成功（4005 jobs），无 sorry/admit；新增 `theory-neutrino-bridge.md` 并补 index/log。
+- 仍缺：PMNS 角度、CP 数值、精确质量、截面数值、完整弱拉氏量；这些需要动力学或实验输入。不 push。
+
+## ★ 2026-11-30 session：中微子干净实现路径（四模块）
+
+- 新增四个 Lean 模块：`HiddenModeSpectrum.lean`、`FlavourMassBasis.lean`、`NeutrinoCorrespondence.lean`、`EffectiveWeakCurrent.lean`。
+- 第一层把隐相位闭合类型组织为隐模态/质量模态，证相位平移与流动反向不改变 σ/μ；第二层把 PMNS 定义为味基/质量基重叠，证单位性、Jarlskog CP-odd 与复共轭变号；第三层建立 Correspondence 字典，证 κ=0 同时关闭质量与振荡，并登记 HiddenCP 与 PMNS CP 未同一；第四层建立有效流-流耦合，证反转/中性/选择规则，并明确不是完整弱拉氏量。
+- 编译：`lake build` 四个模块成功（4009 jobs），无 sorry/admit；新增独立页 `theory-neutrino-clean-path.md` 并补 index/log。
+- 诚实边界：PMNS 数值、精确质量数值、截面数值、完整 SM 弱拉氏量仍未推出；本路径提供结构对应与可判死缺口。按用户要求不 push。
+
+## ★ 2026-11-30 session：流动态空间（本体态空间底座）
+
+- 新增 `ProjectionPhysics/Explorations/FlowStateSpace.lean`：把态空间写成 \(\mathcal S=(C,\theta,\mu)\)，其中 \(C\) 是空间流、\(\theta\) 是隐纤维相位、\(\mu\) 是质量取消状态；电荷散度 \(q=D_xC\) 是导出量。
+- 证明：流动反向是对合且 \(q\mapsto-q\)；中性在反向下保持；相位平移保持玻色/费米闭合类型；\(\mu\) 更新在 \(\eta=0/1\) 的两端行为；质量响应因子 \(1-\mu\) 在反向下不变。
+- 定义 `PhotonLikeState` / `NeutrinoLikeState` 为态类：零散度 + 玻色/费米隐相位；证明两类态在流动反向下保持，且 neutrino-like 态不带电。
+- 目标：不是加粒子名词，而是把粒子解释放到态空间中的可判等价类上；PMNS、精确质量、截面与弱拉氏量仍不由此推出。
+- 编译：`lake build ProjectionPhysics.Explorations.FlowStateSpace` 成功（3995 jobs），无 sorry/admit；新增独立页 `theory-flow-state-space.md` 并补 index/log。
+- 按要求：不 push。
+
+## ★ 2026-11-30 session：中微子五项不可推出性 + 隐相位 CP
+
+- 按用户公设选择：不引入 SM 规范结构、不引入精确质量机制；CP 允许隐相位几何输入；截面只给结构公式。
+- 新增 `ProjectionPhysics/Explorations/NeutrinoNoGo.lean`：把 PMNS、精确质量、数值截面、完整弱拉氏量、旧公设 CP 相位登记为 `False`，并证明其否定；明确这是公设选择账本，不是逻辑悖论。
+- 证四种 ν/ν̄ 结构电散度都为 0；任何只依赖电散度的标记无法区分 νL/νR/ν̄R/ν̄L；同一 neutrino-like 结构可配不同质量平方，精确质量不是结构函数。
+- 截面结构公式 \(\sigma=N G_F^2\Phi|\mathcal M|^2\)：证 \(G_F=0\Rightarrow\sigma=0\)、因子非负时 \(\sigma\ge0\)，不推数值。
+- 隐相位几何 CP：`HiddenCP.phase` 为新物理输入，证 CP-odd `sin φ` 共轭变号、CP-even `cos φ` 不变、CP-odd 非零给出可分辨 CP 读数。
+- 编译：`lake build ProjectionPhysics.Explorations.NeutrinoNoGo` 成功（3999 jobs），无 sorry/admit；新增独立页 `theory-neutrino-no-go.md` 并补 index/log。
+- 按要求：不 push。
+
+## ★ 2026-11-30 session：中微子性质补全（弱手征/轻子号/质量/振荡）
+
+- 新增 `ProjectionPhysics/Explorations/NeutrinoPhenomenology.lean`：把上一骨架未证明的四类性质写成显式输入 + 可证后果：ν/ν̄ 电中性、弱手征选择、轻子号区分、隐左右混合 → 质量 → 两味振荡。
+- Lean 结构：`NeutrinoState = Excitation + leptonSign + WeakHandedness`；反态变换翻转轻子号、弱手征并共轭隐相位，证明为对合且弱允许性保持。
+- 证明：νL/antiνR 弱允许，νR/antiνL 弱禁戒；ν 与 ν̄ 散度相同但轻子号相反；massSq 非负且零质量 ⟺ 无混合（基准质量非零）；零混合/质量退化 ⟹ 两味振荡概率为 0。
+- 新解释骨架：同一 hidden mixing \(\kappa\) 同时控制 \(m^2=\kappa^2M_0^2\) 与混合角 \(\theta=\kappa\)；\(\kappa=0\) 时质量和振荡同时关闭，可判死。
+- 编译：`lake build ProjectionPhysics.Explorations.NeutrinoPhenomenology` 成功（3997 jobs），无 sorry/admit。新增独立页 `theory-neutrino-properties.md` 并补 index/log。
+- 诚实边界：弱手征/轻子号/质量基准/混合角都是显式输入；未推出 PMNS、CP 相位、质量数值或实验截面。
+
+## ★ 2026-11-30 session：中微子隐纤维结构骨架 v2（细节推导）
+
+- 同日完善 `ProjectionPhysics/Explorations/NeutrinoHiddenFiber.lean`：补出电子/正电子整结构反向、净散度为零、反向对合；photonLike 的 closure defect 为零；neutrinoLike 的 closure defect、非玻色性、反向判据不变；左右隐相位共轭态同散度且同为费米型。再次 `lake build ...` 成功（3995 jobs），无 sorry/admit。左右态明确标注为结构标签，不是弱手征输入。
+- 初始版本：`ProjectionPhysics/Explorations/NeutrinoHiddenFiber.lean` 把「电子 = 散度激发；光子 = 空间场波动；中微子 = 隐角/手性相位的零散度激发」写成结构骨架。
+- 核心结构 `Excitation` = 径向散度 `divergence : ℤ` + 隐相位 `hiddenPhase : ℝ → ℂ`；electron/positron 为 ±1 散度，photonLike 为零散度+玻色相位，neutrinoLike 为零散度+费米相位。
+- 证明：电子/正电子反向交换；中性激发反向散度不变（所以 ν/ν̄ 不能靠 \(q\mapsto-q\) 区分）；Faraday 自动成立与安培⟺波动方程接口；neutrinoLike 的 4π 复原；photonLike 与 neutrinoLike 结构互斥。
+- 编译：`lake build ProjectionPhysics.Explorations.NeutrinoHiddenFiber` 成功，无 sorry/admit，仅有 Mathlib module 迁移警告。新增独立页 `theory-neutrino-hidden-fiber.md` 并补 index/log。
+- 诚实边界：只做结构骨架；不推出弱相互作用、β 衰变、ν/ν̄ 轻子数、质量或振荡；AM4 的 C 对称禁令不变。
+
 ## ★ 2026-11-25 session：`.gitignore` 忽略 `scripts/` 目录 + 补索引引用后提交推送
 
 - 按 leo 要求，在 `.gitignore` 新增 `scripts/` 忽略规则。
 - 注意：`scripts/` 下既有脚本已被 Git 跟踪，新增忽略规则不会自动取消跟踪；仅对新文件生效。若需从版本库中移除，另需 `git rm -r --cached scripts`。
 - 提交门禁发现 `wiki_check` 既有失败：`docs/wiki/index.md` 未引用 `fusion-sim-workbench.md`；已补该索引行，三门禁全绿后提交推送。
 - 本批只改忽略规则与 wiki 索引/回写，未改门禁脚本内容。
+
+## ★ 2026-11-25 session：拓扑晶体反引力扫描（莫比乌斯 / 环面 / 三叶结 / Hopf 链）
+
+- 新增 `scripts/topological_crystal_scan.py`（原型）：同一 I1–I6 输入链套到四种拓扑晶体卡通（莫比乌斯带上的线、环面 (1,1) 线、三叶结 (2,3)、Hopf 双环），对比两种取样：自然管状区 A（tube）与相位匹配的平行壳层（shell）。产物 `artifacts/topological_crystal/report.json`。
+- **自然管状区**：η 很小（莫比乌斯 0.06–0.15、三叶结 0.05–0.14、Hopf 0.01–0.13；环面最高 0.28–0.46）——拓扑本身不给出可用场。
+- **匹配壳层**（稳定，跨种子 3/4/5/6 复算）：莫比乌斯 d=2.5 Å 给 η≈**0.98**、镜像 ≈0.81–0.87（手性对比 ≈0.12）；环面 d=1.5–2.5 给 η≈**0.98–0.999**、镜像 ≈0.98（无手性差）；Hopf 链 d=2.5 给 η≈**0.88–0.90**、镜像 ≈0.54–0.60（手性对比 ≈0.3）；三叶结最高只有 0.14–0.23。
+- 结论：高 η 全部来自「把 A 选成与结构对称的闭合壳层」，不是来自拓扑不变量；自然取样下拓扑晶体与石英一样没有稳定信号。仍不预言可观测减重（κ 未给出且已被压 ≪1）。
+
+## ★ 2026-11-25 session：石英螺旋反引力扫描（创造性试算）
+
+- 新增 `scripts/quartz_antigravity_scan.py`（原型）：把 α-石英卡通化成沿 c 轴的 3₁/3₂ 螺旋（3 Si/圈、c/3 上升、q=±1 交替），在同一 I1–I6 输入链上扫「角度 / 位置 / 截面 / 压电调制」。产物 `artifacts/quartz_antigravity/report.json`。
+- **圆柱取样（自然角度/位置）不给稳定信号**：η 随 θ 在 −0.013…+0.027 间跳；最佳角随随机种子在 45°/60°/90° 间跳，最大 η 约 0.05–0.10；锁相一阶幅值/相位也不稳定 ⟹ 这部分是取样噪声，不能回答「从什么角度看」。
+- **相位匹配的螺旋壳层给稳定但纯约定的值**：实验室系固定右手壳层，半径 r≈3.0 Å、轴向偏移 0.6 Å、相位偏移 ≈1.047 rad（60°）⟹ η≈+0.65；左旋晶体在同一壳层 η≈+0.72，手性对比 Δη≈−0.07。匹配壳层上的径向压电调制：右旋 |A1|≈0.081（相位 −1.379 rad），左旋 |A1|≈0.013（相位 −0.269 rad）——是手性可分辨的模型内读出，不是物理预言。
+- 诚实边界：这些值是「A 怎么选」的产物；κ 未给出且已被实验压到 ≪1，脚本不预言可观测减重。岩盐与石英两条原型都只登记，尚无独立 wiki 页。
+
+## ★ 2026-11-25 session：岩盐格点反引力泛函的干净账本（原型）
+
+- 新增 `scripts/crystal_antigravity_clean.py`（原型，未挂门禁）：把框架「反引力」链拆成六个显式输入 I1–I6（岩盐二分格点、径向流核、GCA2 的 Q_A、MUFC 的 η、AMC1 的 μ、抑制因子 κ），只计算这些输入之后的后果，不声称推出物理反引力场。
+- 针对特定晶体：NaCl 岩盐结构（简单立方、q=±1 按 x+y+z 奇偶交替），与未合并 PR #1 的 `crystal_flow_QA.py` 同族，但把取样协议作为显式约定而非隐含前提。
+- 试跑结果：对称晶胞中心 η≈+1.000（Q_c≈1e−5，Q_r≈390）；全 interior 晶胞中心 η≈+1.000（Q_c≈0.058，Q_r≈1.4e4）；随机点（离离子 >0.25a）η≈+0.371。复现 PR #1「η 依赖取样」的诊断，并给出 z 分层 η 场（约 +1，仍是约定产物）。
+- 诚实边界：κ 未由框架给出，实验上已被压到 ≪1；脚本不预言任何可观测减重，不取代判决实验；这条推导目前只有 paper3 §12 + 本脚本，**没有独立 wiki 页**。
 
 ## ★ 2026-11-24 session：Lean 4.36.0 升级（稳定版）
 
