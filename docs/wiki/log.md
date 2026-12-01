@@ -294,4 +294,8 @@
 
 | 2026-12-01 | 形式化 | **新增 `ProjectionPhysics/Explorations/NeutrinoRecombination.lean` + `theory-neutrino-recombination.md`** | leo：「把最自然的重组方式写成形式化证明并存档」。定义 `RecombinationPackage = HiddenNeutrino + PMNSData`，把中微子的结构读出打包：① 隐环流电中性；② 质量平方非负；③ 正反同质量；④ 正反轻子号取向相反；⑤ PMNS Jarlskog 在 CP 共轭下变号；⑥ holonomy 共轭信号存在当且仅当它不是共轭不变量；⑦ 纯规范闭合路径 holonomy 为 1。明确弱手征、三味、PMNS 数值、CP 数值、质量数值、截面和完整弱拉氏量仍未推出。 | `lake build ProjectionPhysics.Explorations.NeutralHiddenOscillation ProjectionPhysics.Explorations.NeutrinoRecombination` 成功（6377 jobs），无 sorry/admit；wiki 页、index、current-status、log 已补。本批存档。 |
 
+## [2026-12-01] 形式化 | 隐纤维谱：不写死 Fin 3 的味基/质量基
+
+| 2026-12-01 | 形式化 | **新增 `ProjectionPhysics/Explorations/HiddenFiberSpectrum.lean` + `theory-hidden-fiber-spectrum.md`** | leo：「从隐环流谱推出味基和质量基，而不是再写 Fin 3」。改变前提：隐纤维不是静止标签，而是有内部振动幅度和频率平方的振动空间；质量平方 = freqSq × normSq(amplitude)。定义抽象有限类型的 `SpectralBasis ι κ` 与 `FlavourSpectrum ι α κ`，味源给味基、谱模给质量基，PMNS = 味源与谱模重叠。证明振动质量非负且反向不变、谱模质量非负、PMNS 行单位性由 Parseval 与源正交性推出。三味基数仍显式留空。 | `lake build ProjectionPhysics.Explorations.HiddenFiberSpectrum` 成功（6371 jobs），无 sorry/admit；PMNS 三角、CP 相位、精确质量、截面仍未推出。未 push。 |
+
 

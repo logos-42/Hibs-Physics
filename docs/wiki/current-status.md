@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-01 session：隐纤维谱（味基/质量基不写死 Fin 3）
+
+- 新增 `ProjectionPhysics/Explorations/HiddenFiberSpectrum.lean`：把隐纤维前提从静止相位改为内部振动空间；定义 `HiddenVibration`、`vibrationMassSq`、`SpectralBasis`、`FlavourSpectrum` 与 `pmns`。
+- 证明：振动质量平方非负且反向不变；谱模质量平方非负；PMNS 行单位性由 Parseval 恒等式和味源正交性推出。
+- 关键改变：味指标 \(\alpha\) 与谱指标 \(\kappa\) 是抽象有限类型，不再预设 \(\alpha=\mathrm{Fin}\ 3\)。三味来源仍显式留空。
+- 编译：`lake build ProjectionPhysics.Explorations.HiddenFiberSpectrum` 成功（6371 jobs），无 sorry/admit；新增 `theory-hidden-fiber-spectrum.md` 并补 index/log。
+- 仍未推出：三味基数、具体 PMNS 角、CP 相位、精确质量、截面。未 push。
+
 ## ★ 2026-12-01 session：中微子读出重组（存档）
 
 - 新增 `ProjectionPhysics/Explorations/NeutrinoRecombination.lean`：把中微子的结构读出打包为 `RecombinationPackage = HiddenNeutrino + PMNSData`。
