@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-01 session：紧致隐纤维半角振动模（最小中微子本体描述）
+
+- 新增 `ProjectionPhysics/Explorations/CompactHiddenFiberMode.lean`：把已有线索合成最小描述——中微子 = 零散度的半角费米型紧致隐纤维振动模。
+- 定义 `modeClosureSign`、紧致圆波数 `modeWavenumber`、频平方 `omegaSq`、`CompactFiberMode`、`compactModeMassSq` 与半角见证 `halfAngleCompactMode`。
+- 证明：奇数绕数给费米型闭包、偶数绕数给玻色型闭包；半整数绕数 \(m=2n+1\) 的波数为 \((n+1/2)/R\)；整数绕数为 \(n/R\)；质量平方非负且反向不变；`modeIndex=1` 的半角见证波数为 \(1/2\)、闭包为费米型。
+- 编译：`lake build ProjectionPhysics.Explorations.CompactHiddenFiberMode` 成功（6375 jobs），无 sorry/admit；新增 `theory-compact-hidden-fiber-mode.md` 并补 index/log。
+- 未推出：三味基数、PMNS 数值、CP 相位、精确质量、截面、弱手征。完成后 push。
+
 ## ★ 2026-12-01 session：隐纤维谱（味基/质量基不写死 Fin 3）
 
 - 新增 `ProjectionPhysics/Explorations/HiddenFiberSpectrum.lean`：把隐纤维前提从静止相位改为内部振动空间；定义 `HiddenVibration`、`vibrationMassSq`、`SpectralBasis`、`FlavourSpectrum` 与 `pmns`。

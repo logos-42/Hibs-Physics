@@ -298,4 +298,8 @@
 
 | 2026-12-01 | 形式化 | **新增 `ProjectionPhysics/Explorations/HiddenFiberSpectrum.lean` + `theory-hidden-fiber-spectrum.md`** | leo：「从隐环流谱推出味基和质量基，而不是再写 Fin 3」。改变前提：隐纤维不是静止标签，而是有内部振动幅度和频率平方的振动空间；质量平方 = freqSq × normSq(amplitude)。定义抽象有限类型的 `SpectralBasis ι κ` 与 `FlavourSpectrum ι α κ`，味源给味基、谱模给质量基，PMNS = 味源与谱模重叠。证明振动质量非负且反向不变、谱模质量非负、PMNS 行单位性由 Parseval 与源正交性推出。三味基数仍显式留空。 | `lake build ProjectionPhysics.Explorations.HiddenFiberSpectrum` 成功（6371 jobs），无 sorry/admit；PMNS 三角、CP 相位、精确质量、截面仍未推出。未 push。 |
 
+## [2026-12-01] 形式化 | 紧致隐纤维半角振动模（最小中微子本体描述）
+
+| 2026-12-01 | 形式化 | **新增 `ProjectionPhysics/Explorations/CompactHiddenFiberMode.lean` + `theory-compact-hidden-fiber-mode.md`** | leo：「按这个干净描述推导、总结、push」。把已有线索合成最小描述：中微子 = 零散度的半角费米型紧致隐纤维振动模。定义 `modeClosureSign`（偶数玻色/奇数费米）、紧致圆波数 `k=m/(2R)`、频平方 `ω²=c²k²`、`CompactFiberMode`、`compactModeMassSq=ω²‖A‖²` 与 `halfAngleCompactMode`。证明半整数/整数绕数公式、费米/玻色闭包、质量平方非负与反向不变、modeIndex=1 半角见证。 | `lake build ProjectionPhysics.Explorations.CompactHiddenFiberMode` 成功（6375 jobs），无 sorry/admit；三味、PMNS 数值、CP 相位、精确质量、截面、弱手征仍未推出。完成后 push。 |
+
 
