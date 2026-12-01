@@ -286,4 +286,12 @@
 
 | 2026-11-30 | 修订/论文 | **paper3 升 v1.8：摘掉「结论当输入」的循环** | leo：「我们在计算过程当中不应该把结论本身当成输入项写进去……我们的是从流动空间和散度推出来的，有我们的基础干净推论，不能循环」。核对后确认根因：主线原本用公设 MG1（$m^2=NM_0^2$，即「质量谱离散」本身）当输入再「证」间隙，Lean 里就是 `def strandMassSq`（`Explorations/MassGap.lean:47`）+ 其正性（`:50`）。改法：① 主线换成 §XII 格点定理（高斯定律/散度 + 整数通量 + 交替手征 + 强耦合能量 ⟹ $\sum E_\ell^2\in\{0,4,6,\dots\}$ ⟹ $\Delta=2g^2/a$，GP1–GP4；弦定理 HC1–HC2），全程不出现 $N$ 与 $M_0$；② MG1 降级为「只用于经验阶梯的质量识别」，§II 公设标题、§III 标题与开头、§IX 链尾、§XIV Claimed(i)/立场段、§XV 开头与 (i)(iii) 全部改写，双版同步；③ 摘要重写（散度⇒间隙），并把「这条链给 $\Delta$ 不给 1.6 GeV」写成显式边界；④ 新增两条诚实边界：紧致角⟹整数通量未形式化、格点是正则化（A3 与 LHAASO 差 ~10¹¹·⁵）。 | 双版 tectonic 零 error、零缺字形；英文 45 页、中文 25 页（摘要压回单页）；aiXiv 升 **v1.8**（record id 2115），随后 **v1.9**（id 2116，§III 两处措辞收口）；站上 v1.9 PDF sha256 `1e0d4af6…` 与本地逐字节一致，站上 PDF sha256 `ab7a771b…`（249715 B）与本地逐字节一致，abstract 与 tex 反解析文本逐字一致。仍旧成立的边界：$m\propto N$ 与 $m^2\propto N$ 不可同真、阶梯被数据排除、连续极限未做。 |
 
+## [2026-12-01] 形式化 | 电中性隐纤维环流：中微子前提重述
+
+| 2026-12-01 | 形式化 | **新增 `ProjectionPhysics/Explorations/NeutralHiddenOscillation.lean` + `theory-neutral-hidden-oscillation.md`** | leo：「把刚才这段话用形式化证明推导一遍」。把假设写成离散隐纤维环 `HiddenCycle n`：散度 `divCycle h_i=h_{i+1}−h_i`，无散度环流 `IsDivFree`，环流总量 `Γ=Σh_i`，质量平方 `Σh_i²`，取向 `sign Γ`。证明：反向使散度变号、无散度性反向保持、`Γ(−h)=−Γ(h)`、质量平方反向不变且非负、非零环流取向下 ν/ν̄ 轻子号相反；常值 +1 环流给最小存在性见证。解释电中性、质量不来自电荷、ν/ν̄ 同质量但轻子号相反。 | `lake build ProjectionPhysics.Explorations.NeutralHiddenOscillation` 成功（6371 jobs），无 sorry/admit；弱手征、三味、PMNS、CP 数值、精确质量、截面仍未推出；轻子号目前是环流取向信号，不是完整守恒流。未 push。 |
+
+## [2026-12-01] 形式化 | 中微子读出重组（环流/质量/取向/PMNS/holonomy）
+
+| 2026-12-01 | 形式化 | **新增 `ProjectionPhysics/Explorations/NeutrinoRecombination.lean` + `theory-neutrino-recombination.md`** | leo：「把最自然的重组方式写成形式化证明并存档」。定义 `RecombinationPackage = HiddenNeutrino + PMNSData`，把中微子的结构读出打包：① 隐环流电中性；② 质量平方非负；③ 正反同质量；④ 正反轻子号取向相反；⑤ PMNS Jarlskog 在 CP 共轭下变号；⑥ holonomy 共轭信号存在当且仅当它不是共轭不变量；⑦ 纯规范闭合路径 holonomy 为 1。明确弱手征、三味、PMNS 数值、CP 数值、质量数值、截面和完整弱拉氏量仍未推出。 | `lake build ProjectionPhysics.Explorations.NeutralHiddenOscillation ProjectionPhysics.Explorations.NeutrinoRecombination` 成功（6377 jobs），无 sorry/admit；wiki 页、index、current-status、log 已补。本批存档。 |
+
 

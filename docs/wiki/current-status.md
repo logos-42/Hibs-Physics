@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-11-30
+last_confirmed: 2026-12-01
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,21 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-01 session：中微子读出重组（存档）
+
+- 新增 `ProjectionPhysics/Explorations/NeutrinoRecombination.lean`：把中微子的结构读出打包为 `RecombinationPackage = HiddenNeutrino + PMNSData`。
+- 证明：隐环流电中性、质量平方非负、正反同质量、正反轻子号取向相反、PMNS Jarlskog CP-odd 变号、holonomy 作为读出必须非共轭不变、纯规范闭合路径 holonomy 为 1。
+- 明确边界：弱手征、三味谱、PMNS 数值、CP 数值、精确质量、截面、完整弱拉氏量仍未推出。
+- 编译：`lake build` 相关模块成功（6377 jobs），无 sorry/admit；新增 `theory-neutrino-recombination.md` 并补 index/log。本批按要求存档。
+
+## ★ 2026-12-01 session：电中性隐纤维环流（中微子前提重述）
+
+- 新增 `ProjectionPhysics/Explorations/NeutralHiddenOscillation.lean`：把“散度产生电荷；隐纤维环流不产生电荷但贡献质量；环流取向区分 ν/ν̄”写成形式化骨架。
+- 证明：隐纤维环流反向使散度变号、无散度性反向保持、环流总量反向变号、质量平方反向不变且非负、非零环流取向下正反态轻子号相反；常值 +1 环流给最小存在性见证。
+- 解释范围：中微子电中性、质量不来自电荷、ν/ν̄ 同质量但轻子号相反。
+- 边界：弱手征、三味、PMNS、CP 数值、精确质量、截面仍未推出；轻子号目前仍是环流取向信号，不是完整守恒流。
+- 编译：`lake build ProjectionPhysics.Explorations.NeutralHiddenOscillation` 成功（6371 jobs），无 sorry/admit；新增 `theory-neutral-hidden-oscillation.md` 并补 index/log。未 push。
 
 ## ★ 2026-11-30 session：paper3 v1.8 无循环版（间隙不依赖计数公设）
 
