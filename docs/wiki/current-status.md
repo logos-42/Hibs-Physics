@@ -12,6 +12,20 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：倾斜质量比（单一倾角公式）
+
+- 新增 `ProjectionPhysics/Explorations/TiltedMassRatio.lean`：把倾斜圆模代入完整有效质量比。
+- 证明分母：
+  \[
+  c^2-A_x^2-A_y^2/2=c^2(5+2\sin^2\phi)/8
+  \]
+  因而：
+  \[
+  \Delta_{21}/\Delta_{31}=\sin^2\phi/(5+2\sin^2\phi)
+  \]
+- 证明反解公式 \(\sin^2\phi=5\rho/(1-2\rho)\)；观察量级 \(\rho=3/100\) 对应 \(\sin^2\phi=15/94\)。
+- 编译：`lake build ProjectionPhysics.Explorations.TiltedMassRatio` 成功（7179 jobs），无 sorry/admit；新增 `theory-tilted-mass-ratio.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：倾斜圆投影（半径各向异性的几何来源）
 
 - 新增 `ProjectionPhysics/Explorations/TiltedCircleProjection.lean`：把椭圆半径各向异性写成同一圆纤维在倾斜平面上的投影。
