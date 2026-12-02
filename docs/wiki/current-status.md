@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：紧致半角模给平面轨道幅值
+
+- 新增 `ProjectionPhysics/Explorations/CompactPlaneAmplitude.lean`：把紧致半角模波数接到平面圆周轨道速度幅值。
+- 定义 `orbitalSpeedSq = omegaSq * R²`；证明奇数绕数给 \(A^2=c^2(n+1/2)^2\)，最低半角模 \(m=1\) 给 \(A^2=c^2/4\)。
+- 证明最低模有效分母为 \(5c^2/8\) 且非零；最低模圆形基准的质量劈裂为 0。
+- 结论：最低半角模本身只给圆形基准，非零小质量差必须来自椭圆扰动与法向补偿。未推出椭圆扰动来源、0.03、PMNS、CP、弱手征或截面。
+- 编译：`lake build ProjectionPhysics.Explorations.CompactPlaneAmplitude` 成功（7173 jobs），无 sorry/admit；新增 `theory-compact-plane-amplitude.md` 并补 index/log。未 push。
+
 ## ★ 2026-12-02 session：法向补偿周期平均（有效质量比分母）
 
 - 新增 `ProjectionPhysics/Explorations/NormalCompensationAverage.lean`：对逐点法向补偿 \(B(t)^2\) 做周期平均。

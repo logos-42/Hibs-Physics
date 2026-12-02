@@ -342,4 +342,8 @@
 
 | 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/NormalCompensationAverage.lean` + `theory-normal-compensation-average.md`** | leo：「push 后继续根据线索推进」。对法向补偿函数 \(B(t)^2=c^2-(A_x cos ωt)^2-(A_y sin ωt)^2\) 做周期平均，证明 \(\langle B^2\rangle=c^2-A_x^2/2-A_y^2/2\)，有效质量比分母 \(c^2-A_x^2-A_y^2/2\)，有效权重和为 1，质量比公式 \(((A_y^2-A_x^2)/2)/(c^2-A_x^2-A_y^2/2)\)，以及圆形极限零劈裂。 | `lake build ProjectionPhysics.Explorations.NormalCompensationAverage` 成功（7171 jobs），无 sorry/admit；仍未推出具体 \(A_x,A_y,c\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
 
+## [2026-12-02] 形式化 | 紧致半角模给平面轨道幅值
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/CompactPlaneAmplitude.lean` + `theory-compact-plane-amplitude.md`** | leo：「可以继续推进线索」。把紧致半角模波数 \(k=m/(2R)\) 接到平面轨道速度幅值 \(A^2=\omega^2R^2=c^2k^2R^2\)。证明奇数绕数给 \(A^2=c^2(n+1/2)^2\)，最低半角模给 \(A^2=c^2/4\)；有效分母为 \(5c^2/8\) 且非零；最低模圆形基准质量劈裂为 0。结论：非零小质量差必须来自椭圆扰动与法向补偿。 | `lake build ProjectionPhysics.Explorations.CompactPlaneAmplitude` 成功（7173 jobs），无 sorry/admit；仍未推出椭圆扰动来源、0.03、PMNS、CP、弱手征或截面。未 push。 |
+
 
