@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：隐源相位 PMNS（纯规范 CP 判死）
+
+- 新增 `ProjectionPhysics/Explorations/HiddenSourcePMNS.lean`：把“纯规范相位不能制造 CP”写成 Lean 判死。
+- 定义 `phasePMNS`、`FactorizablePhase`、`rephase`；证明酉相位在 Jarlskog plaquette 中相消，Jarlskog 在行列相位重定义下不变。
+- 证明：实 PMNS + 可分解相位 ⇒ \(J=0\)；CP 非零 ⇒ 相位不可分解。
+- 结论：纯规范/可分解 holonomy 相位不能制造 CP；不可约 plaquette phase 是 CP 的结构必要条件。
+- 编译：`lake build ProjectionPhysics.Explorations.HiddenSourcePMNS` 成功（6373 jobs），无 sorry/admit；新增 `theory-hidden-source-pmns.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：完整三方向取向与第三混合
 
 - 新增 `ProjectionPhysics/Explorations/FullOrientationMixing.lean`：把味源基从平面倾斜推广为完整三结构方向正交取向。
