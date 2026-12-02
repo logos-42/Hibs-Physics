@@ -390,6 +390,10 @@
 
 | 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/HiddenSourceCoupling.lean` + `theory-hidden-source-coupling.md`** | leo：「开始根据最干净的继续推进」。把 `FullOrientation` 的输入推进为已有隐流分量在结构方向上的投影：定义 `projectCycle`、`HiddenSourceData`、`fullOrientationOf`；证明反向隐流给反向源投影，隐源正交归一生成完整取向，PMNS 行单位性由 Parseval 推出；构造 3-4-5 隐流源给非零 normal-plane 混合。边界：真实隐流值、PMNS 角数值、CP holonomy、弱手征与截面仍未推出。 | `lake build ProjectionPhysics.Explorations.HiddenSourceCoupling` 成功（6429 jobs），无 sorry/admit；本批完成后 push。 |
 
+## [2026-12-02] 形式化 | 三条线索并行推进：源谱 / holonomy plaquette / 弱顶点边界
+
+| 2026-12-02 | 形式化 | **并行新增 `HiddenSourceSpectrum.lean`、`HolonomyPlaquette.lean`、`WeakVertexBoundary.lean` 及三页 wiki** | leo：「开始并行推进线索，这些线索已经有了位置」。用三个独立子任务分别推进：① 源谱把隐源从外部 cycles 推进为谱模读出，谱正交推出源正交与 PMNS 行单位性；② holonomy plaquette 把 CP 必要条件写成四边 phase defect，证明可分解相位给 Jarlskog 为零；③ 弱顶点边界证明取向反向给反态相反，但不能决定初始 left/right，left/right 需额外表示映射。 | 统一 `lake build` 三个模块成功（6439 jobs），无 sorry/admit；仍未推出真实 PMNS 角、CP 数值、完整弱相互作用或截面。本批完成后 push。 |
+
 ## [2026-12-02] 文档 | README、Paper1-4 说明与 SPEC 清洗为统一理论入口
 
 | 2026-12-02 | 文档 | **重写根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper/README.md`、`paper2/README.md`、`paper3/README.md`、`paper4/README.md`** | leo：「清洗落后的 readme 和各种文档，包括 Paper1234 里面的描述；根据最新进展重写统一大一统理论 README，并给出能手动推导的指导与过程」。本批把旧 HIBS 隐数投影表示论从当前主线降为归档来源/比较对象；主线统一为流动空间理论：\(|C|=c\)、质量=锚定、时间=偏离流动、电磁=空间场运动学、引力=流动非均匀、反引力=\(Q_A\to0\)、离散谱=闭合/绕数/格点起伏。README/SPEC 新增 9 步手动推导链、四层判定与十条阅读指导。Paper3 明确 v1.9：间隙来自 §XII 格点定理而非 MG1 计数公设；Paper4 修正“已发布 v1.1 / 仍在审稿中”矛盾；Paper1 标为历史基线，Paper2 标为条件链且 H1 未标定。 | 只改文档，未改 Lean/数值脚本；H1、第二输入缺口、未实验确认的边界保留。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。未 commit。 |

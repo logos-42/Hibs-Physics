@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：三条线索并行推进（源谱 / holonomy plaquette / 弱顶点边界）
+
+- 并行新增三个 Lean 模块：
+  - `ProjectionPhysics/Explorations/HiddenSourceSpectrum.lean`：把隐源从外部 cycles 推进为谱模读出；谱正交归一推出源正交归一与 PMNS 行单位性。
+  - `ProjectionPhysics/Explorations/HolonomyPlaquette.lean`：把 CP 必要条件写成四指标 plaquette defect；可分解相位给 plaquette 为 1 且 Jarlskog 为零。
+  - `ProjectionPhysics/Explorations/WeakVertexBoundary.lean`：证明隐环流取向反向给 ν/ν̄ 选择相反，但不能决定初始 left/right；left/right 需要额外表示映射。
+- 统一构建三个模块成功（6439 jobs），无 sorry/admit；新增三页 wiki 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：隐源耦合（味源基从隐流投影推出）
 
 - 新增 `ProjectionPhysics/Explorations/HiddenSourceCoupling.lean`：把味源基从 `FullOrientation` 输入推进为隐流分量在三个结构方向上的投影。
