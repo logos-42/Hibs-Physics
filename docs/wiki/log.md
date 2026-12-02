@@ -443,3 +443,7 @@
 ## [2026-12-02] 仓库 | physics 远端创建并推送 master
 
 | 2026-12-02 | 仓库 | **`~/Downloads/physics` 已推送至 GitHub `logos-42/physics`** | leo：「新建远程仓库，名字就叫 physics，英文名仓库，master 分支」。创建公开仓库，描述“统一场论”；本地分支 `main` 改为 `master`，初始提交 `70a2cfd Initial clean Lean proof repository` 已推送；远端默认分支设为 `master`。 | 远端：`https://github.com/logos-42/physics`；`origin/master` 与本地 `master` 同步，工作区干净。 |
+
+## [2026-12-02] 形式化 | 四条干净方向并行推进
+
+| 2026-12-02 | 形式化 | **并行新增 `SpectralSelectionRule.lean`、`HiddenBundleDefect.lean`、`WeakVertexRepresentation.lean`、`MassScaleBridge.lean` 及四页 wiki** | leo：「按照这个方向干净推进，并发执行」。四个独立子任务分别推进：① 谱选择规则从源-谱精确匹配推出单射与 PMNS delta；② 隐纤维缺陷骨架证明纯规范 plaquette=1、单边缺陷非平凡并接 CP 必要条件；③ 弱顶点表示证明 trivial 不能决定手征、defect+初始映射可决定 ν/ν̄ 相反手征；④ 质量尺度桥把 \(\Delta=2g^2/a\) 与半角模 \(\omega^2=c^2/(4R^2)\) 接上，证明共同尺度在质量比中相消。 | 统一 `lake build` 成功（7245 jobs），无 sorry/admit；仍未推出真实 PMNS 角、\(\delta_{CP}\)、eV 质量、完整弱相互作用或截面。本批完成后 push。 |

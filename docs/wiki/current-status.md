@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：四条干净方向并行推进
+
+- 并行新增四个 Lean 模块：
+  - `SpectralSelectionRule.lean`：从“源精确匹配谱模”推出选择规则单射与 PMNS delta 行；
+  - `HiddenBundleDefect.lean`：纯规范 plaquette 为 1，单边缺陷给非平凡 holonomy，并接到 CP 必要条件；
+  - `WeakVertexRepresentation.lean`：trivial 表示不能决定 left/right，defect 表示加初始映射可决定 ν/ν̄ 相反手征；
+  - `MassScaleBridge.lean`：把 \(\Delta=2g^2/a\) 与半角模 \(\omega^2=c^2/(4R^2)\) 接上，证明共同尺度在质量比中相消。
+- 统一构建四个模块成功（7245 jobs），无 sorry/admit；新增四页 wiki 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：三条线索并行推进（源谱 / holonomy plaquette / 弱顶点边界）
 
 - 并行新增三个 Lean 模块：
