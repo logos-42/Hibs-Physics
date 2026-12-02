@@ -12,6 +12,21 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：倾斜圆投影（半径各向异性的几何来源）
+
+- 新增 `ProjectionPhysics/Explorations/TiltedCircleProjection.lean`：把椭圆半径各向异性写成同一圆纤维在倾斜平面上的投影。
+- 证明：
+  \[
+  R_y^2-R_x^2=R_0^2\sin^2\phi
+  \]
+  最低半角参考模给：
+  \[
+  A_y^2-A_x^2=(c^2/4)\sin^2\phi
+  \]
+  质量比分子为 \(c^2\sin^2\phi/8\)。
+- 证明零倾角无半径差、无劈裂；非零 \(\sin\phi\) 给半径差、振幅差与质量劈裂。
+- 编译：`lake build ProjectionPhysics.Explorations.TiltedCircleProjection` 成功（7177 jobs），无 sorry/admit；新增 `theory-tilted-circle-projection.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：椭圆扰动的半径来源
 
 - 新增 `ProjectionPhysics/Explorations/EllipticRadiusPerturbation.lean`：把椭圆扰动写成同一参考隐相位频率下平面两方向半径不同。

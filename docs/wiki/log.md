@@ -350,6 +350,10 @@
 
 | 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/EllipticRadiusPerturbation.lean` + `theory-elliptic-radius-perturbation.md`** | leo：「继续根据线索推进」。把椭圆扰动写成同一参考隐相位频率下平面两方向半径不同：\(A_x^2=\omega^2R_x^2\)、\(A_y^2=\omega^2R_y^2\)。证明参考半角模 \(\omega^2=c^2/(4R_0^2)\)、振幅平方差 \(=\omega^2(R_y^2-R_x^2)\)、半径各向异性给劈裂、等半径无劈裂，并以振幅平方写出质量比。 | `lake build ProjectionPhysics.Explorations.EllipticRadiusPerturbation` 成功（7175 jobs），无 sorry/admit；仍未推出具体 \(R_x,R_y\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
 
+## [2026-12-02] 形式化 | 倾斜圆投影给半径各向异性
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/TiltedCircleProjection.lean` + `theory-tilted-circle-projection.md`** | leo：「继续根据线索推进，每次推进都 push」。搜寻已有线索后确认 Clifford 代数中 σ1/σ2 对称、螺旋 xy 投影为圆；半径各向异性最干净来源是同一圆纤维在倾斜平面上的投影。定义 `TiltedCircleMode`，证明椭圆投影方程、\(R_y^2-R_x^2=R_0^2\sin^2\phi\)、\(A_y^2-A_x^2=(c^2/4)\sin^2\phi\)、零倾角无劈裂、非零 \(\sin\phi\) 给劈裂，并将质量比分子写成 \(c^2\sin^2\phi/8\)。 | `lake build ProjectionPhysics.Explorations.TiltedCircleProjection` 成功（7177 jobs），无 sorry/admit；仍未推出 \(\phi\) 的具体值、0.03、PMNS、CP、弱手征或截面。本批完成后 push。 |
+
 ## [2026-12-02] 文档 | README、Paper1-4 说明与 SPEC 清洗为统一理论入口
 
 | 2026-12-02 | 文档 | **重写根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper/README.md`、`paper2/README.md`、`paper3/README.md`、`paper4/README.md`** | leo：「清洗落后的 readme 和各种文档，包括 Paper1234 里面的描述；根据最新进展重写统一大一统理论 README，并给出能手动推导的指导与过程」。本批把旧 HIBS 隐数投影表示论从当前主线降为归档来源/比较对象；主线统一为流动空间理论：\(|C|=c\)、质量=锚定、时间=偏离流动、电磁=空间场运动学、引力=流动非均匀、反引力=\(Q_A\to0\)、离散谱=闭合/绕数/格点起伏。README/SPEC 新增 9 步手动推导链、四层判定与十条阅读指导。Paper3 明确 v1.9：间隙来自 §XII 格点定理而非 MG1 计数公设；Paper4 修正“已发布 v1.1 / 仍在审稿中”矛盾；Paper1 标为历史基线，Paper2 标为条件链且 H1 未标定。 | 只改文档，未改 Lean/数值脚本；H1、第二输入缺口、未实验确认的边界保留。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。未 commit。 |
