@@ -371,3 +371,27 @@
 ## [2026-12-02] 文档 | 核心推导写入根 README
 
 | 2026-12-02 | 文档 | **`README.md` / `README.zh-CN.md` 新增 §1.5「核心推导：从公设到悬浮」** | leo 提供从公设到工程的完整推导文本，问「这些内容你有办法写进 readme 吗？最核心的推导」。本批把核心链写入两个根 README：\(|C|=c\) → 时间=偏离流动 → 质量=锚定 \(m_{\rm eff}=s(1-\mu)\) → 电磁/四力 → \(\Phi=\tfrac12v^2,a=-\nabla\Phi\) → \(Q_A=0\iff\nabla\Phi=0\) → \(\eta=1-Q_A/Q_{A0}\) → \(\mu_n=1-(1-\eta)^n(1-\mu_0)\) → 同半径反环流 \(\Gamma_1+\Gamma_2=0\Rightarrow Q_A\to0\Rightarrow\eta\to1\) → \(Q_A\approx0\Rightarrow a\approx0\Rightarrow\) 悬浮。写死区分「\(\mu\to1\) 是取消质量/随流，不是悬浮」与「\(Q_A\to0\) 才是悬浮」。实验标准：基础线圈 + H 桥 + MCU/PWM + \(R_{ci}\) 判决，\(R_{ci}>3\sigma\) 进入标定、\(R_{ci}\approx0\) 停装置线。 | 仅文档写入；未新增 Lean 定理、未改数值脚本；并发迁移记录保留、未覆盖；未 commit。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。 |
+
+## [2026-12-02] 迁移 | 干净仓库压缩为九步推导链 Lean 集
+
+| 2026-12-02 | 迁移 | **压缩 `~/Downloads/physics`：删除 69 个无关模块并按项目 README 重写说明** | leo：「目标仓库里面有一些多余的代码需要压缩，比如隐数等无关的探索，需要删除干净；README 也需要重写；大一统理论推导公式可以参考本项目 README」。按 README 九步推导链重新计算 import 闭包：删除 12 个非编译必需 `Archive/` 模块与 57 个无关 `Explorations/` 模块（隐数代数、胶球/色/YM、以太/频带/振动坐标、双缝/黑洞/纠缠、twistor、QFT-flow、质量账本等）。保留 81 个 Lean 文件：主线 21 + Explorations 36 + Archive 编译依赖 12 + SpiralLattice 10 + 顶层 2。保留的 `GlueballBridge`/`SU3Bridge` 仅因主线兼容依赖存在。README 重写为九步公式链（SLS/SM/MC/MS/GQF/SG/GCA/AMC、dτ、m_eff、E/B、四力、Φ/Q_A、η/μ、闭包、v_ph/v_g、S=(C,θ,μ)）与中微子模块清单。 | `lake build` 成功（11001 jobs）；`lake env lean Audit.lean` 成功；`sorry/admit/axiom = 0`、注释文件 = 0；`.lake` 已清理，未 commit。 |
+
+## [2026-12-02] 开源 | MIT 许可证与中英文 README
+
+| 2026-12-02 | 开源 | **为 `~/Downloads/physics` 添加 MIT `LICENSE`，双语 README 成对发布** | leo：「MIT 协议开源，附带中文版 readme」。新增 MIT 许可证（沿用项目版权行 `Copyright (c) 2026 Yuanjie Liu`）；英文 `README.md` 改为默认入口并链接中文版；新增 `README.zh-CN.md`，两版都包含 81 文件压缩范围、九步推导公式链、中微子模块清单、构建命令与诚实边界。 | 文档校验通过：LICENSE 头为 `MIT License`，README 互链与 LICENSE 链接均存在；Lean 文件数仍为 81；未 commit。 |
+
+## [2026-12-02] 文档 | README 隐藏中微子模块清单
+
+| 2026-12-02 | 文档 | **从 `~/Downloads/physics` 英文/中文 README 删除“中微子与隐纤维模块”整节** | leo：「这些内容不在 readme 显示」并给出该节全文。两版 README 均删除模块清单及说明，保留 Step 9 的理论推导内容；后续“构建与检查”和“诚实边界”改为 §3/§4。 | 校验：两版均无该节标题、引导句和模块清单；章节编号连续；未改 Lean 源码，未 commit。 |
+
+## [2026-12-02] 文档 | README 公式改为 GitHub 兼容渲染
+
+| 2026-12-02 | 文档 | **`README.md` / `README.zh-CN.md` 公式语法全量重写** | leo：「目前的 readme 渲染在 GitHub 有问题，重新写一下公式再 push，Paper 并不需要写进去」。把两个根 README 的 `\(...\)` / `\[...\]` 改为 `$...$` / `$$...$$`；`\rm` → `\mathrm{}`；`\tfrac12` → `\tfrac{1}{2}`；移除 `\boxed` 与 `\text{}` 包裹，中文说明移到公式外。仅改 README；Paper 不动，Lean/数值脚本不动，物理口径不变。 | 公式块/行内公式中文残留 0、括号不平衡 0、旧定界符 0；并发迁移/压缩/开源记录保留。门禁：`git diff --check` / `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。 |
+
+## [2026-12-02] 仓库 | 干净目标仓库本地初始提交
+
+| 2026-12-02 | 仓库 | **为 `~/Downloads/physics` 创建本地初始提交** | leo：「push 一下这个目标仓库」。目标仓库当前无 remote，先按门禁完成本地初始提交；提交内容为压缩后的 81 个 Lean 文件、MIT LICENSE、中英文 README、构建配置与晶格入口。 | 门禁：源仓库 `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` / `verify_all.py --fast`；目标仓库此前 `lake build` 与 `Audit.lean` 已通过。推送待用户提供 remote。 |
+
+## [2026-12-02] 仓库 | physics 远端创建并推送 master
+
+| 2026-12-02 | 仓库 | **`~/Downloads/physics` 已推送至 GitHub `logos-42/physics`** | leo：「新建远程仓库，名字就叫 physics，英文名仓库，master 分支」。创建公开仓库，描述“统一场论”；本地分支 `main` 改为 `master`，初始提交 `70a2cfd Initial clean Lean proof repository` 已推送；远端默认分支设为 `master`。 | 远端：`https://github.com/logos-42/physics`；`origin/master` 与本地 `master` 同步，工作区干净。 |

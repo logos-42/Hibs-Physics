@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：README 公式改为 GitHub 兼容渲染
+
+- **用户反馈**：根 README 在 GitHub 渲染有问题；要求重写公式并 push；Paper 不需要写进去。
+- **改动范围**：仅 `README.md` / `README.zh-CN.md`；未改 Paper，未改 Lean/数值脚本。
+- **公式语法**：把 `\(...\)` / `\[...\]` 全量改成 `$...$` / `$$...$$`；把 `\rm` 改成 `\mathrm{}`；把 `\tfrac12` 改成 `\tfrac{1}{2}`。
+- **兼容性清理**：移除 `\boxed` 包裹与 `\text{}` 中的中文/英文说明；中文说明移到公式外普通 Markdown；公式块内不再含中文字符。
+- **校验**：脚本检查两个 README 的公式块/行内公式中文残留、花括号平衡与旧定界符残留，均为 0；`git diff --check`、`wiki_check`、`wiki_lint --strict=v2`、`raw_manifest_check` 通过。
+- **保留边界**：并发的干净证明仓库迁移/压缩/开源记录未覆盖；README 物理口径不变，仅修渲染。
+
 ## ★ 2026-12-02 session：核心推导写入根 README
 
 - **用户请求**：把"从公设 → 数学恒等式 → 反引力条件 → 悬浮条件 → 工程尺寸/功率 → 实验判决"的核心推导写进 README，便于读者手动推导和对外讲述。
@@ -2639,3 +2648,38 @@ leo 方向：「不是从四种力开始，而是从空间流动开始，从构�
 - **晶格支线**：`SpiralLattice` 已作为独立 `lean_lib` 加入 `lakefile.toml`；`Audit.lean` 可打印 13 条主定理公理依赖。
 - **README**：已重写为全量入口说明，列出迁移范围、目录说明、中微子模块清单、构建命令与诚实边界。
 - **验证**：`lake build` 成功（11241 jobs）；`Audit.lean` 成功；`sorry/admit/axiom = 0`；注释文件 = 0；`.lake` 已清理。
+
+## 干净证明仓库压缩（2026-12-02，续）
+
+- **目标**：`~/Downloads/physics`，已 `git init -b main`，未 commit/push。
+- **压缩结果**：删除 69 个无关 Lean 模块，保留 81 个：主线 21 + Explorations 36 + Archive 编译依赖 12 + SpiralLattice 10 + 顶层 2。
+- **删除范围**：隐数代数/事件时钟等非编译依赖，胶球/色/YM、以太/频带/振动坐标、双缝/黑洞/纠缠、twistor、QFT-flow、质量账本等探索。
+- **保留边界**：中微子/隐纤维、质量权重桥、统计/闭包、Maxwell/SpaceField3D、主线反引力/μ 控制、SpiralLattice 全部保留；`GlueballBridge`/`SU3Bridge` 仅为编译兼容依赖。
+- **README**：按项目 README 九步推导链重写，列出公设、dτ、质量/反引力、电磁、四力、Φ/Q_A、η/μ、离散谱、v_ph/v_g、隐纤维前沿与诚实边界。
+- **验证**：`lake build` 成功（11001 jobs）；`Audit.lean` 成功；`sorry/admit/axiom = 0`；注释文件 = 0；`.lake` 已清理。
+
+## 干净证明仓库开源化（2026-12-02，续）
+
+- **目标**：`~/Downloads/physics`，已 `git init -b main`，未 commit/push。
+- **许可证**：新增 MIT `LICENSE`，版权行沿用 `Copyright (c) 2026 Yuanjie Liu`。
+- **README**：英文 `README.md` 为默认入口，`README.zh-CN.md` 为中文版；二者互链并链接 LICENSE。
+- **内容**：两版 README 均包含 81 文件压缩范围、九步统一理论推导链、中微子/隐纤维模块清单、构建命令与诚实边界。
+- **验证**：LICENSE/README 文件存在且链接有效；Lean 文件数仍为 81；本批未改 Lean 源码。
+
+## 干净证明仓库 README 调整（2026-12-02，续）
+
+- **目标**：`~/Downloads/physics` 的 `README.md` 与 `README.zh-CN.md`。
+- **改动**：删除“中微子与隐纤维模块”整节（模块清单与覆盖说明），保留 Step 9 推导链；后续章节重编号为 §3 构建与检查、§4 诚实边界。
+- **验证**：两版 README 均无指定章节文本；未改 Lean 源码，未 commit/push。
+
+## 干净证明仓库本地提交（2026-12-02，续）
+
+- **目标**：`~/Downloads/physics`，分支 `main`。
+- **动作**：创建本地初始提交；当前无 remote，尚未 push。
+- **内容**：81 个 Lean 文件、MIT LICENSE、中英文 README、构建配置、晶格入口与 `.gitignore`。
+
+## 干净证明仓库远端发布（2026-12-02，续）
+
+- **远端**：`https://github.com/logos-42/physics`，PUBLIC，描述“统一场论”，默认分支 `master`。
+- **提交**：`70a2cfd Initial clean Lean proof repository` 已推送到 `origin/master`。
+- **本地**：`~/Downloads/physics` 工作区干净，分支 `master` 跟踪 `origin/master`。
