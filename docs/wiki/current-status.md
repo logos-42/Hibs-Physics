@@ -12,6 +12,13 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：连续速度嵌入（离散种子到平均读出）
+
+- 新增 `ProjectionPhysics/Explorations/ContinuousVelocityEmbedding.lean`：把离散整数速度种子嵌入连续实数速度层。
+- 定义 `RealSpaceVelocity c`、`embedSpaceVelocity`、`realVelocityWeights`；证明连续权重和为 1、非负、差值公式与质量比公式。
+- 构造 `observedContinuousVelocity`，显式实现 \(w_x/w_y=79/94\)；把离散种子与连续读出打包为 `ContinuousEmbeddingPackage`。
+- 编译：`lake build ProjectionPhysics.Explorations.ContinuousVelocityEmbedding` 成功（6411 jobs），无 sorry/admit；新增 `theory-continuous-velocity-embedding.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：离散速度判死（观察倾角需要连续层）
 
 - 新增 `ProjectionPhysics/Explorations/DiscreteVelocityTiltCheck.lean`：检验观察权重比 \(w_x/w_y=79/94\) 能否由整数 `SpaceVelocity` 精确实现。
