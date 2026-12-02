@@ -12,6 +12,20 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：倾斜 PMNS 判死
+
+- 新增 `ProjectionPhysics/Explorations/TiltedPMNSProbe.lean`：测试“味源基与质量谱基的相对旋转是否只由平面倾斜给出”。
+- 证明倾斜味源仍正交归一、PMNS 行单位性仍由 Parseval 推出；PMNS 为二维旋转块：
+  \[
+  U_{xx}=\cos\phi,\quad U_{xy}=\sin\phi,\quad U_{yx}=-\sin\phi,\quad U_{yy}=\cos\phi
+  \]
+- 证明第三方向严格退耦：
+  \[
+  U_{nx}=U_{ny}=U_{xn}=U_{yn}=0,\qquad U_{nn}=1
+  \]
+- 判死结论：纯倾斜不能给第三味混合；第三混合/CP 需要 holonomy 或非标准味源耦合。
+- 编译：`lake build ProjectionPhysics.Explorations.TiltedPMNSProbe` 成功（6423 jobs），无 sorry/admit；新增 `theory-tilted-pmns-probe.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：一个半角模 × 三方向嵌入
 
 - 新增 `ProjectionPhysics/Explorations/HalfModeThreeEmbedding.lean`：用结构方向类型 `PlaneNormalDirection`（planeX / planeY / normal）替代硬写 `Fin 3`。

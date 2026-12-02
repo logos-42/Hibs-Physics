@@ -374,6 +374,10 @@
 
 | 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/HalfModeThreeEmbedding.lean` + `theory-half-mode-three-embedding.md`** | leo：「继续推进」，按全局分析实现“一个半角模 × 三方向嵌入”。用 `PlaneNormalDirection` 替代 `Fin 3`，给结构方向标准基、正交归一与 Parseval；构造结构方向上的最低半角费米型模与 `EmbeddingPackage`；生成谱基和味源，证明 PMNS 恒等、行单位性、质量平方等于方向权重。同步给 `PlaneNormalDirection` 添加显式 `Fintype`。 | `lake build ProjectionPhysics.Explorations.HalfModeThreeEmbedding` 成功（6421 jobs），无 sorry/admit；仍未推出真实 PMNS 混合角、CP、弱手征或截面。本批完成后 push。 |
 
+## [2026-12-02] 形式化/判死 | 倾斜 PMNS 只给二维旋转
+
+| 2026-12-02 | 形式化/判死 | **新增 `ProjectionPhysics/Explorations/TiltedPMNSProbe.lean` + `theory-tilted-pmns-probe.md`** | leo：「开始尝试这个最干净的线索，结束后 push」。测试味源基与质量谱基相对旋转能否只由平面倾斜 φ 给出：构造倾斜味源基，证明正交归一与 PMNS 行单位性；证明 PMNS 为二维旋转块 \(cosφ,sinφ\)，并证明第三方向严格退耦 \(U_{nx}=U_{ny}=U_{xn}=U_{yn}=0,U_{nn}=1\)。判死：纯倾斜不能给第三味混合；第三混合/CP 需要 holonomy 或非标准味源耦合。 | `lake build ProjectionPhysics.Explorations.TiltedPMNSProbe` 成功（6423 jobs），无 sorry/admit；仍未推出 PMNS 三个角、CP、弱手征或截面。本批完成后 push。 |
+
 ## [2026-12-02] 文档 | README、Paper1-4 说明与 SPEC 清洗为统一理论入口
 
 | 2026-12-02 | 文档 | **重写根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper/README.md`、`paper2/README.md`、`paper3/README.md`、`paper4/README.md`** | leo：「清洗落后的 readme 和各种文档，包括 Paper1234 里面的描述；根据最新进展重写统一大一统理论 README，并给出能手动推导的指导与过程」。本批把旧 HIBS 隐数投影表示论从当前主线降为归档来源/比较对象；主线统一为流动空间理论：\(|C|=c\)、质量=锚定、时间=偏离流动、电磁=空间场运动学、引力=流动非均匀、反引力=\(Q_A\to0\)、离散谱=闭合/绕数/格点起伏。README/SPEC 新增 9 步手动推导链、四层判定与十条阅读指导。Paper3 明确 v1.9：间隙来自 §XII 格点定理而非 MG1 计数公设；Paper4 修正“已发布 v1.1 / 仍在审稿中”矛盾；Paper1 标为历史基线，Paper2 标为条件链且 H1 未标定。 | 只改文档，未改 Lean/数值脚本；H1、第二输入缺口、未实验确认的边界保留。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。未 commit。 |
