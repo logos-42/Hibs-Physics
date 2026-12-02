@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：隐源耦合（味源基从隐流投影推出）
+
+- 新增 `ProjectionPhysics/Explorations/HiddenSourceCoupling.lean`：把味源基从 `FullOrientation` 输入推进为隐流分量在三个结构方向上的投影。
+- 定义 `projectCycle`、`HiddenSourceData`、`fullOrientationOf`；证明反向隐流给反向源投影。
+- 证明：隐源投影正交归一即生成完整取向；PMNS 矩阵元等于隐源投影；行单位性仍由 Parseval 推出。
+- 构造 3-4-5 隐流源 `pythagoreanSourceCoupling`，证明它产生非零 normal-plane 混合。
+- 边界：未推出真实隐流值、PMNS 角数值、CP holonomy、弱手征或截面。
+- 编译：`lake build ProjectionPhysics.Explorations.HiddenSourceCoupling` 成功（6429 jobs），无 sorry/admit；新增 `theory-hidden-source-coupling.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：隐源相位 PMNS（纯规范 CP 判死）
 
 - 新增 `ProjectionPhysics/Explorations/HiddenSourcePMNS.lean`：把“纯规范相位不能制造 CP”写成 Lean 判死。
