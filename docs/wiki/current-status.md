@@ -12,6 +12,13 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：椭圆扰动的半径来源
+
+- 新增 `ProjectionPhysics/Explorations/EllipticRadiusPerturbation.lean`：把椭圆扰动写成同一参考隐相位频率下平面两方向半径不同。
+- 证明 \(A_y^2-A_x^2=\omega^2(R_y^2-R_x^2)\)；最低半角参考模给 \(\omega^2=c^2/(4R_0^2)\)；等半径无劈裂，半径平方不同则产生劈裂。
+- 证明以振幅平方写的质量比公式，并把质量比分子接到半径各向异性。
+- 编译：`lake build ProjectionPhysics.Explorations.EllipticRadiusPerturbation` 成功（7175 jobs），无 sorry/admit；新增 `theory-elliptic-radius-perturbation.md` 并补 index/log。未 push。
+
 ## ★ 2026-12-02 session：README 公式改为 GitHub 兼容渲染
 
 - **用户反馈**：根 README 在 GitHub 渲染有问题；要求重写公式并 push；Paper 不需要写进去。
