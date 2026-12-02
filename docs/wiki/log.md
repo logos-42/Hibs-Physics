@@ -338,4 +338,8 @@
 
 | 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/NormalCompensation.lean` + `theory-normal-compensation.md`** | leo：「可以继续推进」。把常量法向改成由逐点恒速反解出的相位函数 \(B(t)^2=c^2-(A_x cos ωt)^2-(A_y sin ωt)^2\)。证明逐点总速补偿、端点公式、圆形时恒定、椭圆时必变、端点补偿差 \(B_q²−B_0²=A_x²−A_y²\)、法向平方非负条件，以及 gap_ratio 分母的相位补偿差。 | `lake build ProjectionPhysics.Explorations.NormalCompensation` 成功（7169 jobs），无 sorry/admit；仍未推出具体 \(A_x,A_y,c\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
 
+## [2026-12-02] 形式化 | 法向补偿周期平均与有效质量比分母
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/NormalCompensationAverage.lean` + `theory-normal-compensation-average.md`** | leo：「push 后继续根据线索推进」。对法向补偿函数 \(B(t)^2=c^2-(A_x cos ωt)^2-(A_y sin ωt)^2\) 做周期平均，证明 \(\langle B^2\rangle=c^2-A_x^2/2-A_y^2/2\)，有效质量比分母 \(c^2-A_x^2-A_y^2/2\)，有效权重和为 1，质量比公式 \(((A_y^2-A_x^2)/2)/(c^2-A_x^2-A_y^2/2)\)，以及圆形极限零劈裂。 | `lake build ProjectionPhysics.Explorations.NormalCompensationAverage` 成功（7171 jobs），无 sorry/admit；仍未推出具体 \(A_x,A_y,c\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
+
 

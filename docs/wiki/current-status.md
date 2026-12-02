@@ -12,6 +12,24 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：法向补偿周期平均（有效质量比分母）
+
+- 新增 `ProjectionPhysics/Explorations/NormalCompensationAverage.lean`：对逐点法向补偿 \(B(t)^2\) 做周期平均。
+- 证明：
+  \[
+  \langle B^2\rangle=c^2-A_x^2/2-A_y^2/2
+  \]
+  有效分母：
+  \[
+  \langle B^2\rangle-A_x^2/2=c^2-A_x^2-A_y^2/2
+  \]
+- 证明有效权重和为 1、有效质量比公式：
+  \[
+  (E_y-E_x)/(E_z-E_x)=((A_y^2-A_x^2)/2)/(c^2-A_x^2-A_y^2/2)
+  \]
+  以及圆形极限零劈裂。
+- 编译：`lake build ProjectionPhysics.Explorations.NormalCompensationAverage` 成功（7171 jobs），无 sorry/admit；新增 `theory-normal-compensation-average.md` 并补 index/log。未 push。
+
 ## ★ 2026-12-02 session：法向补偿函数（逐点恒速下的非零劈裂条件）
 
 - 新增 `ProjectionPhysics/Explorations/NormalCompensation.lean`：把上一轮判死中的法向常量改为由逐点恒速反解的相位函数：
