@@ -322,4 +322,8 @@
 
 | 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/PlaneNormalLadder.lean` + `theory-plane-normal-ladder.md`** | leo：「根据干净待办推导，推导结束 push」。实现 C1/C2/C3 的结构部分：定义 `swapPlaneXY` 并证明对合、权重与能量 X/Y 同步交换；证明 `sigma3_ne_sigma1`、`sigma3_ne_sigma2` 与 Clifford 法向签名；定义 `PlaneNormalDirection` 和 `energyAt`，证明平面等速平方给简并、法向速平方差给 \(E_z\neq E_x\)。边界：未推出具体 \(v_i\)、0.03、味映射、CP holonomy、弱顶点、截面。 | `lake build ProjectionPhysics.Explorations.PlaneNormalLadder` 成功（6415 jobs），无 sorry/admit；wiki/index/log 已补。本批完成后 push。 |
 
+## [2026-12-02] 形式化 | 平面速度时间平均
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/PlanarVelocityAverage.lean` + `theory-planar-velocity-average.md`** | leo：「根据干净线索完成下一步形式化证明」。把平面 x/y 近对称从瞬时假设改成周期平均定理：定义 `meanSquare`，证明常值均方、`meanSquare_cos`、`meanSquare_sin`，得 \(A\cos(\omega t)\) 与 \(A\sin(\omega t)\) 在一周期 \(2π/ω\) 上均方相等且为 \(A²/2\)；常值法向 \(B\) 均方为 \(B²\)，若 \(B²\ne A²/2\) 则法向分叉；同除以 \(c²\) 后平面权重仍相等。 | `lake build ProjectionPhysics.Explorations.PlanarVelocityAverage` 成功（7155 jobs），无 sorry/admit；未推出具体 \(A,B\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
+
 

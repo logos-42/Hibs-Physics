@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：平面速度时间平均（干净待办下一步）
+
+- 新增 `ProjectionPhysics/Explorations/PlanarVelocityAverage.lean`：把“平面双子方向近对称”从瞬时假设改成周期平均定理。
+- 证明圆周/螺旋平面运动 \(v_x=A\cos(\omega t)\)、\(v_y=A\sin(\omega t)\) 在一周期 \(T=2\pi/\omega\) 上均方相等且都等于 \(A^2/2\)；常值法向 \(B\) 的均方为 \(B^2\)。
+- 证明若 \(B^2\ne A^2/2\)，法向均方与平面均方分叉；同除以 \(c^2\) 后平面权重仍相等。
+- 这给“两近一远”质量结构提供了周期平均来源，不推出具体 \(A,B\)、0.03、PMNS、CP、弱手征或截面。
+- 编译：`lake build ProjectionPhysics.Explorations.PlanarVelocityAverage` 成功（7155 jobs），无 sorry/admit；新增 `theory-planar-velocity-average.md` 并补 index/log。未 push。
+
 ## ★ 2026-12-02 session：平面/法向阶梯（干净待办第一批）
 
 - 新增 `ProjectionPhysics/Explorations/PlaneNormalLadder.lean`：按清理后的待办推进 C1/C2/C3 的结构部分。
