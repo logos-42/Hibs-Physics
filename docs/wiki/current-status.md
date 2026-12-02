@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：离散速度判死（观察倾角需要连续层）
+
+- 新增 `ProjectionPhysics/Explorations/DiscreteVelocityTiltCheck.lean`：检验观察权重比 \(w_x/w_y=79/94\) 能否由整数 `SpaceVelocity` 精确实现。
+- 证明：不存在整数 \(a,b\ne0\) 使 \(a^2/b^2=79/94\)，即 \(94a^2=79b^2\) 无非零整数解；证明使用 mod 4 无限下降。
+- 证明：存在实数速度 \(x=\sqrt{79/752},y=\sqrt{94/752},z=\sqrt{579/752},c=1\)，满足 \(x^2+y^2+z^2=c^2\) 且 \((x^2/c^2)/(y^2/c^2)=79/94\)。
+- 结论：离散整数速度不能精确承载观察倾角；需要连续/平均流动层。这不是新本体，而是前提层定位。
+- 编译：`lake build ProjectionPhysics.Explorations.DiscreteVelocityTiltCheck` 成功（6371 jobs），无 sorry/admit；新增 `theory-discrete-velocity-tilt-check.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：倾角 / 速度权重桥
 
 - 新增 `ProjectionPhysics/Explorations/VelocityTiltBridge.lean`：把倾斜角接回已有 SLS1 三方向速度权重。
