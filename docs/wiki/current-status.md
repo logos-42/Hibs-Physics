@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：完整三方向取向与第三混合
+
+- 新增 `ProjectionPhysics/Explorations/FullOrientationMixing.lean`：把味源基从平面倾斜推广为完整三结构方向正交取向。
+- 证明任意完整取向的 PMNS 行单位性仍由 Parseval 推出；平面倾斜仍是其特例且第三方向退耦。
+- 构造 3-4-5 勾股取向，证明 PMNS 中 \(U_{xn}=4/5\)、\(U_{nx}=-4/5\)，从而第三混合不需要新本体，只需要味源基不被限制在平面内。
+- 边界：未推出真实 PMNS 角、CP 相位、弱手征或截面；CP 仍需非平凡 holonomy。
+- 编译：`lake build ProjectionPhysics.Explorations.FullOrientationMixing` 成功（6425 jobs），无 sorry/admit；新增 `theory-full-orientation-mixing.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：倾斜 PMNS 判死
 
 - 新增 `ProjectionPhysics/Explorations/TiltedPMNSProbe.lean`：测试“味源基与质量谱基的相对旋转是否只由平面倾斜给出”。
