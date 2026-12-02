@@ -90,6 +90,13 @@ inductive PlaneNormalDirection where
   | normal
   deriving DecidableEq
 
+/-- 结构方向是有限类型：两个平面方向 + 一个法向。 -/
+instance : Fintype PlaneNormalDirection where
+  elems := { .planeX, .planeY, .normal }
+  complete := by
+    intro d
+    cases d <;> simp
+
 /-- 方向到质量能量的映射。 -/
 def energyAt (w : ThreeDirectionWeights) (l : TwoLevelSpectrum) :
     PlaneNormalDirection → ℝ

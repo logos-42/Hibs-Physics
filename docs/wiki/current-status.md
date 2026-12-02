@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：一个半角模 × 三方向嵌入
+
+- 新增 `ProjectionPhysics/Explorations/HalfModeThreeEmbedding.lean`：用结构方向类型 `PlaneNormalDirection`（planeX / planeY / normal）替代硬写 `Fin 3`。
+- 证明结构方向标准基的正交归一与 Parseval；构造 `PlaneNormalDirection` 上的最低半角费米型模；定义 `EmbeddingPackage`。
+- 构造谱基和味源，证明 PMNS 重叠为恒等矩阵、行单位性由 Parseval 推出、质量模质量平方等于方向权重。
+- 同步给 `PlaneNormalDirection` 添加显式 `Fintype` 实例。
+- 编译：`lake build ProjectionPhysics.Explorations.HalfModeThreeEmbedding` 成功（6421 jobs），无 sorry/admit；新增 `theory-half-mode-three-embedding.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：连续速度嵌入（离散种子到平均读出）
 
 - 新增 `ProjectionPhysics/Explorations/ContinuousVelocityEmbedding.lean`：把离散整数速度种子嵌入连续实数速度层。
