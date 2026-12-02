@@ -326,4 +326,16 @@
 
 | 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/PlanarVelocityAverage.lean` + `theory-planar-velocity-average.md`** | leo：「根据干净线索完成下一步形式化证明」。把平面 x/y 近对称从瞬时假设改成周期平均定理：定义 `meanSquare`，证明常值均方、`meanSquare_cos`、`meanSquare_sin`，得 \(A\cos(\omega t)\) 与 \(A\sin(\omega t)\) 在一周期 \(2π/ω\) 上均方相等且为 \(A²/2\)；常值法向 \(B\) 均方为 \(B²\)，若 \(B²\ne A²/2\) 则法向分叉；同除以 \(c²\) 后平面权重仍相等。 | `lake build ProjectionPhysics.Explorations.PlanarVelocityAverage` 成功（7155 jobs），无 sorry/admit；未推出具体 \(A,B\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
 
+## [2026-12-02] 形式化 | 平均权重桥：周期平均接入质量比
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/AveragedWeightBridge.lean` + `theory-averaged-weight-bridge.md`** | leo：「寻找最干净线索然后推进」。把周期均方接入已有 `gap_ratio`，定义椭圆平面运动平均权重 \(w_x=(A_x²/2)/c²\)、\(w_y=(A_y²/2)/c²\)、\(w_z=B²/c²\)。证明归一化、圆形极限平面权重相等、法向分叉与质量比公式 \((E_y−E_x)/(E_z−E_x)=((A_y²−A_x²)/2)/(B²−A_x²/2)\)。 | `lake build ProjectionPhysics.Explorations.AveragedWeightBridge` 成功（7165 jobs），无 sorry/admit；仍未推出具体 \(A_x,A_y,B\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
+
+## [2026-12-02] 形式化/判死 | 逐点恒速判死与法向补偿
+
+| 2026-12-02 | 形式化/判死 | **新增 `ProjectionPhysics/Explorations/StrictSpeedBoundary.lean` + `theory-strict-speed-boundary.md`** | leo：「可以继续推进」。严格检验逐点恒速前提：若 \(v_x=A_x cos ωt\)、\(v_y=A_y sin ωt\)、法向常量 \(B\)，且逐点总速恒定，则在 \(t=0\) 与四分之一周期比较得 \(A_x²=A_y²\)，平面质量比为 0。证明法向补偿公式 \(B_q²−B_0²=A_x²−A_y²\)：非零椭圆度必须伴随法向平方变化。 | `lake build ProjectionPhysics.Explorations.StrictSpeedBoundary` 成功（7167 jobs），无 sorry/admit；未推出具体 \(B(t)\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
+
+## [2026-12-02] 形式化 | 法向补偿函数
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/NormalCompensation.lean` + `theory-normal-compensation.md`** | leo：「可以继续推进」。把常量法向改成由逐点恒速反解出的相位函数 \(B(t)^2=c^2-(A_x cos ωt)^2-(A_y sin ωt)^2\)。证明逐点总速补偿、端点公式、圆形时恒定、椭圆时必变、端点补偿差 \(B_q²−B_0²=A_x²−A_y²\)、法向平方非负条件，以及 gap_ratio 分母的相位补偿差。 | `lake build ProjectionPhysics.Explorations.NormalCompensation` 成功（7169 jobs），无 sorry/admit；仍未推出具体 \(A_x,A_y,c\)、0.03、PMNS、CP、弱手征或截面。未 push。 |
+
 

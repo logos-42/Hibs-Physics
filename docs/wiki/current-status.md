@@ -12,6 +12,38 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：法向补偿函数（逐点恒速下的非零劈裂条件）
+
+- 新增 `ProjectionPhysics/Explorations/NormalCompensation.lean`：把上一轮判死中的法向常量改为由逐点恒速反解的相位函数：
+  \[
+  B(t)^2=c^2-(A_x\cos\omega t)^2-(A_y\sin\omega t)^2
+  \]
+- 证明：平面两分量加法向补偿逐点等于 \(c^2\)；圆形 \(A_x^2=A_y^2\) 时 \(B(t)^2\) 恒定；椭圆 \(A_x^2\ne A_y^2\) 时 \(B(t)^2\) 必变；端点补偿差 \(B_q^2-B_0^2=A_x^2-A_y^2\)。
+- 证明 gap_ratio 分母 \(B(t)^2-A_x^2/2\) 也随相位补偿，端点差同样为 \(A_x^2-A_y^2\)；圆形极限分母为 \(c^2-3A^2/2\)。
+- 编译：`lake build ProjectionPhysics.Explorations.NormalCompensation` 成功（7169 jobs），无 sorry/admit；新增 `theory-normal-compensation.md` 并补 index/log。未 push。
+
+## ★ 2026-12-02 session：逐点恒速判死与法向补偿
+
+- 新增 `ProjectionPhysics/Explorations/StrictSpeedBoundary.lean`：严格检验“逐点恒速 + 常量法向”是否能给非零平面质量劈裂。
+- 证明：在 \(t=0\) 与四分之一周期处比较，严格恒速强迫 \(A_x^2=A_y^2\)，因此平面质量比为 0。
+- 证明法向补偿公式：
+  \[
+  B_q^2-B_0^2=A_x^2-A_y^2
+  \]
+  因此若要有非零小平面劈裂，法向分量必须随相位变化，不能保持常量。
+- 编译：`lake build ProjectionPhysics.Explorations.StrictSpeedBoundary` 成功（7167 jobs），无 sorry/admit；新增 `theory-strict-speed-boundary.md` 并补 index/log。未 push。
+
+## ★ 2026-12-02 session：平均权重桥（周期平均接到质量比）
+
+- 新增 `ProjectionPhysics/Explorations/AveragedWeightBridge.lean`：把平面周期均方接入已有 `gap_ratio`。
+- 定义椭圆平面运动 \(A_x\cos\omega t,A_y\sin\omega t\) 与常量法向 \(B\) 的平均权重；证明归一化条件、圆形极限平面权重相等、法向分叉，以及质量比公式：
+  \[
+  (E_y-E_x)/(E_z-E_x)=((A_y^2-A_x^2)/2)/(B^2-A_x^2/2)
+  \]
+- 圆形极限 \(A_x=A_y\) 给零平面劈裂；椭圆度给小质量差，法向失配给大质量差。
+- 仍不推出具体 \(A_x,A_y,B\)、0.03、PMNS、CP、弱手征或截面。
+- 编译：`lake build ProjectionPhysics.Explorations.AveragedWeightBridge` 成功（7165 jobs），无 sorry/admit；新增 `theory-averaged-weight-bridge.md` 并补 index/log。未 push。
+
 ## ★ 2026-12-02 session：平面速度时间平均（干净待办下一步）
 
 - 新增 `ProjectionPhysics/Explorations/PlanarVelocityAverage.lean`：把“平面双子方向近对称”从瞬时假设改成周期平均定理。
