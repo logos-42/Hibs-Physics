@@ -12,6 +12,24 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：倾角 / 速度权重桥
+
+- 新增 `ProjectionPhysics/Explorations/VelocityTiltBridge.lean`：把倾斜角接回已有 SLS1 三方向速度权重。
+- 证明：
+  \[
+  w_x=\cos^2\phi/8,\quad w_y=1/8,\quad w_z=(6+\sin^2\phi)/8
+  \]
+  因而：
+  \[
+  w_x/w_y=\cos^2\phi,\qquad \sin^2\phi=1-w_x/w_y
+  \]
+- 证明质量比权重形式：
+  \[
+  \Delta_{21}/\Delta_{31}=(w_y-w_x)/(7w_y-2w_x)
+  \]
+  观察量级 \(3/100\) 对应 \(w_x/w_y=79/94\)。
+- 编译：`lake build ProjectionPhysics.Explorations.VelocityTiltBridge` 成功（7181 jobs），无 sorry/admit；新增 `theory-velocity-tilt-bridge.md` 并补 index/log。本批完成后 push。
+
 ## ★ 2026-12-02 session：倾斜质量比（单一倾角公式）
 
 - 新增 `ProjectionPhysics/Explorations/TiltedMassRatio.lean`：把倾斜圆模代入完整有效质量比。
