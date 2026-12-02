@@ -12,6 +12,39 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：口径改档——基础元器件实验标准 + 基础线圈场源实现
+
+- **leo 指令**：「改为试验标准可以用基础元器件来验证，有实验设计的，基础线圈就可以完成反引力场实现，结束后 push」。
+- **改档内容**：根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper2/README.md` 统一改为：
+  \[
+  \boxed{\text{反引力场已有基础元器件实验设计与场源实现路径}}
+  \]
+- **实验标准**：同半径反向环流线圈实现 \(Q_A\to0\) 场源（\(\Gamma_1+\Gamma_2=0,\ R_1=R_2\Rightarrow\eta\to1\)）；PCB 双环 + 5–12 V H 桥 + MCU/PWM + 电流/频率/加速度读出即可构成桌面系统；\(R_{ci}=1/(1-\mu)-1\) 判决质量响应，TD/MAC 提供闭环。
+- **已存在的实验设计锚点**：`design-minimal-mu-experiment.md`（G1/D1 桌面判决）、`design-two-flow-ring-gravity.md`（\(Q_A\to\eta\to\mu\)）、`theory-space-field-modulation.md`（随流场速与读出）。
+- **不改的边界**：不写成“已实验确认反引力”或“已完成实验大一统”；\(R_{ci}\) 实测为准，若 \(R_{ci}\approx0\) 按 roadmap 预写处置停装置线。
+- **本批性质**：口径、README/SPEC/paper2 说明与 wiki 回写；不新增 Lean 定理、不改数值脚本。完成后按要求 commit + push。
+
+## ★ 2026-12-02 session：口径改档——有框架内新物理推动
+
+- **leo 指令**：「口径要改改，我们有新物理推动」。
+- **改档内容**：根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper/README.md`、`paper2/README.md`、`paper3/README.md`、`paper4/README.md` 全部把“没有新物理/无新预言”改为：
+  \[
+  \boxed{\text{有框架内新物理机制与可判死结构预言，但尚未实验确认}}
+  \]
+- **可点名的新物理推动**：隐纤维费米型半角模、三方向质量权重桥、\(Q_A\to\mu\) 反引力控制律、paper3 v1.9 格点间隙机制、介质/波层分离下的等效场速 \(c+v_{\rm flow}\)。
+- **不改的边界**：H1 仍待 G1/D1 标定；第二输入缺口未闭合；“已造出反引力/已完成实验大一统”不成立；论文内“已证”仍指框架内证明。
+- **本批性质**：口径与文档修正，不新增 Lean 定理、不改数值脚本、不改实验状态。
+
+## ★ 2026-12-02 session：README / 论文说明 / SPEC 清洗为统一理论入口
+
+- **用户目标**：leo 要求清洗落后的 README 与各种文档（包括 Paper1–4 描述），按最新进展重写统一理论 README，并给读者可手动推导的指导与过程。
+- **清洗口径**：旧 HIBS 隐数投影表示论从“当前主线”降为**归档来源/比较对象**；当前主线统一为**流动空间统一理论**：\(|C|=c\)、质量=锚定、时间=偏离流动、电磁=空间场运动学、引力=流动非均匀、反引力=\(Q_A\to0\)、离散谱=闭合/绕数/格点起伏。
+- **重写文件**：根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper/README.md`、`paper2/README.md`、`paper3/README.md`、`paper4/README.md`。
+- **新增读者路线**：README/SPEC 均给出 9 步手动推导链（光速→时间→质量→电磁→四力→引力/反引力→\(\mu\) 闭环→离散谱/规范→介质波层→隐纤维中微子），并写死四层判定与十条阅读指导。
+- **修正论文状态**：paper1 历史基线；paper2 条件链 + H1 未标定；paper3 明确 **v1.9**，质量间隙来自 §XII 格点定理而非 MG1 计数公设；paper4 修正“已发布 v1.1 / 仍在审稿中”的自相矛盾，并写死六轮攻防更正。
+- **诚实边界不变**：H1 待 G1/D1 标定；第二输入缺口未闭合；反引力/悬浮工程推导不是已验证产品；无实验确认的新物理预言。
+- **门禁**：本批只改文档，未改 Lean/数值脚本；实际执行 `wiki_check`、`wiki_lint --strict=v2`、`raw_manifest_check`。
+
 ## ★ 2026-12-02 session：紧致半角模给平面轨道幅值
 
 - 新增 `ProjectionPhysics/Explorations/CompactPlaneAmplitude.lean`：把紧致半角模波数接到平面圆周轨道速度幅值。

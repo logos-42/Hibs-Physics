@@ -1,213 +1,366 @@
-# ProjectionPhysics — 代数涌现物理学（Lean 4 草案）
+# ProjectionPhysics — 流动空间统一理论（Lean 4 / 可复算研究仓）
 
-> **上游材料**：HIBS 论文（三公理隐藏空间桥接系统，刘元杰 & 徐依娜）+
-> 与 Gemini 的六轮推导对话（`/Users/apple/lean/HIBS/gemini/`）。
-> 本仓库: [github.com/logos-42/Hibs-Physics](https://github.com/logos-42/Hibs-Physics) ·
-> HIBS 开源仓库: [github.com/logos-42/Lean_HIBS](https://github.com/logos-42/Lean_HIBS)
+> **最新状态锚点（2026-12-02）**：本仓库的主线不再是“HIBS 隐藏空间投影代数”。
+> 旧 HIBS 线已归档为来源与比较对象；当前主线是 **流动空间统一理论**：
+> **空间场 \(C\) 是唯一动力学场，\(|C|=c\)；质量是内部运动对空间流动的锚定；
+> 时间是偏离空间流动；引力是流动非均匀；电磁是空间场运动学；
+> 离散谱、规范结构和反引力控制都从这套本体逐层推出。**
 >
-> **工程目标**：证明"物理即代数的表示"——从 HIBS 公理 (S, ⊕, ⊗) 与非单射
-> 投影 π 出发，所有物理量（度规、能量、动量、质量、自旋）都是
-> **Image 二次型 Q 与 Kernel 标量 K 的必然表示**，而非人为定义。
+> **口径更新（2026-12-02）**：本仓不再写成“没有新物理”。当前说法是：
+> **已有框架内新物理机制与可判死结构预言**——隐纤维半角模、三方向权重桥、
+> \(Q_A\to\mu\) 反引力控制、格点间隙、场速 \(c+v_{\rm flow}\) 等——它们正在推动
+> 理论继续前进。
 >
-> English: [README.md](README.md) · 数学草案细节: [SPEC.md](SPEC.md) ·
-> **论文**: [paper/projection-physics.tex](paper/projection-physics.tex)（英文版，
-> REVTeX 单栏 preprint）+ [projection-physics-zh.tex](paper/projection-physics-zh.tex)（中文版）；
-> 两版均已加 §8 探索汇总（自旋涌现/双缝谐波/分形 KBC/胶球耦合）。
-> **许可证**: [MIT](LICENSE)
+> **实验标准**：反引力场已有基础元器件实验设计；**基础线圈即可完成场源实现**，
+> 用 \(Q_A\to0\) 定义场、用 \(R_{ci}=1/(1-\mu)-1\) 判决质量响应。
+> 组件层级是 PCB 双层反绕线圈 + 5–12 V H 桥 + MCU/PWM + 电流/频率/加速度读出；
+> 是否达到目标 \(\mu\) 由实测判决，不把设计写成已完成实验。
 
-## 核心主张
-
-> **任何可观测量都只是两个对象的函数：**
-> **Image**（π(S) 上的二次型 Q）与 **Kernel**（ker π 的标量不变量 κ）。
-> 不存在第三种自由度。
-
-若此 *表示完备性* 成立，则：质量 = 核的标量表示；度规 = Q 诱导的双线性形式；
-动量 = 乘法流（Flow）的投影；自旋/狄拉克结构 = Q 的 Clifford 表示。
-已知物理（牛顿、麦克斯韦、薛定谔、狄拉克、爱因斯坦）成为极限特例，
-核空间中标准物理忽略的部分则产生全新预言（质量融化、因果指纹）。
-
-## 已证明（编译通过，无 sorry）
-
-```
-observables_depend_only_on_image     Kernel 不可观测：π(s_im + s_ker) = π s_im
-invariant_factor_through_projection  可观测量必然因子化通过投影：I = J ∘ π
-left_inverse_of_injective            单射嵌入 ⟹ 存在左逆投影（HIBS 6.5 一般化）
-kernel_mass_zero_on_trivial_kernel   平凡核 ⟹ 核质量为零
-nontrivial_kernel_gives_internal_degree  非平凡核 ⟹ 存在内部自由度
-matMul_assoc / matMul_add_right      矩阵算法：2×2 复矩阵乘法结合律/分配律（A1–A4）
-sigma1_sq ... anticommute ...        自旋：Pauli 生成元平方 = I、反交换（C1–C2）
-i_emerges_from_clifford              ★ (σ₁σ₂)² = -1：虚数单位从反交换涌现（C3）
-sigma3_from_sigma1_sigma2            σ₃ = i·σ₁σ₂：第三生成元从前两个涌现（C4）
-spinor_rep_hom                       (MN)ψ = M(Nψ)：自旋表示是同态（C5）
-sigma1_sigma2_eq ... (×6)            完整乘法表：σᵢσⱼ = δᵢⱼI − iεᵢⱼₖσₖ（C6）
-cVecSpace / reProj_linear            ℂ 是 2 维实向量空间；Re 是线性映射（L1–L2）
-kernel_smul_closed                   ★ 核在数乘下封闭，核是子空间（L3）
-rank_nullity_complex_re              ★ dim ℂ = dim ker(Re) + dim im(Re) = 1+1（L5）
-polarization                         极化恒等式：2B(x,y) = Q(x+y) − Q(x) − Q(y)（L6）
-projection_generates_state           ★ 投影产生状态：无状态源经投影获得状态（H1–H5）
-quat_i_sq ... quat_ijk_minus_one     ★ i²=j²=k²=ijk=-1 从 Clifford 反交换涌现（Q1–Q3）
-quatToMat_mul                        ★ 四元数 ⊂ Mat2 = Cℓ(3) 表示，保加法保乘法（Q5）
-realImagProjection                   ★ 互补投影对 {Π_re, Π_im}：幂等+正交+完备（PA2）
-kernel_mul_leaks_to_image            ★ 核质量泄露：i·i=-1 且 Re(i²)=-1≠0（PA7）
-cKernelBiForm                        ★ 核上双线性形式：Q(k) = κ(k)，核张量 = 质量候选（PA8）
-```
-
-### 核心证明思路
-
-- **C1 因子化**：可观测量"不区分同一观测值的微观态"（π s₁ = π s₂ ⟹ I s₁ = I s₂）。
-  定义 J(v) := I(选一个 s 使 π s = v)，则 I = J ∘ π。**一切可观测的都是 π(s) 的函数**
-  ——核只贡献标量自由度（如维度），这正是质量猜想需要的。
-- **K5 左逆**：ι 单射 ⟹ 像上每个 v 有唯一原像 ⟹ 取原像即得 π 使 π ∘ ι = id。
-  **投影不是假设，而是嵌入单射性的必然结果**（HIBS 定理 6.5 的一般形式）。
-- **K3 Kernel 不可观测**：往态里加任意核元素，观测值不变——完备性的地基。
-
-## 隐数主线(2026-08-06 方向)
-
-**隐数 ≠ 复数的另一种写法**。隐数的第一性不是 i²=-1,而是**投影幂等 P²=P**(状态生成机制)。
-
-```
-复数/四元数(比较对象):             隐数(主线):
-  单位元 → 乘法规则 → 旋转            潜在对象 → 映射/投影 → 状态出现
-```
-
-- **隐数空间**(H1–H5):无状态向量 = `observed = none`;投影产生状态;不同投影给不同状态;幂等投影 Π = ι∘Re;方向 = Re·1 + Im·i
-- **投影代数**(PA1–PA8,主线):互补投影对(幂等/正交/完备)是状态生成机制的代数公理;复合表 = **半群**而非群(Π_re 非单射,确定性来自信息损失);**核质量泄露**(核乘法不封闭:i·i=-1 泄漏到实轴);**核张量**(核上双线性形式 Q(k)=κ(k),质量候选 m²=κ)
-- **四元数**(Q1–Q7,比较对象):i²=j²=k²=ijk=-1 是 Clifford 反交换的必然表示——隐数空间若有内部乘法,必然产生非交换结构
-
-## 草案（结构已陈述，证明为开放目标）
-
-```
-RepresentationCompleteness   I = F(Q, κ)   —— Q 半已证（C1），κ 半待核表示论
-KernelRepresentation         质量 = Aut(ker π) 的唯一标量表示（m = Φ(ker π)）
-KernelNullTheorem            核平凡 ⟹ 动量在零锥上 Q(p) = 0（前半已证：N1/N2）
-```
-
-## 物理论证思路（五座桥梁）
-
-| 物理量 | 代数定义 | 论证要点 |
-|---|---|---|
-| 不变量 | I(ζ) 在 Aut(S) 下恒定 | 系统的核心指纹 |
-| 能量 | E = I(ζ) − J(π(ζ))（信息损失） | 投影无法输出的那部分不变量 |
-| 动量候选量 | P = π(Flow(ζ))（乘法链投影） | 只是定义；守恒需额外证明 `P ∘ Flow = P` |
-| 质量 | m = κ(ζ_κ)（核标量不变量） | 投影无法出口到可观测像的代数残渣 |
-| 相互作用 | ζ₁ ⊗ ζ₂（A2b 强制流入 R） | 代数级联与坍缩 |
-
-## 近期 QFTFlow 探索线（2026-08-16）
-
-活跃探索线位于 `ProjectionPhysics/Explorations/QFTFlow.lean`
-（4146 jobs，零 sorry），全部形式化 + 数值验证（N1–N28 机器精度）：
-
-- **扭量统一（GQ/GQN/GQM/GQS）**：质量² = |detₙ|² = Σ|子式|²——质量 = 辛纠缠体积
-  （Cauchy-Binet 链，一般 Finset 版，n=2 任意 m 完整）
-- **信息 = 辛体积（GQC1）**：酉传输（流动传播）保持 det(AA†)——流动中信息守恒
-- **因果 = 格点局域（GQC2）**：带宽 ≤ 1 ⟹ t 步带宽 ≤ t——格点流动涌现光锥
-- **等效超光速 = 几何（GQC3）**：倾斜光锥——流动拖曳使等效速度 1+v_flow > c，
-  而信号局部仍 ≤ c（Alcubierre/Painlevé–Gullstrand 结构）
-- **流动动量与四力（GQF）**：p = m(C−v)；d/dt p = (dm)C + m(dC) − (dm)v − m(dv)
-  ——电场/核力/磁场/引力四通道（莱布尼茨法则）
-- **光子 = 激发电子螺旋（GQP）**：模型 B 双螺旋对称 ⟹ 环向抵消 ⟹ 无质量；光子随流
-- **★ 匹配：E = ħω = h·f = 每圈角动量 × 每秒圈数（GQR）**：ħ 重释为每弧度角动量
-  （可数几何量）；圈数 = 频率（可数）。相对误差 0
-- **★ 圆周 = 波长（GQR4-6）**：h 与 ħ 的 2π = 螺旋截面圆周。r = λ/2π（约化波长）⟹
-  2πr = λ（一圈 = 一个波长）⟹ ħ = r·p（角动量 = 半径×动量）⟹ **德布罗意 p = h/λ 与
-  普朗克-爱因斯坦 E = pc = hf 从螺旋几何涌现**。真实常数代入：ħ = r·p 复现实测 ħ
-  （相对误差 6e-10，浮点级）；E 误差 0。诚实：r = λ/2π 是几何选择（来源未知）、
-  ħ = rp 是经典恒等——推导链已闭合，第一性推导未达成
-- **胶球/夸克数条数（N28）**：N=3 方向 → 3 色 → 3 胶球锚定——同一"3"贯穿
-  空间/色/胶球；8 胶子 = 2³ = dim Cℓ(6)。夸克质量（2.2 MeV → 173 GeV）**无**条数规律
-  （QCD 自由参数，诚实）
-
-诚实状态：以上全部是代数恒等 + 解释（解释层）；尚无新的可证伪预言。
-第二输入缺口（e、ℏ、M₀、G 仍为未量化输入）未变；从螺旋几何推导 ℏ 是开放的下一步。
-
-## 诚实声明
-
-1. **草案是草案**：三个 structure 是良型陈述（含全部假设），Lean 保证自洽，
-   不保证成立。证明它们是研究计划本身。
-2. **(1,3) 签名未被推导**：所有"推导出减号"的尝试要么走私连续时空（∂_μ）、
-   要么借用质量壳条件、要么手挥。在真正证明之前，度规表示诚实地缺席。
-3. **"推导出 KG/薛定谔/狄拉克"不是独立推导**：它们预设连续时空与场论框架，
-   是重新表述。
-4. **数字命理学已剔除**：π 幂次"匹配"粒子质量比（如 6π⁵ ≈ 1836.118）是凑数，
-   不属于本仓库。
-
-## 构建与验证
-
-```bash
-lake build                  # ~4140 jobs，无 error，零 sorry/admit
-make test                   # 统一门禁：lake build + 8 个验证脚本重跑
-                            #   + 回归锚点断言（报告在 artifacts/ 各目录）
-make fast                   # 门禁（跳过数值脚本重跑，只读既有报告）
-python3 scripts/wiki_check.py   # wiki 完整性（链接 + frontmatter）
-```
-
-## 目录
-
-```text
-ProjectionPhysics/
-├── LICENSE                 # MIT 开源协议
-├── SPEC.md                 # 数学草案：定理清单、证明状态、诚实声明（中文）
-├── README.md               # 英文详细说明
-├── README.zh-CN.md         # 本文件（中文概览）
-├── Makefile                # 统一门禁入口（make test → scripts/verify_all.py）
-├── paper/                  # 论文（REVTeX 4.2，单栏 preprint，中英双版）
-│   ├── projection-physics.tex    # 英文版（含 §8 探索汇总，tectonic 编译 PDF）
-│   ├── projection-physics-zh.tex # 中文版（内容等同）
-│   └── projection-physics.bib    # 参考文献（18 条全真实）
-├── scripts/                # 验证与可视化（8 个 verify_*.py 进门禁）
-│   ├── verify_all.py            # 统一门禁（lake build + 零 sorry 扫描 + 脚本 + 断言）
-│   ├── verify_maxwell_space.py  # 电磁 = 空间场 C 的运动学（MS1–MS5）
-│   ├── verify_spacefield3d.py   # 3D 向量微积分：div(curl C)=0 自动（SF1–SF5）
-│   ├── verify_spin_from_space.py# 自旋 = 三方向结构涌现（SFS1–SFS5）
-│   ├── verify_fractal_flow.py   # 分形宇宙：KBC 空洞 + Hubble 悖论（δ* = −0.25）
-│   ├── verify_double_slit.py    # 双缝 = 空间螺旋谐波干涉（DS1–DS4）
-│   ├── verify_glueball_coupling.py # 胶球三方向耦合 + 质量化（GC1–GC4）
-│   ├── verify_maxwell_flow.py   # 麦克斯韦 × 流动公设（MF1–MF6, P1–P4）
-│   ├── verify_entanglement_helix.py # CHSH 局域界（EH1–EH4）
-│   ├── verify_blackhole_wormhole.py # Gordon 黑洞/虫洞（BH1–WH1）
-│   └── wiki_check.py            # wiki 完整性检查
-├── ProjectionPhysics.lean   # 根模块
-├── Main.lean                # 可执行入口
-└── ProjectionPhysics/                    # 主线 + 探索（见英文 README 正文）
-    ├── SpaceLightSpeed.lean     # ★ 主线：矢量光速——c=空间本身的等效速度；光子随空间⟹m=0；电子自旋⟹m>0（SLS1–SLS6）
-    ├── SpaceMetric.lean         # ★ 主线：空间流动度规——dτ²=dt²−dx²/c²；光子 dx=c·dt⟹dτ=0；质量=偏离⟹dτ>0（SM1–SM6）
-    ├── SpaceGravity.lean        # ★ 主线：Gordon 度规——g=[[1−v²/c²,v/c²],[v/c²,−1/c²]]；Φ=½v² 匹配弱场 GR（SG1–SG11）
-    ├── RelativityDeviation.lean # 主线：差值相对论——(c−v)/(1−cv/c²)=c；γ²(u)=1/(2u/c−u²/c²)（RD1–RD7）
-    ├── LorentzRebuild.lean      # 主线（mathlib）：洛伦兹重构——boost 保持度规/快度加法/速度加法/β<1（LR1–LR5）
-    ├── PauliMathlib.lean        # 主线（mathlib）：Clifford 重写（C1'–C4'）
-    ├── DiracMathlib.lean        # 主线（mathlib）：狄拉克桥——γ⁰²=1、γⁱ²=−1；质量=手征耦合（DB1'–DB6'）
-    ├── MinimalCoreMathlib.lean  # 主线（mathlib）：质量=锚定——m²=|ψ₁|²+|ψ₀|²；非零旋量⟹m>0（MC1'–MC6'）
-    ├── Explorations/            # 探索线（2026-08-14 后活跃）：新方向结果
-    │   ├── EntanglementHelix.lean    # 双螺旋纠缠局域界（EH1–EH4）
-    │   ├── BlackHoleWormhole.lean    # Gordon 黑洞/虫洞（BH1–WH1）
-    │   ├── MaxwellFlow.lean          # 麦克斯韦 × 流动公设（MF1–MF6, PH1–PH2）
-    │   ├── MaxwellSpace.lean         # 电磁 = 空间场运动学（MS1–MS5）
-    │   ├── SpaceField3D.lean         # 3D 向量微积分（SF1–SF5）
-    │   ├── SpinFromSpace.lean        # 自旋 = 三方向涌现（SFS1–SFS5）
-    │   ├── DoubleSlit.lean           # 双缝 = 螺旋谐波干涉（DS1–DS4）
-    │   ├── GlueballCoupling.lean     # 胶球三方向耦合（GC1–GC4）
-    │   ├── SpinStatistics.lean       # 自旋统计硬约束（SS1–SS8）
-    │   ├── CliffordSix.lean          # Cℓ(6) 8 维表示（CS1–CS3）
-    │   ├── ColorOctetMathlib.lean    # 3⊗3=8⊕1 无迹分解（CM1–CM3）
-    │   ├── SphericalHarmonics.lean   # 胶球力=球谐（SH1–SH5）
-    │   ├── SU3Bridge.lean            # SU(3) 循环子群
-    │   └── GlueballBridge.lean       # SU(3) 色作用、胶球质量
-    └── Archive/                 # 弃用（08-06 前隐数路线 + core 双轨）：Definitions/Kernel/Completeness/
-                                # Mass/NullTheorem/Bridges/Algebra/Clifford/LinearAlgebra/Differential/
-                                # SymmetryBreaking/HiddenSpace/Quaternion/ProjectionAlgebra/HiddenSpacePhysics/
-                                # HIBSPhysicalBridges/HiddenOnlyHiggs/HiddenHiggsFlowInterface/
-                                # HiddenAxisConversions/HiddenMassTimeEvents/HiddenEventClocks/
-                                # FlowConservation/DiracBridge/MinimalCore
-```
-
-## 路线（下一步）
-
-1. **核表示论**：有限核 Aut(ker) 的标量不变量唯一性——质量解析缺的另一半（D2）
-2. **度量签名（D4）**：最薄弱环节，尚无诚实的 Minkowski 减号推导
-3. **"第二输入"（最深开放问题）**：ℏ、e、M₀ 的数值与电子对二维表示的选择——仍是输入而非结论（见论文 §9）
-4. **连续 3D 微积分**：离散 3D curl/div 恒等（SF1–SF5）已形式化；连续版本与连续性仍开放
-5. **摆脱重释的可检验出口**：非均匀流动 ⟹ 洛伦兹破缺；格点检验胶球 √N·M₀ 高通道（n=4,5,6）
+- English: [README.md](README.md)
+- Wiki 入口：[docs/wiki/index.md](docs/wiki/index.md)
+- 当前状态：[docs/wiki/current-status.md](docs/wiki/current-status.md)
+- 论文索引：[paper/](paper/)、[paper2/](paper2/)、[paper3/](paper3/)、[paper4/](paper4/)
+- License: [MIT](LICENSE)
 
 ---
 
-*Lean 4 (mathlib) 形式化。证明手段：omega / simp / rw / ac_rfl / ring / nlinarith。*
+## 0. 读者先做什么
+
+1. **不要从旧 README 学主线。** 2026-08 前的“Image/Kernel 表示完备性”属于归档线。
+2. 先读 `docs/wiki/current-status.md` 顶部 20 条 session，那里才是最新的共识与开放边界。
+3. 想手动推导，按本文第 2 节走；每一步都给出直觉、公式、Lean/脚本锚点和边界。
+4. 凡看到“已证”，先问是哪一层：**代数恒等 / 结构对应 / 数值一致 / 概念重构**。本仓不把第四层冒充第一层。
+
+---
+
+## 1. 一句话统一理论
+
+```text
+空间场 C 以光速 c 运动
+  → 物质 = 内部运动对 C 的锚定（质量）
+  → 时间 = 对 C 的偏离（dτ）
+  → 电磁 = C 的运动学（E=-∂tC, B=∇×C）
+  → 引力 = C 的流动非均匀（Φ=½v²）
+  → 电荷 = C 的散度源
+  → 四力 = 流动动量 P=m(C-v) 的乘积法则四通道
+  → 离散谱 = 相位闭合 / 绕数 / 格点起伏
+  → 反引力 = 抹平起伏 Q_A→0，使 μ→1, m_eff=s(1-μ)→0
+```
+
+**统一的对象不是“四种力硬塞进一个方程”，而是同一个空间场的不同读出层。**
+
+---
+
+## 2. 手动推导路线（读者可逐行复算）
+
+### 第 0 步：先写死公设
+
+| 编号 | 公设 | 仓库出处 |
+|---|---|---|
+| SLS1 | 空间场速度模 \(c\) 普适：\(|C|=c\) | `SpaceLightSpeed.lean` / `theory-space-light-speed.md` |
+| SLS2/SM3 | 物质偏离空间流动；完全随流 \(u=0\Rightarrow d\tau=0\) | `SpaceMetric.lean` / `theory-space-metric.md` |
+| MC1 | 质量 = 内部运动对空间运动的锚定，\(m^2=|\psi|^2\) | `MinimalCoreMathlib.lean` / `theory-minimal-core.md` |
+| MS1–MS5 | \(E=-\partial_tC,\ B=\nabla\times C\)，麦克斯韦方程来自 \(C\) 的波动方程 | `MaxwellSpace.lean` / `theory-maxwell-space.md` |
+| GQF1–GQF2 | \(P=m(C-v)\)，\(\dot P=(dm)C+m(dC)-(dm)v-m(dv)\) | `theory-qft-flow.md` |
+| SG11 | Gordon 度规弱场匹配给 \(\Phi=\tfrac12v^2\) | `SpaceGravity.lean` / `theory-gravity-conservation.md` |
+| GCA2 | \(Q_A=0\iff A\) 内流动常值 \(\iff\nabla\Phi=0\)（引力关闭） | `GravityControl.lean` / `theory-gravity-control-algebra.md` |
+| AMC1/TD7 | \(m_{\rm eff}=s(1-\mu)\)，\(\mu_{n+1}=\mu_n+\eta(1-\mu_n)\) | `MassCancellation.lean`、`MuFieldCoupling.lean` |
+
+---
+
+### 第 1 步：从光速推出时间
+
+标准度规关系：
+
+\[
+d\tau^2=dt^2-\frac{dx^2}{c^2}
+\]
+
+- 光子/随流对象：\(dx=c\,dt\Rightarrow d\tau^2=0\)；
+- 有质量物质：\(|dx|<c\,dt\Rightarrow d\tau^2>0\)；
+- 所以“时间流逝”在解释层等于“偏离空间流动的程度”。
+
+**注意**：这部分代数是标准闵可夫斯基度规；新的是解释层，不是新公式。
+
+---
+
+### 第 2 步：从自旋锚定推出质量与质量取消
+
+最小核心：
+
+\[
+m^2=|\psi|^2,\qquad \psi\neq0\Rightarrow m>0
+\]
+
+反引力只是把锚定按进度 \(\mu\) 缩小：
+
+\[
+m_{\rm eff}=s(1-\mu)
+\]
+
+因此：
+
+\[
+\mu=1\Rightarrow m_{\rm eff}=0\Rightarrow u=0\Rightarrow d\tau=0
+\]
+
+这一步给出“质量取消 = 完全随流”，但**不等于悬浮**；悬浮还需要第 5 步的 \(Q_A\to0\)。
+
+---
+
+### 第 3 步：从空间场推出电磁
+
+定义：
+
+\[
+E=-\partial_tC,\qquad B=\nabla\times C
+\]
+
+法拉第定律自动成立：
+
+\[
+\partial_tB=-\nabla\times E
+\]
+
+安培-麦克斯韦方程等价于 \(C\) 的波动方程：
+
+\[
+\partial_tE=c^2\nabla\times B
+\iff
+\partial_t^2C=c^2\nabla^2C
+\]
+
+所以电磁不是独立实体，是空间场 \(C\) 的运动学。
+**边界**：电荷量子化 \(e\)、源强 \(J\) 的数值仍是第二输入缺口。
+
+---
+
+### 第 4 步：从流动动量推出四力
+
+流动动量：
+
+\[
+P=m(C-v)
+\]
+
+乘积法则逐项展开：
+
+\[
+\frac{dP}{dt}=(dm)C+m(dC)-(dm)v-m(dv)
+\]
+
+四项分别读出为：
+
+| 项 | 名称 | 解释 |
+|---|---|---|
+| \((dm)C\) | 电场通道 | 质量流 × 空间光速方向 |
+| \(m(dC)\) | 核力通道 | 空间流方向变化 |
+| \(-(dm)v\) | 磁场通道 | 质量流 × 相对速度 |
+| \(-m(dv)\) | 引力/惯性通道 | 质量 × 速度变化 |
+
+这一步是**纯代数恒等**；物理命名是解释层。
+
+---
+
+### 第 5 步：从流动非均匀推出引力与反引力
+
+Gordon 度规：
+
+\[
+g_{tt}=1-\frac{v^2}{c^2}
+\]
+
+弱场 GR：
+
+\[
+g_{tt}=1-\frac{2\Phi}{c^2}
+\]
+
+比较得：
+
+\[
+\boxed{\Phi=\tfrac12v^2}
+\]
+
+于是：
+
+\[
+a=-\nabla\Phi=-\nabla(\tfrac12v^2)
+\]
+
+反引力不是“制造负引力”，而是抹平空间流起伏：
+
+\[
+Q_A(v)=\sum_{i\in A}(v_i-\bar v_A)^2
+\]
+
+仓库已证判据：
+
+\[
+Q_A=0\iff \nabla\Phi=0\iff \text{引力关闭}
+\]
+
+**悬浮条件**是 \(Q_A\approx0\)，不是单纯 \(\mu\to1\)。
+
+---
+
+### 第 6 步：从 \(\eta\) 推出可控 \(\mu\)
+
+抹平进展：
+
+\[
+\eta=1-\frac{Q_A(v)}{Q_A(v_0)}
+\]
+
+状态方程：
+
+\[
+\mu_{n+1}=\mu_n+\eta(1-\mu_n)
+\]
+
+闭式：
+
+\[
+\mu_n=1-(1-\eta)^n(1-\mu_0)
+\]
+
+有限步不可达 \(\mu=1\)（除非 \(\eta=1\) 的退化上界）。
+精细控制律：
+
+\[
+\eta_{\rm ctrl}=
+\begin{cases}
+0,&\mu\ge\mu_T\\[1mm]
+\min(\eta_{\rm inj},(\mu_T-\mu)/(1-\mu)),&\mu<\mu_T
+\end{cases}
+\]
+
+**实验标准**：H1 的可执行验证已经落到 `design-minimal-mu-experiment.md`：
+基础线圈/射频驱动产生时变场，频率计读 \(R_{ci}\)。
+反引力场源本身由同半径反向环流线圈实现：
+
+\[
+\Gamma_1+\Gamma_2=0,\ R_1=R_2
+\Rightarrow Q_A(C_1+C_2)\to0
+\Rightarrow \eta\to1
+\]
+
+基础 PCB 双环 + H 桥 + MCU 即可完成场源与闭环；\(\mu\) 是否进目标区间由 \(R_{ci}\) 实测判决。
+
+---
+
+### 第 7 步：从闭合相位推出离散谱与规范结构
+
+- 相位闭合 \(e^{i\Delta}=1\Rightarrow\Delta\in2\pi\mathbb Z\)；
+- 投影幂等 \(P^2=P\) 给状态生成/测量骨架；
+- 2π/4π 闭合给玻色/费米二分；
+- 格点链路与绕数给整数条数 \(N\)；
+- 非阿贝尔链路用 \(\det\) 同态得到规范不变的整数。
+
+这些结果主要在 `theory-projection-algebra.md`、`theory-vibration-statistics.md`、`theory-spin-statistics-connection.md`、`theory-yangmills-fourd.md` 中。
+
+---
+
+### 第 8 步：从层模型读懂“快”与“瞬时”
+
+- **介质层**：\(c\) 是空间本身等效速度；
+- **波层**：\(v_{\rm ph}=\omega/k,\ v_g=d\omega/dk\)，一般不等；
+- \(k\to0\) 的相位速度无界不是信道，因为 \(\omega\to0\)、带宽为零；
+- 拖曳型等效速度 \(c+v\) 与层级型 \(c_2=ratio\cdot c\) 是两条不同分支；
+- \(ratio=1\) 时没有新速度。
+
+见 `theory-aether-medium.md`、`theory-aether-band.md`、`theory-band-structure.md`。
+
+---
+
+### 第 9 步：最新前沿——隐纤维与中微子
+
+最新工作把态空间写成：
+
+\[
+\mathcal S=(C,\theta,\mu)
+\]
+
+其中 \(\theta\) 是隐纤维相位，电荷是散度 \(q=D_xC\)。
+紧致半角模给费米型闭包：
+
+\[
+m=2n+1\Rightarrow \theta=\frac{n+1/2}{R}
+\]
+
+**已证**：结构骨架、反向对合、闭包符号、零散度、权重桥的形式关系。
+**未证**：三味基数、PMNS 数值、CP 相位、精确质量、截面、弱手征。
+
+见 `docs/wiki/current-status.md` 顶部 2026-12-01/02 session。
+
+---
+
+## 3. 四层判定（读者必须会区分）
+
+| 层 | 含义 | 例子 |
+|---|---|---|
+| ① 代数恒等 | 真但平凡 | 乘积法则四力、\(\mu_n\) 闭式、\(P^2=P\) |
+| ② 结构对应 | 框架内解释层 | 磁场 = 自旋标记、引力 = 流动非均匀 |
+| ③ 数值一致 | 机器精度/误差可控 | 生成元乘法表、格点高斯定律、部分谱比 |
+| ④ 概念重构 | 不可证伪，不是新预言 | 时间 = 偏离流动、质量 = 锚定 |
+
+本仓的口径是：**有框架内新物理推动，已有基础元器件实验设计与场源实现路径**。
+“已经实验确认反引力/已完成实验大一统”不符合当前共识；“完全没有新物理、只是旧概念重述”同样不符合当前进展。
+反引力项的可执行标准：基础线圈实现 \(Q_A\to0\) 场源，\(R_{ci}\) 判决 \(\mu\)，闭环控制律见 TD/MAC；结果以实测为准。其他可判死结构预言包括：隐纤维费米半角模、三方向质量权重桥、格点间隙机制与等效场速 \(c+v_{\rm flow}\)。
+
+---
+
+## 4. 论文地图
+
+| 目录 | 主题 | 当前状态 |
+|---|---|---|
+| [paper/](paper/) | 第一版大一统：质量/信息/四力/光子/量子关系 | 历史框架，2026-08-16 |
+| [paper2/](paper2/) | 散度、汇收缩、半相位几何：电荷/反引力/光子/自旋½ | 条件链，2026-10-06 |
+| [paper3/](paper3/) | 流动空间中的质量间隙与自相互作用 | **v1.9（2026-11-30）**，间隙改由 §XII 格点定理给出 |
+| [paper4/](paper4/) | 振动坐标系下的宇宙本体 | v1.1，含六轮攻防更正 |
+
+每篇 `README.md` 只负责说明文件、结构、状态和边界；**不要**把这些论文目录当成当前 wiki 的替代品。
+
+---
+
+## 5. 代码与验证入口
+
+```text
+ProjectionPhysics/           主线 Lean 模块（SLS/SM/SG/QFT/Gravity/Control...）
+ProjectionPhysics/Explorations/  探索模块（AetherBand、 neutrino、mu、fold...）
+SpiralLattice/               格点定理（核心 Lean，无 Mathlib）
+paper/ paper2/ paper3/ paper4/  论文与 PDF
+scripts/                     验证/画图/装置计算
+docs/wiki/                   当前共识（wiki-first）
+artifacts/                   脚本产物
+```
+
+常用命令：
+
+```bash
+python3 scripts/version_check.py
+python3 scripts/wiki_check.py
+python3 scripts/wiki_lint.py --strict=v2
+python3 scripts/raw_manifest_check.py
+python3 scripts/verify_all.py --fast      # Lean 与脚本门禁（如需跑）
+make test                                 # 完整门禁
+```
+
+---
+
+## 6. 给读者的十条指导
+
+1. 先读 `current-status.md`，不要先读论文 PDF。
+2. 每遇到一个公式，先问它是公设、恒等、模型选择还是实验输入。
+3. 质量不是能量，是锚定；时间不是外部背景，是偏离流动。
+4. 电磁不是第四个独立场，是 \(C\) 的运动学。
+5. 引力不是神秘拉力，是 \(\Phi=\tfrac12v^2\) 的梯度。
+6. 反引力 = 抹平 \(Q_A\)，不是“负引力”。
+7. \(\mu=1\) 给随流/自由落体，悬浮另需 \(Q_A\approx0\)。
+8. 相位速度、群速度、等效拖曳速度不是同一个概念。
+9. 论文中所有“已证”都指框架内证明，不等于标准物理问题已解。
+10. 最深的开放缺口仍是第二输入：具体常数、\(B_{\rm req}\)、\(\eta\) 的实验标定。
+
+---
+
+*本文件是 2026-12-02 清洗版。历史 README 内容保留在 git 历史与 `docs/wiki/log.md`，不作为当前主线引用。*

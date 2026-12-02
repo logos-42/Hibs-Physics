@@ -1,43 +1,51 @@
-# paper/ — 论文目录
+# paper/ — 第一篇：流动空间大一统框架（历史基线）
 
-本目录是 ProjectionPhysics 的论文输出位。
+## 当前定位
+
+这是 2026-08-16 定稿的**第一版大一统论文**，记录“质量/信息/四力/光子/量子关系”如何被放进同一个流动空间框架。它是历史基线，不是当前共识入口；当前状态以 `docs/wiki/current-status.md` 和根 `README.md` 为准。
+
+此后新增的线条：反引力控制与 \(\mu\) 动力学（paper2）、格点质量间隙的无循环版（paper3 v1.9）、振动坐标系与介质/波层分离（paper4 v1.1），以及 2026-11-30 后的隐纤维/中微子前沿，均不在本文范围内。
 
 ## 文件
 
 | 文件 | 说明 |
 |---|---|
-| `projection-unified.tex` | **大一统论文（英文版，2026-08-16）**：《The Geometric Description of Physics at the Cosmic Scale》（物理学在宇宙尺度下的几何的描述）。流动空间大一统：质量=辛纠缠体积（Cauchy-Binet 链）、信息=辛体积（传输/因果/等效超光速/全域相干）、四力=流动动量莱布尼茨分解、光子=激发电子螺旋、量子关系从螺旋几何涌现（E=ħω、p=h/λ、E=hf、圆周=波长）、胶球/夸克与"3"的贯穿。REVTeX 4.2 + 6 张配图（figures_en/） |
-| `projection-unified-zh.tex` | **大一统论文（中文版）**：《物理学在宇宙尺度下的几何的描述》。内容与英文版等同；REVTeX 4.2 + ctex（fandol），配图用 figures/ |
-| `projection-unified.pdf` | 大一统英文版编译产物（tectonic，零错误） |
-| `projection-unified-zh.pdf` | 大一统中文版编译产物（tectonic，零错误） |
-| `figures/` | 中文版配图（6 张，源自 artifacts/qftflow/：fig_triple_rank / fig_tilted_lightcone / fig_charge_helix / fig_photon_models / fig_photon_turns / fig_antiphase_global） |
-| `figures_en/` | 英文版配图（同 6 张，EN tex 引用此目录） |
+| `projection-unified.tex` | 英文版：《The Geometric Description of Physics at the Cosmic Scale》 |
+| `projection-unified-zh.tex` | 中文版：《物理学在宇宙尺度下的几何的描述》 |
+| `projection-unified.pdf` | 英文版 tectonic 编译产物 |
+| `projection-unified-zh.pdf` | 中文版 tectonic 编译产物 |
+| `figures/` / `figures_en/` | 中/英版配图（源自 `artifacts/qftflow/`） |
+| `projection-physics.bib` | 参考文献 |
 
-## 编译
-
-本机无 LaTeX 发行版，用 tectonic 单二进制：
-
-```bash
-```
-
-（tectonic 自动处理 bibtex 多趟编译；首次运行联网下载所需包。中文版 PDF
-体积较大是因为嵌入了 fandol 中文字体。）
-
+旧 README 提到的 `projection-physics.tex` / `projection-physics-zh.tex` 已不是本目录文件；不要继续引用。
 
 ## 结构
 
-11 节 + 1 附录：1 Introduction → 2 Postulates（SLS1–4）→ 3 Mass as
-symplectic entanglement volume（Cauchy-Binet 链）→ 4 Information
-（GQC1–3 + 全域相干 QFT5）→ 5 The four forces（莱布尼茨分解）→
-6 The photon（激发电子螺旋）→ 7 The quantum relations from helix
-geometry（GQR1–6）→ 8 Glueball, quark, and the one "3"（√N·M₀）→
-9 Numerical validation（N1–N29）→ 10 Honest assessment（4 层判定）→
-11 Conclusion → 附录 A 完整推导链（公设 → 6 条链 → 预言 → 诚实边界，
-逐步标注 Lean 定理与数值验证号）。
+11 节 + 附录 A：
 
-## 注意
+1. Introduction
+2. Postulates（SLS1–SLS4）
+3. Mass as symplectic entanglement volume
+4. Information（GQC1–3 + global coherence）
+5. The four forces（流动动量乘积法则）
+6. The photon（激发电子螺旋）
+7. Quantum relations from helix geometry
+8. Glueball, quark and the one “3”
+9. Numerical validation
+10. Honest assessment
+11. Conclusion
+12. Appendix A：完整推导链与 Lean/数值锚点
 
-- preprint 模式（单栏）下 REVTeX 静默忽略 `\keywords` 和 `\pacs`——
-  转 `twocolumn`（正式投稿版）时会显示。
-- 论文内容全部来自 `docs/wiki/` 共识（wiki-first），§8 诚实 4 层判定与
-  `current-status.md` 一致：当前为概念重构层，无新物理声称。
+## 编译
+
+```bash
+cd paper
+tectonic projection-unified.tex
+tectonic projection-unified-zh.tex
+```
+
+## 诚实边界
+
+- 本文是后续新物理推动的历史起点：质量/信息/四力/光子/量子关系的统一语言由此开始，但**没有实验确认的新预言**。
+- 第二输入缺口未闭合：`e`、`ℏ`、`M₀`、耦合常数仍是输入。
+- 本文的“大一统”是框架内统一语言；不是标准物理意义下已完成的统一场论，也不是“没有新物理”的定论。
