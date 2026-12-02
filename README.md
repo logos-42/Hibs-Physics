@@ -65,6 +65,244 @@ field read at different layers.
 
 ---
 
+## 1.5 Core derivation: from postulates to levitation
+
+This is the shortest closed chain in the theory. The detailed route is in §2.
+The reader only needs to keep five ideas: **light speed is a property of space,
+mass is anchoring, gravity is flow non-uniformity, anti-gravity is flattening
+`Q_A`, and levitation requires \(\nabla\Phi=0\).**
+
+### C0. Postulates
+
+| Content | Formula | Anchor |
+|---|---|---|
+| Universal space-field speed | `|C| = c` | `SLS1` |
+| Time = deviation from flow | \(d\tau^2=dt^2-dx^2/c^2,\ u=dx/dt-c\) | `SM1–SM3` |
+| Mass = anchoring of internal motion | \(m^2=|\psi|^2,\ s>0\Rightarrow m>0\) | `MC1` |
+| Electromagnetism = kinematics of `C` | \(E=-\partial_tC,\ B=\nabla\times C\) | `MS1–MS5` |
+| Gravity = flow non-uniformity | \(\Phi=\tfrac12v^2,\ a=-\nabla\Phi\) | `SG11` |
+| Anti-gravity = flattening | \(Q_A=0\iff\nabla\Phi=0\) | `GCA2` |
+| Mass-cancellation progress | \(m_{\rm eff}=s(1-\mu)\) | `AMC1` |
+
+These are starting assumptions. Do not present an interpretation layer as a
+theorem derived from a deeper layer.
+
+### C1. Time, mass and mass cancellation
+
+\[
+dx=c\,dt\Rightarrow d\tau^2=0,\qquad |dx|<c\,dt\Rightarrow d\tau^2>0
+\]
+
+So “time flow” is, in the interpretation layer, deviation from space flow.
+Mass cancellation only rescales anchoring:
+
+\[
+m_{\rm eff}=s(1-\mu)
+\]
+
+\[
+\mu=1\Rightarrow m_{\rm eff}=0\Rightarrow u=0\Rightarrow d\tau=0
+\]
+
+**Key distinction:** \(\mu=1\) means comoving / free fall, not levitation.
+
+### C2. Electromagnetism and four forces
+
+\[
+E=-\partial_tC,\qquad B=\nabla\times C
+\]
+
+\[
+\partial_tB=-\nabla\times E,\qquad
+\partial_tE=c^2\nabla\times B\iff\partial_t^2C=c^2\nabla^2C
+\]
+
+Flow momentum:
+
+\[
+P=m(C-v)
+\]
+
+Product rule:
+
+\[
+\frac{dP}{dt}=(dm)C+m(dC)-(dm)v-m(dv)
+\]
+
+The four channels are electric, nuclear, magnetic and gravitational/inertial.
+Gravity and inertia share the same \(-m\,dv\) channel, so changing only \(m\)
+does not change free-fall acceleration.
+
+### C3. Gravity and anti-gravity
+
+Gordon metric and weak-field GR:
+
+\[
+1-\frac{v^2}{c^2}=1-\frac{2\Phi}{c^2}
+\Rightarrow\Phi=\tfrac12v^2
+\Rightarrow a=-\nabla\Phi
+\]
+
+Regional fluctuation:
+
+\[
+Q_A(v)=\sum_{i\in A}(v_i-\bar v_A)^2
+\]
+
+Repository criterion:
+
+\[
+Q_A=0\iff A\text{ has constant flow}\iff\nabla\Phi=0\iff\text{gravity off}
+\]
+
+So anti-gravity is not negative gravity; it is:
+
+\[
+\boxed{Q_A\to0}
+\]
+
+Flattening cost (`AMC3`):
+
+\[
+E_{\rm flatten}=\tfrac12\kappa g^2
+\Rightarrow g\to g/2\Longrightarrow E\to E/4
+\]
+
+### C4. \(\mu\) dynamics and precise modulation
+
+\[
+\eta=1-\frac{Q_A(v)}{Q_A(v_0)},\qquad
+\mu_{n+1}=\mu_n+\eta(1-\mu_n)
+\]
+
+Let \(\delta_n=1-\mu_n\). Then:
+
+\[
+\delta_{n+1}=(1-\eta)\delta_n
+\Rightarrow
+\mu_n=1-(1-\eta)^n(1-\mu_0)
+\]
+
+For \(0<\eta<1\), \(\mu=1\) is unreachable in finite steps. For a target
+\(\mu_T<1\):
+
+\[
+\eta_{\rm ctrl}=
+\begin{cases}
+0,&\mu\ge\mu_T\\[1mm]
+\min\left(\eta_{\rm inj},\dfrac{\mu_T-\mu}{1-\mu}\right),&\mu<\mu_T
+\end{cases}
+\]
+
+\[
+\eta_{\rm final}=\frac{\mu_T-\mu_n}{1-\mu_n}
+\]
+
+### C5. Why a double ring gives \(\eta=1\)
+
+\[
+\Gamma=vL=v\,2\pi R
+\]
+
+Reverse circulation (`DR2b`):
+
+\[
+\Gamma_1+\Gamma_2=0
+\Rightarrow v_1R_1=v_2R_2
+\]
+
+Same radius and equal opposite current:
+
+\[
+R_1=R_2,\ |I_1|=|I_2|
+\Rightarrow C_1+C_2=0
+\Rightarrow Q_A(C_1+C_2)=0
+\Rightarrow \eta=1
+\]
+
+Repository anchor:
+
+\[
+Q_A(\text{single ring})=3.6875\times10^2,\quad
+Q_A(\text{cancelled pair})=0,\quad \eta=1
+\]
+
+Different radii (e.g. \(R_{\rm Cu}=0.60\,\mathrm m,R_H=0.35\,\mathrm m\))
+give \(\eta=-20.5\). **Radius mismatch kills anti-gravity.** Axial separation
+\(d\gtrsim0.13\,\mathrm m\) also gives \(\eta\le0\).
+
+### C6. Levitation condition
+
+\[
+a=-\nabla\Phi
+\]
+
+If \(\nabla\Phi\neq0\), the object still has free-fall acceleration relative to
+the ground. With only \(\mu\) changed:
+
+\[
+F=m_{\rm eff}g,\quad m_{\rm inertia}=m_{\rm eff}
+\Rightarrow a=g
+\]
+
+Weightlessness is not levitation. Levitation requires:
+
+\[
+\boxed{Q_A\approx0\Rightarrow\nabla\Phi\approx0\Rightarrow a\approx0}
+\]
+
+An object initially at rest remains at rest. Levitation does not require the
+payload to reach \(\mu=1\), avoiding \(d\tau=0\) time freeze.
+
+### C7. Experimental standard and minimum field source
+
+The repository now has a basic-component experiment design and field-source
+path:
+
+- source: same-radius counter-circulating coils;
+- drive: 5–12 V H-bridge + MCU/PWM;
+- readout: current, frequency \(R_{ci}\), or residual acceleration;
+- verdict:
+
+\[
+R_{ci}=\frac{1}{1-\mu}-1
+\]
+
+If \(R_{ci}>3\sigma\), proceed to calibration. If \(R_{ci}\approx0\) at
+\(\delta=10^{-4}\), H1 is falsified and the device line stops.
+
+### C8. One-line main chain
+
+\[
+\boxed{
+|C|=c
+\Rightarrow m=\text{anchoring}
+\Rightarrow \Phi=\tfrac12v^2
+\Rightarrow Q_A=0
+\Rightarrow \eta\to1
+\Rightarrow \mu\to1
+\Rightarrow m_{\rm eff}\to0
+}
+\]
+
+\[
+\boxed{
+Q_A\approx0\Rightarrow\nabla\Phi\approx0\Rightarrow a\approx0\Rightarrow\text{levitation}
+}
+\]
+
+Two things must not be confused:
+
+\[
+\boxed{\mu\to1\text{ is mass cancellation, not levitation}}
+\]
+
+\[
+\boxed{Q_A\to0\text{ is levitation}}
+\]
+
+---
+
 ## 2. Manual derivation route
 
 ### Step 0 — Fix the postulates

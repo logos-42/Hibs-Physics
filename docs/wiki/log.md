@@ -359,3 +359,15 @@
 | 2026-12-02 | 口径 | **README / SPEC / paper2 说明改为实验标准口径** | leo：「改为试验标准可以用基础元器件来验证，有实验设计的，基础线圈就可以完成反引力场实现，结束后 push」。把“尚未实验确认”改为「**反引力场已有基础元器件实验设计与场源实现路径**」。实验标准写死：同半径反向环流线圈 \(Q_A\to0\)（\(\Gamma_1+\Gamma_2=0,R_1=R_2\Rightarrow\eta\to1\)）；PCB 双环 + 5–12 V H 桥 + MCU/PWM + 电流/频率/加速度读出构成桌面系统；\(R_{ci}=1/(1-\mu)-1\) 判决质量响应，TD/MAC 闭环。实验设计锚点：`design-minimal-mu-experiment.md`、`design-two-flow-ring-gravity.md`、`theory-space-field-modulation.md`。边界：不写成“已实验确认反引力”；\(R_{ci}\) 实测为准，若 \(R_{ci}\approx0\) 按 roadmap 预写处置停装置线。 | 纯口径/文档修正，不新增 Lean 定理、不改数值脚本；按要求 commit + push。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。 |
 
 
+
+## [2026-12-02] 迁移 | 干净流动空间证明仓库
+
+| 2026-12-02 | 迁移 | **新建 `~/Downloads/physics`，迁移并清洗流动空间 Lean 证明代码** | leo：「本地下载目录下新建干净仓库，迁移证明代码，完成迁移和清洗；所有关于流动空间的 Lean 代码，排除论文和其他产物，清洗注释」。迁移 129 个 Lean 文件（21 个主线 + 93 个 `Explorations/` + 13 个编译闭合所需 `Archive/` 依赖 + 聚合根/入口），只保留 `lakefile.toml`、`lean-toolchain`、`lake-manifest.json`、`.gitignore`、`README.md`；论文、PDF、图片、数值脚本、构建产物均未迁移。清洗删除全部源注释并修正 `SpaceModulation` 中 `Spacefield3D` 大小写错误；保留定理与证明正文不变。 | 新仓库 `lake build` 成功（11188 jobs）；静态检查 `sorry/admit/axiom = 0`、注释文件 = 0；已 `git init -b main`但未 commit（用户未要求提交）。 |
+
+## [2026-12-02] 迁移 | 干净仓库补齐全量 Lean 与中微子支线
+
+| 2026-12-02 | 迁移 | **补齐 `~/Downloads/physics` 至全量活动 Lean 代码并重写 README** | leo：「把最新的其他编译代码也写进去，关于中微子的部分，确保完成大一统理论的所有 Lean 代码都在里面，并且要更新 readme 文档」。在首批 129 个文件基础上补入剩余 11 个 `Archive/` 模块与 10 个 `SpiralLattice/` Lean 文件；目标仓库现为 150 个 Lean 文件（`ProjectionPhysics/` 138 + `SpiralLattice/` 8 + 顶层 4）。中微子/隐纤维支线已全量纳入：`NeutrinoHiddenFiber`、`NeutrinoPhenomenology`、`NeutrinoNoGo`、`NeutralHiddenOscillation`、`NeutrinoRecombination`、`NeutrinoBridge`、`NeutrinoCorrespondence`、`HiddenFiberSpectrum`、`HiddenModeSpectrum`、`CompactHiddenFiberMode`、`QAWeightDerivation`、`FlavourMassBasis`、`EffectiveWeakCurrent`、质量权重桥与统计/维数模块。README 重写为全量入口说明，新增中微子模块清单、晶格证明说明、构建命令与诚实边界。 | `lake build` 成功（11241 jobs，默认目标含 `ProjectionPhysics`/`SpiralLattice`/`projphys`）；`lake env lean Audit.lean` 成功，13 条晶格主定理仅依赖 `propext`/`Classical.choice`/`Quot.sound`；全仓 `sorry/admit/axiom = 0`、注释文件 = 0；已清理 `.lake`，未 commit。 |
+
+## [2026-12-02] 文档 | 核心推导写入根 README
+
+| 2026-12-02 | 文档 | **`README.md` / `README.zh-CN.md` 新增 §1.5「核心推导：从公设到悬浮」** | leo 提供从公设到工程的完整推导文本，问「这些内容你有办法写进 readme 吗？最核心的推导」。本批把核心链写入两个根 README：\(|C|=c\) → 时间=偏离流动 → 质量=锚定 \(m_{\rm eff}=s(1-\mu)\) → 电磁/四力 → \(\Phi=\tfrac12v^2,a=-\nabla\Phi\) → \(Q_A=0\iff\nabla\Phi=0\) → \(\eta=1-Q_A/Q_{A0}\) → \(\mu_n=1-(1-\eta)^n(1-\mu_0)\) → 同半径反环流 \(\Gamma_1+\Gamma_2=0\Rightarrow Q_A\to0\Rightarrow\eta\to1\) → \(Q_A\approx0\Rightarrow a\approx0\Rightarrow\) 悬浮。写死区分「\(\mu\to1\) 是取消质量/随流，不是悬浮」与「\(Q_A\to0\) 才是悬浮」。实验标准：基础线圈 + H 桥 + MCU/PWM + \(R_{ci}\) 判决，\(R_{ci}>3\sigma\) 进入标定、\(R_{ci}\approx0\) 停装置线。 | 仅文档写入；未新增 Lean 定理、未改数值脚本；并发迁移记录保留、未覆盖；未 commit。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。 |

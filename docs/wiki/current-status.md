@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-02 session：核心推导写入根 README
+
+- **用户请求**：把"从公设 → 数学恒等式 → 反引力条件 → 悬浮条件 → 工程尺寸/功率 → 实验判决"的核心推导写进 README，便于读者手动推导和对外讲述。
+- **改动**：`README.md` / `README.zh-CN.md` 在 §1 后新增 **§1.5 Core derivation: from postulates to levitation / 核心推导：从公设到悬浮**。
+- **核心链**：\(|C|=c\) → 时间=偏离流动 → 质量=锚定 \(m_{\rm eff}=s(1-\mu)\) → 电磁/四力 → \(\Phi=\tfrac12v^2,a=-\nabla\Phi\) → \(Q_A=0\iff\nabla\Phi=0\) → \(\eta=1-Q_A/Q_{A0}\) → \(\mu_n=1-(1-\eta)^n(1-\mu_0)\) → 同半径反环流 \(\Gamma_1+\Gamma_2=0\Rightarrow Q_A\to0\Rightarrow\eta\to1\) → \(Q_A\approx0\Rightarrow a\approx0\Rightarrow\) 悬浮。
+- **写死区分**：\(\mu\to1\) 是取消质量/随流自由落体，不是悬浮；\(Q_A\to0\) 才是悬浮。
+- **实验标准**：基础线圈场源 + 5–12 V H 桥 + MCU/PWM + \(R_{ci}\) 判决；\(R_{ci}>3\sigma\) 进入标定，\(R_{ci}\approx0\) 按 roadmap 停装置线。
+- **边界**：仅文档写入；未新增 Lean 定理、未改数值脚本、未 commit。并发的"干净证明仓库迁移"记录保留，未覆盖。
+
 ## ★ 2026-12-02 session：口径改档——基础元器件实验标准 + 基础线圈场源实现
 
 - **leo 指令**：「改为试验标准可以用基础元器件来验证，有实验设计的，基础线圈就可以完成反引力场实现，结束后 push」。
@@ -21,27 +30,27 @@ status: current
   \]
 - **实验标准**：同半径反向环流线圈实现 \(Q_A\to0\) 场源（\(\Gamma_1+\Gamma_2=0,\ R_1=R_2\Rightarrow\eta\to1\)）；PCB 双环 + 5–12 V H 桥 + MCU/PWM + 电流/频率/加速度读出即可构成桌面系统；\(R_{ci}=1/(1-\mu)-1\) 判决质量响应，TD/MAC 提供闭环。
 - **已存在的实验设计锚点**：`design-minimal-mu-experiment.md`（G1/D1 桌面判决）、`design-two-flow-ring-gravity.md`（\(Q_A\to\eta\to\mu\)）、`theory-space-field-modulation.md`（随流场速与读出）。
-- **不改的边界**：不写成“已实验确认反引力”或“已完成实验大一统”；\(R_{ci}\) 实测为准，若 \(R_{ci}\approx0\) 按 roadmap 预写处置停装置线。
+- **不改的边界**：不写成"已实验确认反引力"或"已完成实验大一统"；\(R_{ci}\) 实测为准，若 \(R_{ci}\approx0\) 按 roadmap 预写处置停装置线。
 - **本批性质**：口径、README/SPEC/paper2 说明与 wiki 回写；不新增 Lean 定理、不改数值脚本。完成后按要求 commit + push。
 
 ## ★ 2026-12-02 session：口径改档——有框架内新物理推动
 
 - **leo 指令**：「口径要改改，我们有新物理推动」。
-- **改档内容**：根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper/README.md`、`paper2/README.md`、`paper3/README.md`、`paper4/README.md` 全部把“没有新物理/无新预言”改为：
+- **改档内容**：根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper/README.md`、`paper2/README.md`、`paper3/README.md`、`paper4/README.md` 全部把"没有新物理/无新预言"改为：
   \[
   \boxed{\text{有框架内新物理机制与可判死结构预言，但尚未实验确认}}
   \]
 - **可点名的新物理推动**：隐纤维费米型半角模、三方向质量权重桥、\(Q_A\to\mu\) 反引力控制律、paper3 v1.9 格点间隙机制、介质/波层分离下的等效场速 \(c+v_{\rm flow}\)。
-- **不改的边界**：H1 仍待 G1/D1 标定；第二输入缺口未闭合；“已造出反引力/已完成实验大一统”不成立；论文内“已证”仍指框架内证明。
+- **不改的边界**：H1 仍待 G1/D1 标定；第二输入缺口未闭合；"已造出反引力/已完成实验大一统"不成立；论文内"已证"仍指框架内证明。
 - **本批性质**：口径与文档修正，不新增 Lean 定理、不改数值脚本、不改实验状态。
 
 ## ★ 2026-12-02 session：README / 论文说明 / SPEC 清洗为统一理论入口
 
 - **用户目标**：leo 要求清洗落后的 README 与各种文档（包括 Paper1–4 描述），按最新进展重写统一理论 README，并给读者可手动推导的指导与过程。
-- **清洗口径**：旧 HIBS 隐数投影表示论从“当前主线”降为**归档来源/比较对象**；当前主线统一为**流动空间统一理论**：\(|C|=c\)、质量=锚定、时间=偏离流动、电磁=空间场运动学、引力=流动非均匀、反引力=\(Q_A\to0\)、离散谱=闭合/绕数/格点起伏。
+- **清洗口径**：旧 HIBS 隐数投影表示论从"当前主线"降为**归档来源/比较对象**；当前主线统一为**流动空间统一理论**：\(|C|=c\)、质量=锚定、时间=偏离流动、电磁=空间场运动学、引力=流动非均匀、反引力=\(Q_A\to0\)、离散谱=闭合/绕数/格点起伏。
 - **重写文件**：根 `README.md` / `README.zh-CN.md`、`docs/SPEC.md`、`paper/README.md`、`paper2/README.md`、`paper3/README.md`、`paper4/README.md`。
 - **新增读者路线**：README/SPEC 均给出 9 步手动推导链（光速→时间→质量→电磁→四力→引力/反引力→\(\mu\) 闭环→离散谱/规范→介质波层→隐纤维中微子），并写死四层判定与十条阅读指导。
-- **修正论文状态**：paper1 历史基线；paper2 条件链 + H1 未标定；paper3 明确 **v1.9**，质量间隙来自 §XII 格点定理而非 MG1 计数公设；paper4 修正“已发布 v1.1 / 仍在审稿中”的自相矛盾，并写死六轮攻防更正。
+- **修正论文状态**：paper1 历史基线；paper2 条件链 + H1 未标定；paper3 明确 **v1.9**，质量间隙来自 §XII 格点定理而非 MG1 计数公设；paper4 修正"已发布 v1.1 / 仍在审稿中"的自相矛盾，并写死六轮攻防更正。
 - **诚实边界不变**：H1 待 G1/D1 标定；第二输入缺口未闭合；反引力/悬浮工程推导不是已验证产品；无实验确认的新物理预言。
 - **门禁**：本批只改文档，未改 Lean/数值脚本；实际执行 `wiki_check`、`wiki_lint --strict=v2`、`raw_manifest_check`。
 
@@ -83,7 +92,7 @@ status: current
 
 ## ★ 2026-12-02 session：逐点恒速判死与法向补偿
 
-- 新增 `ProjectionPhysics/Explorations/StrictSpeedBoundary.lean`：严格检验“逐点恒速 + 常量法向”是否能给非零平面质量劈裂。
+- 新增 `ProjectionPhysics/Explorations/StrictSpeedBoundary.lean`：严格检验"逐点恒速 + 常量法向"是否能给非零平面质量劈裂。
 - 证明：在 \(t=0\) 与四分之一周期处比较，严格恒速强迫 \(A_x^2=A_y^2\)，因此平面质量比为 0。
 - 证明法向补偿公式：
   \[
@@ -105,10 +114,10 @@ status: current
 
 ## ★ 2026-12-02 session：平面速度时间平均（干净待办下一步）
 
-- 新增 `ProjectionPhysics/Explorations/PlanarVelocityAverage.lean`：把“平面双子方向近对称”从瞬时假设改成周期平均定理。
+- 新增 `ProjectionPhysics/Explorations/PlanarVelocityAverage.lean`：把"平面双子方向近对称"从瞬时假设改成周期平均定理。
 - 证明圆周/螺旋平面运动 \(v_x=A\cos(\omega t)\)、\(v_y=A\sin(\omega t)\) 在一周期 \(T=2\pi/\omega\) 上均方相等且都等于 \(A^2/2\)；常值法向 \(B\) 的均方为 \(B^2\)。
 - 证明若 \(B^2\ne A^2/2\)，法向均方与平面均方分叉；同除以 \(c^2\) 后平面权重仍相等。
-- 这给“两近一远”质量结构提供了周期平均来源，不推出具体 \(A,B\)、0.03、PMNS、CP、弱手征或截面。
+- 这给"两近一远"质量结构提供了周期平均来源，不推出具体 \(A,B\)、0.03、PMNS、CP、弱手征或截面。
 - 编译：`lake build ProjectionPhysics.Explorations.PlanarVelocityAverage` 成功（7155 jobs），无 sorry/admit；新增 `theory-planar-velocity-average.md` 并补 index/log。未 push。
 
 ## ★ 2026-12-02 session：平面/法向阶梯（干净待办第一批）
@@ -122,9 +131,9 @@ status: current
 ## ★ 2026-12-02 session：平面双子方向 / 法向方向权重桥
 
 - 系统搜寻已有线索并汇总：SLS1 三方向速度、速度权重推导、Pauli 平面反交换、法向由平面涌现、半角费米闭包、SpiralLattice 的隐角/第三方向与二部手性。
-- 新增 `ProjectionPhysics/Explorations/PlaneNormalWeightBridge.lean`：把 Clifford 的“平面 x/y + 法向 z”与 SLS1 速度权重接起来。
+- 新增 `ProjectionPhysics/Explorations/PlaneNormalWeightBridge.lean`：把 Clifford 的"平面 x/y + 法向 z"与 SLS1 速度权重接起来。
 - 证明：\(\sigma_1\sigma_2+\sigma_2\sigma_1=0\)、\(\sigma_3=(-i)\sigma_1\sigma_2\)；速度平方相等则权重相等，速度平方不同则权重不同；给出 SLS1 中平面对称、法向不同的显式见证 \((2,2,1)\)。
-- 结论：中微子“两近一远”的质量结构在已有本体内有结构位置：近简并对 = 平面双子方向，分开方向 = 法向。没有推出具体 0.03、味映射、CP 或弱手征。
+- 结论：中微子"两近一远"的质量结构在已有本体内有结构位置：近简并对 = 平面双子方向，分开方向 = 法向。没有推出具体 0.03、味映射、CP 或弱手征。
 - 编译：`lake build ProjectionPhysics.Explorations.PlaneNormalWeightBridge` 成功（6413 jobs），无 sorry/admit；新增 `theory-plane-normal-weight-bridge.md` 并补 index/log。未 push。
 
 ## ★ 2026-12-02 session：从 SLS1 三方向速度推权重
@@ -183,7 +192,7 @@ status: current
 
 ## ★ 2026-12-01 session：电中性隐纤维环流（中微子前提重述）
 
-- 新增 `ProjectionPhysics/Explorations/NeutralHiddenOscillation.lean`：把“散度产生电荷；隐纤维环流不产生电荷但贡献质量；环流取向区分 ν/ν̄”写成形式化骨架。
+- 新增 `ProjectionPhysics/Explorations/NeutralHiddenOscillation.lean`：把"散度产生电荷；隐纤维环流不产生电荷但贡献质量；环流取向区分 ν/ν̄"写成形式化骨架。
 - 证明：隐纤维环流反向使散度变号、无散度性反向保持、环流总量反向变号、质量平方反向不变且非负、非零环流取向下正反态轻子号相反；常值 +1 环流给最小存在性见证。
 - 解释范围：中微子电中性、质量不来自电荷、ν/ν̄ 同质量但轻子号相反。
 - 边界：弱手征、三味、PMNS、CP 数值、精确质量、截面仍未推出；轻子号目前仍是环流取向信号，不是完整守恒流。
@@ -2154,7 +2163,7 @@ det(g) = −ρ²/c² + v²(ρ²−1)/c⁴**，其中 `v²(ρ²−1)/c⁴` 是**"
 - **草案（未证）**：D1 完备性（ℂ 实例已证）· D2 核表示 · D3 核零锥 · D4 度量签名（最薄弱）· D5 物理动量守恒（Flow 迭代组合律已证，守恒不变量条件已形式化，空间平移/动力学桥接未证）· D6 Clifford（3 维已证）· **D7 微分涌现（代数种子已证 E1–E16，连续版本未证）** · **D7' 差商（需逆元，ℤ[i] 无）** · **D8 对称性破缺（SB1–SB3 已证，结构 axiom-like）** · **D9 隐数四元数（Q1–Q5 已证，旋转表示开放；降级为比较对象）** · **D10 隐数空间（H1–H5 已证）** · **D11 投影代数（PA1–PA6 已证，★路线主线）**
 - **明确未支持**：连续时间与连续导数、光滑性、**连续 ∇·/∇×（3D 离散版 SF1–SF5 已支持）**、动态破缺（T>T_c 相变）、**3D 旋转表示（单位四元数需范数+逆元，ℤ 无逆元）**、**投影变换群（投影不可逆，需可逆层）**、Born 规则（概率,框架外）、完整 Higgs/Yukawa 电子质量（当前只有离散桥）、QCD beta 函数和真正的渐近自由（当前只有离散 beta 原型）
 - **最近澄清**："除法 = 乘以逆元"——卡点在 ℂ 无 `Inv` 实例（ℤ[i]-型环非域），非"乘法之外除法独立缺失"；**破缺与差商不同路——核平移只需加法，ℤ[i] 满足，破缺比微积分更早可达**；**四元数 i²=j²=k²=ijk=-1 不是新公理——是 C1/C2/C6（反交换生成元）的必然表示，ij≠ji 证明隐数代数必然非交换**；**★ 隐数 ≠ 复数的另一种写法——第一性不是 i²=-1 而是投影幂等 P²=P（状态生成机制），四元数降级为比较对象；投影代数生成半群而非群（Π_re 非单射），确定性来自信息损失**
-- **最近澄清**：HSP 三轴把隐数轴作为专用内部轴，而不是复平面的普通第四轴；“互相转换”只承诺转换通道和三轴重构，不承诺投影可逆。旋量阻抗质量、三夸克自由度和路径时间目前是离散模型量，不是已识别的实验物理量。
+- **最近澄清**：HSP 三轴把隐数轴作为专用内部轴，而不是复平面的普通第四轴；"互相转换"只承诺转换通道和三轴重构，不承诺投影可逆。旋量阻抗质量、三夸克自由度和路径时间目前是离散模型量，不是已识别的实验物理量。
 - **诚实评估（2026-08-14，无新物理——写死的结论，防后续 session 过度声称）**：Gordon 验证（SG8–SG11）+ 全链数值验证 = **数学恒等式层，零新物理贡献**。4 层判定：①数学恒等式——真但平凡（Φ=½v² 是 g_tt=1−v²/c² 与 1−2Φ/c² 的代数对照，Gordon 1923 已有；光子 dτ²=0 是 x²/x²=1 级代入）；②结构对应——已知物理（Gordon 度规=经典结果，弱场 GR 匹配=教科书）；③数值匹配——一致但非新（牛顿极限 a=−∇Φ 标准）；④概念重构——不可证伪（"引力=空间流动梯度"与标准弱场 GR 公式数值全同，解释层差异无法实验区分）。真实发现判据全未满足：第一性推导 M₀/N 序列 ✗、解决 966× 缺口 ✗、新可检验预言 ✗（唯一出口=空间流动非均匀⟹洛伦兹破缺，但无实验方案/量级）。**项目累积状态：概念重构层，科学上与标准理论不可区分**——这是兼容性证据（框架严肃性的下限），不是发现。任何后续 session 声称"验证了 X"= 新物理前，必须先过此表。
 - **最近风险**：D4 签名来源无人证明；Gemini 的 ∂_μ、Dirac/KG/Higgs/QCD 推导含额外连续场论或规范场假设，不能直接从 HIBS A1–A3 计为已证
 - **上游论文修正（2026-08-14 同步）**：HIBS 论文模型 (4.5) 与例 4.3 的 √ 符号已按几何一致版修正——**⟨+ ↦ iR⁻、⟨− ↦ iR⁺**（原 (4.5) 写 `(√x₁, iR) for ⟨+`，正值→iR⁺，与 A3/摘要/§5 计算程序相反）。本仓库 `hibsSqrt`（Archive/HIBSPhysicalBridges.lean）为简化标签模型（值保持、无半轴结构），对应 A3 标签子句而非 (4.5) 值公式，**不受影响**；A3 完整版（hSqrtFull：符号感知 √）见兄弟仓库 Lean_HIBS commit `cc08ceb`
@@ -2353,7 +2362,7 @@ PW1/PW2：`A(x−t)exp(iθ(x−t))` 同流时残差为 0；PW3：包络速度 `v
 
 **UV Lean 追加**：`UnifiedVibration.lean` 已将包络×旋量→`q_spin`→MS5 源项→`P=m(C−v)`→GQF2 四力 product rule 形式化；κ 保留为显式接口参数，绝对动力学仍未闭合。
 
-**自然单位 UV 追加**：按“质量=位移条数”把 `m_vib:=q_spin`、`P_vib:=m_vib(C−v)` 写入 Lean；相位对齐质量候选为 0，GQF2 product rule 保持。**自然单位接口闭合，绝对质量归一化仍未推导。**
+**自然单位 UV 追加**：按"质量=位移条数"把 `m_vib:=q_spin`、`P_vib:=m_vib(C−v)` 写入 Lean；相位对齐质量候选为 0，GQF2 product rule 保持。**自然单位接口闭合，绝对质量归一化仍未推导。**
 
 **CF Lean 追加**：正电荷/负电荷已写成位移流散度的正源/负汇接口；Lean 证明源汇互斥、取负翻转、零散度中性、幅值绝对值不变。连续三维散度动力学和 e 的数值仍未闭合。
 
@@ -2612,3 +2621,21 @@ leo 方向：「不是从四种力开始，而是从空间流动开始，从构�
 - **32/40 升格**：`nᵢ² ≤ N−2` 自动给界 ⟹ 32/40 **无条件不可达**（`thirtytwo_not_ladder` / `forty_not_ladder` + 两个窗口实例），不再依赖 R=6 枚举。**三个禁区（16/32/40）全部已证。**
 - **口径**：「最小劈裂 >4%」→「1.6–3.7 GeV 区内 3.8%」。
 - **新增范围声明**：本判据书只检验 N 的枚举规则，不检验「条数=绕数平方和」机制。
+
+## 干净证明仓库迁移（2026-12-02）
+
+- **目标**：`~/Downloads/physics`（已 `git init -b main`，未 commit）。
+- **迁移范围**：129 个 Lean 文件 = 21 个主线模块 + 93 个 `Explorations/` 模块 + 13 个编译闭合所需 `Archive/` 依赖 + 聚合根/入口。
+- **排除范围**：论文、PDF、图片、数值脚本、artifacts、缓存、wiki 与其他非 Lean 产物。
+- **清洗**：删除被迁移源码中的全部注释；修正 `SpaceModulation.lean` 的 `Spacefield3D` 大小写错误；定理与证明正文保持不变。
+- **验证**：新仓库 `lake build` 成功（11188 jobs）；`sorry/admit/axiom = 0`；注释文件 = 0。
+- **未做**：未在新仓库 commit/push；未改变原仓库 Lean 源码。
+
+## 干净证明仓库全量化（2026-12-02，续）
+
+- **目标**：`~/Downloads/physics`，已 `git init -b main`，未 commit/push。
+- **全量范围**：150 个 Lean 文件 = `ProjectionPhysics/` 138（主线 21 + Explorations 93 + Archive 24）+ `SpiralLattice/` 8 + 顶层 4。
+- **中微子支线**：`Neutrino*`、`HiddenFiberSpectrum`、`HiddenModeSpectrum`、`CompactHiddenFiberMode`、`QAWeightDerivation`、`FlavourMassBasis`、`EffectiveWeakCurrent`、质量权重桥与统计/维数模块均已纳入。
+- **晶格支线**：`SpiralLattice` 已作为独立 `lean_lib` 加入 `lakefile.toml`；`Audit.lean` 可打印 13 条主定理公理依赖。
+- **README**：已重写为全量入口说明，列出迁移范围、目录说明、中微子模块清单、构建命令与诚实边界。
+- **验证**：`lake build` 成功（11241 jobs）；`Audit.lean` 成功；`sorry/admit/axiom = 0`；注释文件 = 0；`.lake` 已清理。

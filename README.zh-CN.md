@@ -51,6 +51,242 @@
 
 ---
 
+## 1.5 核心推导：从公设到悬浮
+
+这一节是全书最短的闭合推导链；更细的分步路线见第 2 节。读者只需抓住：
+**光速是空间属性、质量是锚定、引力是流动非均匀、反引力是抹平 \(Q_A\)、悬浮要求 \(\nabla\Phi=0\)。**
+
+### C0. 公设层
+
+| 内容 | 公式 | 仓库出处 |
+|---|---|---|
+| 空间场速度普适 | \(|C|=c\) | `SLS1` |
+| 时间 = 偏离空间流动 | \(d\tau^2=dt^2-dx^2/c^2,\ u=dx/dt-c\) | `SM1–SM3` |
+| 质量 = 内部运动锚定 | \(m^2=|\psi|^2,\ s>0\Rightarrow m>0\) | `MC1` |
+| 电磁 = 空间场运动学 | \(E=-\partial_tC,\ B=\nabla\times C\) | `MS1–MS5` |
+| 引力 = 流动非均匀 | \(\Phi=\tfrac12v^2,\ a=-\nabla\Phi\) | `SG11` |
+| 反引力 = 抹平起伏 | \(Q_A=0\iff\nabla\Phi=0\) | `GCA2` |
+| 质量取消进度 | \(m_{\rm eff}=s(1-\mu)\) | `AMC1` |
+
+这些是体系起点；不要把“解释层”当成从更底层推出的定理。
+
+### C1. 时间、质量与质量取消
+
+\[
+dx=c\,dt\Rightarrow d\tau^2=0,\qquad |dx|<c\,dt\Rightarrow d\tau^2>0
+\]
+
+所以“时间流逝”在解释层等于偏离空间流动。质量取消只改写锚定强度：
+
+\[
+m_{\rm eff}=s(1-\mu)
+\]
+
+\[
+\mu=1\Rightarrow m_{\rm eff}=0\Rightarrow u=0\Rightarrow d\tau=0
+\]
+
+**关键区分**：\(\mu=1\) 是“完全随流/自由落体”，不是悬浮。
+
+### C2. 电磁与四力
+
+\[
+E=-\partial_tC,\qquad B=\nabla\times C
+\]
+
+\[
+\partial_tB=-\nabla\times E,\qquad
+\partial_tE=c^2\nabla\times B\iff\partial_t^2C=c^2\nabla^2C
+\]
+
+流动动量：
+
+\[
+P=m(C-v)
+\]
+
+乘积法则：
+
+\[
+\frac{dP}{dt}=(dm)C+m(dC)-(dm)v-m(dv)
+\]
+
+四通道依次为电场、核力、磁场、引力/惯性。引力和惯性来自同一个 \(-m\,dv\) 通道，因此仅改变 \(m\) 不改变自由落体加速度。
+
+### C3. 引力与反引力
+
+Gordon 度规与弱场 GR 对照：
+
+\[
+1-\frac{v^2}{c^2}=1-\frac{2\Phi}{c^2}
+\Rightarrow\Phi=\tfrac12v^2
+\Rightarrow a=-\nabla\Phi
+\]
+
+区域起伏二次型：
+
+\[
+Q_A(v)=\sum_{i\in A}(v_i-\bar v_A)^2
+\]
+
+仓库判据：
+
+\[
+Q_A=0\iff A\text{ 内流动常值}\iff\nabla\Phi=0\iff\text{引力关闭}
+\]
+
+所以反引力不是制造负引力，而是：
+
+\[
+\boxed{Q_A\to0}
+\]
+
+抹平成本按 `AMC3`：
+
+\[
+E_{\rm flatten}=\tfrac12\kappa g^2
+\Rightarrow g\to g/2\Longrightarrow E\to E/4
+\]
+
+### C4. \(\mu\) 的动力学与精确调制
+
+抹平进展：
+
+\[
+\eta=1-\frac{Q_A(v)}{Q_A(v_0)}
+\]
+
+更新方程：
+
+\[
+\mu_{n+1}=\mu_n+\eta(1-\mu_n)
+\]
+
+令 \(\delta_n=1-\mu_n\)，得：
+
+\[
+\delta_{n+1}=(1-\eta)\delta_n
+\Rightarrow
+\mu_n=1-(1-\eta)^n(1-\mu_0)
+\]
+
+有限增益 \(0<\eta<1\) 下，有限步不可达 \(\mu=1\)。目标 \(\mu_T<1\) 的控制律：
+
+\[
+\eta_{\rm ctrl}=
+\begin{cases}
+0,&\mu\ge\mu_T\\[1mm]
+\min\left(\eta_{\rm inj},\dfrac{\mu_T-\mu}{1-\mu}\right),&\mu<\mu_T
+\end{cases}
+\]
+
+末步精确增益：
+
+\[
+\eta_{\rm final}=\frac{\mu_T-\mu_n}{1-\mu_n}
+\]
+
+### C5. 双环为什么给 \(\eta=1\)
+
+环量：
+
+\[
+\Gamma=vL=v\,2\pi R
+\]
+
+反向环流抵消 `DR2b`：
+
+\[
+\Gamma_1+\Gamma_2=0
+\Rightarrow v_1R_1=v_2R_2
+\]
+
+同半径 + 等大反向电流：
+
+\[
+R_1=R_2,\ |I_1|=|I_2|
+\Rightarrow C_1+C_2=0
+\Rightarrow Q_A(C_1+C_2)=0
+\Rightarrow \eta=1
+\]
+
+仓库口径：
+
+\[
+Q_A(\text{单环})=3.6875\times10^2,\quad Q_A(\text{抵消对})=0,\quad \eta=1
+\]
+
+不同半径（例如 \(R_{\rm Cu}=0.60\,\mathrm m,R_H=0.35\,\mathrm m\)）给 \(\eta=-20.5\)。
+**半径不匹配会杀死反引力。** 轴向分离 \(d\gtrsim0.13\,\mathrm m\) 也会让 \(\eta\le0\)。
+
+### C6. 悬浮条件
+
+\[
+a=-\nabla\Phi
+\]
+
+若 \(\nabla\Phi\neq0\)，物体仍有相对地面的自由落体加速度。只调 \(\mu\) 时：
+
+\[
+F=m_{\rm eff}g,\quad m_{\rm inertia}=m_{\rm eff}
+\Rightarrow a=g
+\]
+
+所以失重不等于悬浮。真正悬浮要求：
+
+\[
+\boxed{Q_A\approx0\Rightarrow\nabla\Phi\approx0\Rightarrow a\approx0}
+\]
+
+静止物体因而保持静止。悬浮不需要让载荷 \(\mu\to1\)，可避免 \(d\tau=0\) 的时间冻结问题。
+
+### C7. 实验标准与最小场源
+
+仓库已有基础元器件实验设计与场源实现路径：
+
+- 场源：同半径、反向环流线圈；
+- 驱动：5–12 V H 桥 + MCU/PWM；
+- 读出：电流、频率 \(R_{ci}\) 或残余加速度；
+- 判决量：
+
+\[
+R_{ci}=\frac{1}{1-\mu}-1
+\]
+
+若 \(R_{ci}>3\sigma\)，进入标定；若 \(R_{ci}\approx0\)（\(\delta=10^{-4}\) 精度内），H1 证伪并停装置线。
+
+### C8. 一句话主链
+
+\[
+\boxed{
+|C|=c
+\Rightarrow m=\text{锚定}
+\Rightarrow \Phi=\tfrac12v^2
+\Rightarrow Q_A=0
+\Rightarrow \eta\to1
+\Rightarrow \mu\to1
+\Rightarrow m_{\rm eff}\to0
+}
+\]
+
+\[
+\boxed{
+Q_A\approx0\Rightarrow\nabla\Phi\approx0\Rightarrow a\approx0\Rightarrow\text{悬浮}
+}
+\]
+
+最重要的两个不要混：
+
+\[
+\boxed{\mu\to1\text{ 是取消质量，不是悬浮}}
+\]
+
+\[
+\boxed{Q_A\to0\text{ 才是悬浮}}
+\]
+
+---
+
 ## 2. 手动推导路线（读者可逐行复算）
 
 ### 第 0 步：先写死公设
