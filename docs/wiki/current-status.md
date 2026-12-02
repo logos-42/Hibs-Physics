@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-01
+last_confirmed: 2026-12-02
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,53 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-02 session：平面/法向阶梯（干净待办第一批）
+
+- 新增 `ProjectionPhysics/Explorations/PlaneNormalLadder.lean`：按清理后的待办推进 C1/C2/C3 的结构部分。
+- 证明平面交换 `swapPlaneXY` 是对合，权重和能量 X/Y 同步交换；证明 \(\sigma_3\neq\sigma_1,\sigma_3\neq\sigma_2\) 且 \(\sigma_3=(-i)\sigma_1\sigma_2\)；定义 `PlaneNormalDirection` 方向→能量映射 `energyAt`。
+- 证明平面等速平方给平面方向简并，法向速平方差在非零谱劈裂下给 \(E_z\neq E_x\)。
+- 明确边界：未推出具体 \(v_i\)、0.03、味映射、CP holonomy、弱顶点、截面。
+- 编译：`lake build ProjectionPhysics.Explorations.PlaneNormalLadder` 成功（6415 jobs），无 sorry/admit；新增 `theory-plane-normal-ladder.md` 并补 index/log。本批完成后 push。
+
+## ★ 2026-12-02 session：平面双子方向 / 法向方向权重桥
+
+- 系统搜寻已有线索并汇总：SLS1 三方向速度、速度权重推导、Pauli 平面反交换、法向由平面涌现、半角费米闭包、SpiralLattice 的隐角/第三方向与二部手性。
+- 新增 `ProjectionPhysics/Explorations/PlaneNormalWeightBridge.lean`：把 Clifford 的“平面 x/y + 法向 z”与 SLS1 速度权重接起来。
+- 证明：\(\sigma_1\sigma_2+\sigma_2\sigma_1=0\)、\(\sigma_3=(-i)\sigma_1\sigma_2\)；速度平方相等则权重相等，速度平方不同则权重不同；给出 SLS1 中平面对称、法向不同的显式见证 \((2,2,1)\)。
+- 结论：中微子“两近一远”的质量结构在已有本体内有结构位置：近简并对 = 平面双子方向，分开方向 = 法向。没有推出具体 0.03、味映射、CP 或弱手征。
+- 编译：`lake build ProjectionPhysics.Explorations.PlaneNormalWeightBridge` 成功（6413 jobs），无 sorry/admit；新增 `theory-plane-normal-weight-bridge.md` 并补 index/log。未 push。
+
+## ★ 2026-12-02 session：从 SLS1 三方向速度推权重
+
+- 新增 `ProjectionPhysics/Explorations/VelocityWeightDerivation.lean`：不新增本体，直接从现有 `SpaceVelocity c2` 的三方向分量定义 \(w_i=v_i^2/c^2\)。
+- 证明 SLS1 实数版、三权重和为 1、权重非负、权重差公式；并接到 `gap_ratio`，得到速度分量质量比：
+  \[
+  (E_y-E_x)/(E_z-E_x)=(v_y^2-v_x^2)/(v_z^2-v_x^2)
+  \]
+- 证明两方向速平方相等则无劈裂，三方向速平方相等则三重简并。
+- 编译：`lake build ProjectionPhysics.Explorations.VelocityWeightDerivation` 成功（6409 jobs），无 sorry/admit；新增 `theory-velocity-weight-derivation.md` 并补 index/log。未 push。
+
+## ★ 2026-12-02 session：Q_A 权重判死证明
+
+- 新增 `ProjectionPhysics/Explorations/QAWeightDerivation.lean`：检验三方向权重 \(w_x,w_y,w_z\) 是否能从纯 \(Q_A\) 方差推出。
+- 证明：零均值方向上 \(QA(v)=\|v\|^2\)，归一化权重 \(w(v)=QA(v)/\|v\|^2=1\)；因此三个方向必等权，\(w_z-w_x=0\)，质量劈裂公式分母消失。
+- 证明等权下 \(E_z=E_x\)，无质量劈裂。判死结论：纯 \(Q_A\) 不能推出 0.03 质量比，必须新增各向异性几何前提。
+- 编译：`lake build ProjectionPhysics.Explorations.QAWeightDerivation` 成功（6381 jobs），无 sorry/admit；`experiment-compact-fiber-spectrum.md` 已补判死章节。未 push。
+
+## ★ 2026-12-02 session：半角模谱验证的形式化证明
+
+- 用户要求「写形式化证明，这样最严格」。新增 `ProjectionPhysics/Explorations/CompactFiberSpectrumValidation.lean`，把谱验证脚本的结构性结论写成 Lean 定理。
+- 证明：奇数绕数 \(2n+1\) 非偶、闭包符号 \(\sigma=-1\)、半整数波数 \((n+1/2)/R\)；三方向等权时单量子激发三重简并；质量比 \((E_y-E_x)/(E_z-E_x)=(w_y-w_x)/(w_z-w_x)\)；示例权重 \((1,0.985,0.5)\) 给 0.03。
+- 明确登记 `MassRatioFromHalfModeOnly=False`：0.03 只是权重敏感性，不是半角模单独预言。
+- 编译：`lake build ProjectionPhysics.Explorations.CompactFiberSpectrumValidation` 成功（6377 jobs），无 sorry/admit；`experiment-compact-fiber-spectrum.md` 已补形式化章节。未 push。
+
+## ★ 2026-12-02 session：紧致半角模谱验证（第一轮反复实验）
+
+- 新增本地脚本 `scripts/compact_fiber_spectrum_scan.py` 与产物 `artifacts/compact_fiber_spectrum/report*.json`，验证最干净的中微子隐纤维假设：紧致圆半整数绕数、三方向嵌入。
+- 结果：反周期 Laplacian 谱收敛到半整数连续谱；各向同性三方向嵌入给第一激发态严格三重简并；质量比 \((E_y-E_x)/(E_z-E_x)=(w_y-w_x)/(w_z-w_x)\)，权重 \((1,0.985,0.5)\) 可给 0.030，但权重本身未推导。
+- 判死结论：半整数费米型谱通过；三重结构通过；质量比目前不是预言而是权重敏感性。下一轮必须从 \(Q_A\) 三方向二阶变分推导权重，不能继续调参。
+- 新增 `experiment-compact-fiber-spectrum.md` 并补 index/log。脚本与产物本地忽略，未 push。
 
 ## ★ 2026-12-01 session：紧致隐纤维半角振动模（最小中微子本体描述）
 

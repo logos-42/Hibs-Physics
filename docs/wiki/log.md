@@ -302,4 +302,24 @@
 
 | 2026-12-01 | 形式化 | **新增 `ProjectionPhysics/Explorations/CompactHiddenFiberMode.lean` + `theory-compact-hidden-fiber-mode.md`** | leo：「按这个干净描述推导、总结、push」。把已有线索合成最小描述：中微子 = 零散度的半角费米型紧致隐纤维振动模。定义 `modeClosureSign`（偶数玻色/奇数费米）、紧致圆波数 `k=m/(2R)`、频平方 `ω²=c²k²`、`CompactFiberMode`、`compactModeMassSq=ω²‖A‖²` 与 `halfAngleCompactMode`。证明半整数/整数绕数公式、费米/玻色闭包、质量平方非负与反向不变、modeIndex=1 半角见证。 | `lake build ProjectionPhysics.Explorations.CompactHiddenFiberMode` 成功（6375 jobs），无 sorry/admit；三味、PMNS 数值、CP 相位、精确质量、截面、弱手征仍未推出。完成后 push。 |
 
+## [2026-12-02] 实验/形式化 | 紧致半角模谱验证与其 Lean 判死逻辑
+
+| 2026-12-02 | 实验/形式化 | **新增本地 `scripts/compact_fiber_spectrum_scan.py`、报告 `artifacts/compact_fiber_spectrum/report*.json`、wiki `experiment-compact-fiber-spectrum.md`，并新增 Lean `ProjectionPhysics/Explorations/CompactFiberSpectrumValidation.lean`** | leo：「开始持续验证，根据最干净的开始反复实验；要形式化证明」。数值实验：反周期 Laplacian 谱收敛到半整数绕数连续谱（N=32 相对误差 0.0008…0.039）；各向同性三方向嵌入第一激发态严格三重简并；质量比 `(E_y−E_x)/(E_z−E_x)=(w_y−w_x)/(w_z−w_x)`，权重 `(1,0.985,0.5)` 给 0.030，但权重未推导。形式化：证明奇数绕数非偶、`σ=-1`、半整数波数、三重简并、gap ratio 公式、示例权重比值，并登记 `MassRatioFromHalfModeOnly=False`。判死：半整数费米谱通过；三重结构通过；质量比不是预言，下一轮必须从 Q_A 三方向二阶变分推权重。 | `lake build ProjectionPhysics.Explorations.CompactFiberSpectrumValidation` 成功（6377 jobs），无 sorry/admit；脚本与产物本地忽略。未 push。 |
+
+## [2026-12-02] 形式化/判死 | Q_A 权重不能由纯方差推出
+
+| 2026-12-02 | 形式化/判死 | **新增 `ProjectionPhysics/Explorations/QAWeightDerivation.lean`** | leo：「继续进行最干净的推导」。检验谱验证里的三方向权重是否能从 Q_A 本身推出。定义 `QADirection` 与 `qaDirectionWeight`；证明零均值方向上 `QA(v)=normSq(v)`，归一化权重恒为 1；三个方向必等权，`w_z−w_x=0`，质量比分母消失；等权下 `energyZ=energyX`，无质量劈裂。判死：纯 Q_A 方差不能推出 0.03 质量比；若要质量劈裂，必须新增各向异性几何/度量前提。 | `lake build ProjectionPhysics.Explorations.QAWeightDerivation` 成功（6381 jobs），无 sorry/admit；experiment wiki 已补判死章节。未 push。 |
+
+## [2026-12-02] 形式化 | 从 SLS1 三方向速度推权重
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/VelocityWeightDerivation.lean` + `theory-velocity-weight-derivation.md`** | leo：「不需要新本体，只需要三个方向空间运动不同；继续推、写证明」。从现有 `SpaceVelocity c2` 出发，定义 \(w_i=v_i^2/c^2\)。证明 SLS1 实数版、三权重和为 1、权重非负、权重差公式；接到 `gap_ratio` 得到速度质量比公式 \((E_y-E_x)/(E_z-E_x)=(v_y^2-v_x^2)/(v_z^2-v_x^2)\)；两方向速平方相等则无劈裂，三方向相等则三重简并。 | `lake build ProjectionPhysics.Explorations.VelocityWeightDerivation` 成功（6409 jobs），无 sorry/admit；未选择具体速度分量，未拟合 0.03，未 push。 |
+
+## [2026-12-02] 形式化 | 平面双子方向 / 法向方向权重桥与线索汇总
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/PlaneNormalWeightBridge.lean` + `theory-plane-normal-weight-bridge.md`** | leo：「先搜寻已有线索汇总，再找最干净方法推进」。汇总 SLS1、Pauli/Clifford、半角费米闭包、SpiralLattice 隐角/二部手性、速度权重五类线索。最干净结论：不新增本体，Clifford 已给平面 x/y 与法向 z，SLS1 已给三方向速度分量。新增 Lean 桥：证明 σ₁σ₂+σ₂σ₁=0、σ₃=(-i)σ₁σ₂；速度平方相等/不等与权重相等/不等；构造 SLS1 见证 `(2,2,1)`，证 \(w_x=w_y\)、\(w_z\ne w_x\)。给出“两近一远 = 平面双子方向 vs 法向”的结构位置。 | `lake build ProjectionPhysics.Explorations.PlaneNormalWeightBridge` 成功（6413 jobs），无 sorry/admit；未推出具体 0.03、味映射、CP、弱手征或截面。未 push。 |
+
+## [2026-12-02] 形式化 | 平面/法向阶梯：干净待办第一批
+
+| 2026-12-02 | 形式化 | **新增 `ProjectionPhysics/Explorations/PlaneNormalLadder.lean` + `theory-plane-normal-ladder.md`** | leo：「根据干净待办推导，推导结束 push」。实现 C1/C2/C3 的结构部分：定义 `swapPlaneXY` 并证明对合、权重与能量 X/Y 同步交换；证明 `sigma3_ne_sigma1`、`sigma3_ne_sigma2` 与 Clifford 法向签名；定义 `PlaneNormalDirection` 和 `energyAt`，证明平面等速平方给简并、法向速平方差给 \(E_z\neq E_x\)。边界：未推出具体 \(v_i\)、0.03、味映射、CP holonomy、弱顶点、截面。 | `lake build ProjectionPhysics.Explorations.PlaneNormalLadder` 成功（6415 jobs），无 sorry/admit；wiki/index/log 已补。本批完成后 push。 |
+
 
