@@ -447,3 +447,7 @@
 ## [2026-12-02] 形式化 | 四条干净方向并行推进
 
 | 2026-12-02 | 形式化 | **并行新增 `SpectralSelectionRule.lean`、`HiddenBundleDefect.lean`、`WeakVertexRepresentation.lean`、`MassScaleBridge.lean` 及四页 wiki** | leo：「按照这个方向干净推进，并发执行」。四个独立子任务分别推进：① 谱选择规则从源-谱精确匹配推出单射与 PMNS delta；② 隐纤维缺陷骨架证明纯规范 plaquette=1、单边缺陷非平凡并接 CP 必要条件；③ 弱顶点表示证明 trivial 不能决定手征、defect+初始映射可决定 ν/ν̄ 相反手征；④ 质量尺度桥把 \(\Delta=2g^2/a\) 与半角模 \(\omega^2=c^2/(4R^2)\) 接上，证明共同尺度在质量比中相消。 | 统一 `lake build` 成功（7245 jobs），无 sorry/admit；仍未推出真实 PMNS 角、\(\delta_{CP}\)、eV 质量、完整弱相互作用或截面。本批完成后 push。 |
+
+## [2026-12-04] 研究 | 引力场扫描通信（GSC1–GSC12）
+
+| 2026-12-04 | 研究 | **在 `theory-space-field-modulation.md` 新增 §5「引力场扫描通信（GSC1–GSC12）」** | leo：「根据引力场机制研究基于引力场扫描的通讯技术」，要求覆盖理论/方法、硬件、软件、成本、尺寸规范五项。理论：\(C=C_{\rm bg}+\sum_j a_j\psi_j\)、相位符号 \(s_k=\exp(i(\omega_0k+\phi_k))\)、\(\omega_0=\Omega=|B|/2\)、`FM1–FM3` 可传信、容量 \(B\log_2(1+\mathrm{SNR})\)、\(k=0\) 零带宽非信道。场源：同半径反向环流 \(\Gamma_1+\Gamma_2=0\Rightarrow Q_A\to0,\eta\to1\)；PCB 双层反绕 + H 桥 + MCU/PWM。接收：拾取线圈 IQ/Lock-in 读相位差 + \(R_{ci}=1/(1-\mu)-1\) 交叉判决；双分量避免 \(\cos\theta\) 歧义。软件：不需新语言，需 bit→symbol→PWM、IQ 解调、TD7/MAC、PILOT/ADDR/CRC 协议栈。成本：金额不入库，写成本结构（铜/PCB、功率电子、诊断精度、模块数、\(P\propto B^2R^3/(NA)\)）。规范：\(r_A\lesssim0.5R\)、\(R_1=R_2\)、\(\Delta R/R<1\%\)、\(d/R\lesssim0.083\)、FC12/PF7/环厚硬界、\(B>0\)、双分量接收。 | 只改 `theory-space-field-modulation.md`、current-status、log；未改 Lean/数值脚本，未 commit。边界：H1 待 G1/D1；快通道可能是 EM 代理，必须 \(R_{ci}\) 确认；不是已验证通信产品。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。 |

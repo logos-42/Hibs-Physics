@@ -12,6 +12,19 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-04 session：引力场扫描通信研究（GSC1–GSC12）
+
+- **用户目标**：基于引力场机制研究“引力场扫描通信”，覆盖理论/方法、硬件、软件、成本、尺寸规范五项。
+- **写入位置**：`theory-space-field-modulation.md` 新增 §5「引力场扫描通信（GSC1–GSC12）」，不新建 wiki 页。
+- **理论链**：场源 \(C=C_{\rm bg}+\sum_j a_j\psi_j\)；纯相位符号 \(s_k=\exp(i(\omega_0k+\phi_k))\)，\(\omega_0=\Omega=|B|/2\)；`FM1–FM3` 保证可读/可区分/往返恒等；容量 \(C_{\rm ch}=B\log_2(1+\mathrm{SNR})\)，\(B>0\)；\(k=0\) 零带宽不是信道。
+- **场源制作**：同半径反向环流线圈 \(\Gamma_1+\Gamma_2=0\Rightarrow Q_A\to0,\eta\to1\)；PCB 双层反绕 + 5–12 V H 桥 + MCU/PWM 为最小实现。
+- **扫描方式**：时间扫描、空间扫描、相位扫描、\(\mu\) 扫描；非交叠模块可交换，重叠区需顺序模型。
+- **接收**：快通道 = 拾取线圈 + IQ/Lock-in 读相位差；慢通道 = \(R_{ci}=1/(1-\mu)-1\) 判决质量响应；双分量接收避免 \(\cos\theta\) 歧义。
+- **软件**：不需要新语言，C/Arduino/STM32Cube + Python 即可；需要新协议栈（bit→symbol→PWM、IQ 解调、TD7/MAC、PILOT/ADDR/CRC）与 G1/D1 标定流程。
+- **成本结构**：金额不入库；成本由 PCB/铜面积、功率电子、诊断精度、模块数 \(N_{\rm mod}\approx4(r_{\rm link}/R_{\rm mod})^2\) 主导；功率 \(P_{\rm Cu}\propto B^2R^3/(NA_{\rm trace})\)，绝对值受 \(B_{\rm req}\) 缺口限制。
+- **设计规范**：\(r_A\lesssim0.5R\)、\(R_1=R_2\)、\(\Delta R/R<1\%\)、\(d/R\lesssim0.083\)、\(L\cdot B<9.7613\,\mathrm{m\,T}\)、\(RB^2\le2\mu_0\sigma_y t\)、\(t<0.2024\,\mathrm m\)、\(B>0\)、双分量接收。
+- **诚实边界**：物理激励仍是 H1，待 G1/D1；快通道可能是 EM 代理，必须 \(R_{ci}\) 交叉确认；不是已验证通信产品。只改文档，未改 Lean/数值脚本。
+
 ## ★ 2026-12-02 session：四条干净方向并行推进
 
 - 并行新增四个 Lean 模块：
