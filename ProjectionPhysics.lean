@@ -176,3 +176,5 @@ import ProjectionPhysics.Explorations.HiddenPhasePowerNoGo
 import ProjectionPhysics.Explorations.WeakVertexAccessNoGo
 import ProjectionPhysics.Explorations.HiddenPhaseCouplingNoGo
 import ProjectionPhysics.Explorations.WeakAccessSymmetry
+import ProjectionPhysics.Explorations.CrossSectionPowerNoGo
+import ProjectionPhysics.Explorations.HiddenPhaseCouplingNecessity

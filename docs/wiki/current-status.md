@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-06 session：并行推进截面功率判死与必要耦合条件
+
+- **用户指令**：「继续根据干净的线索并行推进」。
+- **并行实现 1**：新增 `ProjectionPhysics/Explorations/CrossSectionPowerNoGo.lean`（CSP1–CSP4）。把 `crossSectionStructure` 代入功率账本，定义 `crossSectionToExtraction` / `crossSectionPower`；证明 \(G_F,\Phi_{\rm phase},|\mathcal M|^2,N\) 任一为零则结构功率为零；证明非负性；保留“结构功率不是数值截面预言”的 False 账本。
+- **并行实现 2**：新增 `ProjectionPhysics/Explorations/HiddenPhaseCouplingNecessity.lean`（HPCN1–HPCN4）。定义 `phaseSensitive`；证明它与 `CouplingFreeExtraction` 互斥；证明由相位盲截面构造的功率读出若相位敏感，则必须提供 `HiddenPhaseToCFlowProvided` 或 `HiddenPhaseToMuProvided`。
+- **整合**：两个模块已挂入根 `ProjectionPhysics.lean`；扩展 `theory-hidden-power-weak-no-go.md` 并补 index。
+- **门禁**：两个模块单独 `lake env lean` 通过；统一 `lake build` 成功（8803 jobs，零 error，仅既有 module warning）；`verify_all.py --fast` 为 `ALL PASS`；`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` / `git diff --check` 全通过。
+- **边界**：不新增物理公设；结构截面不是数值预言；必要耦合条件只是当前相位盲通道集合下的定义层推理。未 commit。
+
 ## ★ 2026-12-06 session：并行推进耦合缺失判死与弱访问对称性
 
 - **用户指令**：「继续根据干净的线索并行推进」。

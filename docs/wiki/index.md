@@ -53,7 +53,7 @@
 - [theory-neutrino-properties.md](./theory-neutrino-properties.md) — **中微子性质补全（NP1–NP6）**：弱手征、轻子号、ν/ν̄ 反态、质量平方与两味振荡骨架；Lean `NeutrinoPhenomenology.lean` 编译成功；隐混合同时关掉质量与振荡的可判死解释
 - [theory-neutrino-no-go.md](./theory-neutrino-no-go.md) — **中微子五项不可推出性 + 隐相位几何 CP 输入**：PMNS/精确质量/数值截面/完整弱拉氏量在现有公设下登记为不可推出；截面只给结构公式；隐相位 CP-odd/even 可证变换
 - [theory-hidden-phase-transducer-no-go.md](./theory-hidden-phase-transducer-no-go.md) — **隐相位换能判死（HPT1–HPT6）**：证明电荷、有效弱流、质量响应三类现有读出都是相位盲；纯隐相位平移不可由这些通道读出；换能必须新增 \(\theta\to C\) 或 \(\theta\to\mu\) 映射
-- [theory-hidden-power-weak-no-go.md](./theory-hidden-power-weak-no-go.md) — **相位盲功率、弱访问与耦合对称性判死（HPP/WVA/HPC/WAS）**：相位盲截面给出相位盲功率；弱访问要求 \(g\neq0\) 且两侧流非零；无显式 \(\theta\to C\)/\(\theta\to\mu\) 耦合时相位功率差为零；弱访问在流动反演下保持非零性
+- [theory-hidden-power-weak-no-go.md](./theory-hidden-power-weak-no-go.md) — **相位盲功率、弱访问、截面与耦合判死（HPP/WVA/HPC/WAS/CSP/HPCN）**：相位盲截面给出相位盲功率；弱访问要求 \(g\neq0\) 且两侧流非零；无显式 \(\theta\to C\)/\(\theta\to\mu\) 耦合时相位功率差为零；结构截面任一因子为零则结构功率为零；相位敏感功率必须要求新增耦合
 - [theory-flow-state-space.md](./theory-flow-state-space.md) — **流动态空间**：把 \(\mathcal S=(C,\theta,\mu)\) 写成本体态空间，电荷散度为导出量；证明反向对合、相位平移、μ 更新与 neutrino/photon-like 态类稳定性
 - [theory-neutrino-clean-path.md](./theory-neutrino-clean-path.md) — **中微子干净实现路径**：隐模态谱、PMNS/味基对应、Jarlskog CP-odd、对应字典与有效弱流；四个 Lean 模块编译成功，不推数值
 - [theory-neutrino-bridge.md](./theory-neutrino-bridge.md) — **中微子桥接**：PMNS 作为味基/质量基重叠、质量 \(m=M0(1−μ)\)、截面矩阵元取 PMNS 模方；结构可证，数值仍输入

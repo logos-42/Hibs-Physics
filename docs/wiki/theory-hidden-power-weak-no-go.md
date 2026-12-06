@@ -1,5 +1,5 @@
 ---
-title: 相位盲功率、弱访问与耦合对称性判死（HPP/WVA/HPC/WAS）
+title: 相位盲功率、弱访问、截面与耦合判死（HPP/WVA/HPC/WAS/CSP/HPCN）
 source: session
 created: 2026-12-06
 last_confirmed: 2026-12-06
@@ -8,7 +8,7 @@ stage: draft
 schema_version: 2
 confidence: medium
 entity_type: claim
-tags: [neutrino, hidden-phase, power, weak-current, coupling, symmetry, no-go, transducer]
+tags: [neutrino, hidden-phase, power, cross-section, weak-current, coupling, symmetry, no-go, transducer]
 status: current
 ---
 
@@ -417,11 +417,160 @@ weakAccess_neutral_reverse_right
 
 ---
 
-## 9. 编译状态
+## 9. 截面结构→功率判死（CSP1–CSP4，2026-12-06）
+
+对应代码：`ProjectionPhysics/Explorations/CrossSectionPowerNoGo.lean`。
+
+### CSP1. 结构截面代入功率账本
+
+定义：
+
+```lean
+crossSectionToExtraction flux targetCount energyPerEvent efficiency x
+crossSectionPower flux targetCount energyPerEvent efficiency x
+```
+
+其中：
+
+\[
+\sigma_x
+=
+\operatorname{crossSectionStructure}(x)
+=
+N\,G_F^2\,\Phi_{\rm phase}\,|\mathcal M|^2
+\]
+
+\[
+P_{\rm struct}
+=
+\varepsilon\,\phi\,N_T\,E_\nu\,\sigma_x
+\]
+
+这是结构复合，不是数值截面预言。
+
+### CSP2. 任一截面因子为零 → 功率为零
+
+已证：
+
+- `crossSectionPower_zero_if_GF_zero`
+- `crossSectionPower_zero_if_phaseSpace_zero`
+- `crossSectionPower_zero_if_matrixElement2_zero`
+- `crossSectionPower_zero_if_normFactor_zero`
+
+即：
+
+\[
+G_F=0\vee\Phi_{\rm phase}=0\vee|\mathcal M|^2=0\vee N=0
+\Rightarrow P_{\rm struct}=0
+\]
+
+### CSP3. 非负性
+
+若截面因子与四个宏观因子都非负，则：
+
+\[
+P_{\rm struct}\ge0
+\]
+
+已证：`crossSectionPower_nonneg`。
+
+### CSP4. 非数值截面预言
+
+定义本命名空间账本：
+
+```lean
+NumericalCrossSectionFromExistingAxiomsProvided : Prop := False
+```
+
+证明：
+
+```text
+cross_section_power_numerical_not_from_existing_axioms
+crossSectionPower_not_numerical_prediction
+```
+
+含义：
+
+\[
+\boxed{
+\text{结构功率公式不等于数值截面预言}
+}
+\]
+
+---
+
+## 10. 相位敏感功率的必要耦合条件（HPCN1–HPCN4，2026-12-06）
+
+对应代码：`ProjectionPhysics/Explorations/HiddenPhaseCouplingNecessity.lean`。
+
+### HPCN1. 相位敏感定义
+
+```lean
+phaseSensitive R := ∃ s φ, R (shiftPhase s φ) ≠ R s
+```
+
+### HPCN2. 与无耦合可提取互斥
+
+已证：
+
+```lean
+phaseSensitive_not_couplingFree
+couplingFree_not_phaseSensitive
+```
+
+即：
+
+\[
+\operatorname{phaseSensitive}(R)
+\Rightarrow
+\neg\operatorname{CouplingFreeExtraction}(R)
+\]
+
+### HPCN3. 必要耦合条件
+
+对由相位盲截面构造的功率读出，已证：
+
+```lean
+phaseSensitivePower_requires_hiddenCoupling
+```
+
+即：
+
+\[
+\boxed{
+\text{若结构功率相位敏感}
+\Rightarrow
+\text{必须新增 }\theta\to C\text{ 或 }\theta\to\mu\text{ 耦合}
+}
+\]
+
+### HPCN4. phaseProbe 见证点
+
+若功率读出在 `phaseProbe` 的平移上已经敏感，也要求同类耦合：
+
+```lean
+phaseSensitivePowerAtPhaseProbe_requires_hiddenCoupling
+```
+
+物理解释：
+
+\[
+\boxed{
+\text{在当前相位盲通道集合下，相位敏感功率不是免费出现的}
+}
+\]
+
+要让它出现，必须显式给出新的耦合定义，并接受独立实验判决。
+
+---
+
+## 11. 编译状态
 
 ```bash
 lake env lean ProjectionPhysics/Explorations/HiddenPhaseCouplingNoGo.lean
 lake env lean ProjectionPhysics/Explorations/WeakAccessSymmetry.lean
+lake env lean ProjectionPhysics/Explorations/CrossSectionPowerNoGo.lean
+lake env lean ProjectionPhysics/Explorations/HiddenPhaseCouplingNecessity.lean
 ```
 
-两者均编译成功，零 `sorry` / `admit`。
+均编译成功，零 `sorry` / `admit`。
