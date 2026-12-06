@@ -12,6 +12,16 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-06 session：中微子应用分层落地图景
+
+- **用户目标**：要有想象力地介绍中微子利用方式、可落地空间，以及材料学 / 能源 / 编程三个方向。
+- **写入位置**：新增 `theory-neutrino-applications-imagination.md`，并补 wiki index。
+- **核心分层**：A 层“今天可做”= 隐相位仿真器、协议/软件栈、Lean/Python/C 三层；B 层“条件落地”= 材料隐相位共振筛选、低速率能量门控、穿透式隐相位层析；C 层“想象层”= 中微子固件、中微子时钟、分布式隐相位网络。
+- **硬边界**：当前只能支持仿真/协议/可判死实验；不能直接支持中微子发电、中微子芯片或中微子无线通信产品。真实应用必须先找到 \(\theta\to C\) 或 \(\theta\to\mu\) 换能。
+- **能源口径**：\(P_{\rm ext}=\varepsilon\phi N_TE_\nu\sigma\)，但 \(\sigma,\varepsilon,\phi,N_T\) 未标定；中微子更像信使/门控，不是电池/电缆。
+- **编程口径**：不需要新语言；需要新的状态模型与协议词表：`FlowState`, `closure σ`, `HiddenCP`, `PMNSMatrix`, `WeakAllowed`, `CrossSectionInputs`, `ExtractionInputs`。
+- **边界**：想象层不等于实验结论；材料平台列表是类比筛选，不是已证中微子材料。只改文档，未改 Lean/数值脚本，未 commit。门禁：`git diff --check` / `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全通过。
+
 ## ★ 2026-12-06 session：并行推进截面功率判死与必要耦合条件
 
 - **用户指令**：「继续根据干净的线索并行推进」。

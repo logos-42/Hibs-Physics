@@ -471,3 +471,7 @@
 ## [2026-12-06] 形式化 | 并行推进截面功率判死与必要耦合条件
 
 | 2026-12-06 | 形式化 | **新增 `CrossSectionPowerNoGo.lean` 与 `HiddenPhaseCouplingNecessity.lean`** | leo：「继续根据干净的线索并行推进」。两个独立代码任务并行完成：① 截面功率线把 `crossSectionStructure` 代入 `extractablePower`，定义 `crossSectionToExtraction`/`crossSectionPower`；证明 \(G_F,\Phi_{\rm phase},|\mathcal M|^2,N\) 任一为零则结构功率为零；证明非负性；保留“结构功率不是数值截面预言”的 False 账本。② 必要耦合线定义 `phaseSensitive`；证明它与 `CouplingFreeExtraction` 互斥；证明由相位盲截面构造的功率读出若相位敏感，则必须提供 \(\theta\to C\) 或 \(\theta\to\mu\) 耦合。 | 两个模块单独 `lake env lean` 通过；已挂入根 `ProjectionPhysics.lean`；扩展 `theory-hidden-power-weak-no-go.md` 并补 index/current-status/log。统一 `lake build` 成功（8803 jobs，零 error）；`verify_all --fast` ALL PASS；`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` / `git diff --check` 全通过。未 commit。 |
+
+## [2026-12-06] 研究 | 中微子应用分层落地图景
+
+| 2026-12-06 | 研究 | **新增 `theory-neutrino-applications-imagination.md`** | leo 问中微子的利用方式、实现落地空间，并要求带想象力介绍材料学、能源、编程。本页按“已可落地 / 条件落地 / 想象层”分层：A 层为隐相位仿真器与协议/软件栈；B 层为材料隐相位共振筛选、低速率能量门控、穿透式隐相位层析；C 层为中微子固件、中微子时钟、分布式隐相位网络。写死硬边界：当前不能直接支持中微子发电、芯片或无线通信，真实应用必须先找到 \(\theta\to C\) 或 \(\theta\to\mu\) 换能。 | 只新增 `theory-neutrino-applications-imagination.md`，补 index/current-status/log；未改 Lean/数值脚本；未 commit。门禁：`git diff --check` / `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全通过。 |
