@@ -451,3 +451,19 @@
 ## [2026-12-04] 研究 | 引力场扫描通信（GSC1–GSC12）
 
 | 2026-12-04 | 研究 | **在 `theory-space-field-modulation.md` 新增 §5「引力场扫描通信（GSC1–GSC12）」** | leo：「根据引力场机制研究基于引力场扫描的通讯技术」，要求覆盖理论/方法、硬件、软件、成本、尺寸规范五项。理论：\(C=C_{\rm bg}+\sum_j a_j\psi_j\)、相位符号 \(s_k=\exp(i(\omega_0k+\phi_k))\)、\(\omega_0=\Omega=|B|/2\)、`FM1–FM3` 可传信、容量 \(B\log_2(1+\mathrm{SNR})\)、\(k=0\) 零带宽非信道。场源：同半径反向环流 \(\Gamma_1+\Gamma_2=0\Rightarrow Q_A\to0,\eta\to1\)；PCB 双层反绕 + H 桥 + MCU/PWM。接收：拾取线圈 IQ/Lock-in 读相位差 + \(R_{ci}=1/(1-\mu)-1\) 交叉判决；双分量避免 \(\cos\theta\) 歧义。软件：不需新语言，需 bit→symbol→PWM、IQ 解调、TD7/MAC、PILOT/ADDR/CRC 协议栈。成本：金额不入库，写成本结构（铜/PCB、功率电子、诊断精度、模块数、\(P\propto B^2R^3/(NA)\)）。规范：\(r_A\lesssim0.5R\)、\(R_1=R_2\)、\(\Delta R/R<1\%\)、\(d/R\lesssim0.083\)、FC12/PF7/环厚硬界、\(B>0\)、双分量接收。 | 只改 `theory-space-field-modulation.md`、current-status、log；未改 Lean/数值脚本，未 commit。边界：H1 待 G1/D1；快通道可能是 EM 代理，必须 \(R_{ci}\) 确认；不是已验证通信产品。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。 |
+
+## [2026-12-06] 研究 | 中微子能量提取/芯片/无线能源判决
+
+| 2026-12-06 | 研究 | **在 `theory-neutrino-no-go.md` 新增 §8「应用判决：能量提取 / 中微子芯片 / 无线能源（NE1–NE8）」** | leo 问中微子能否做能量提取、芯片、无线能源，及华强北硬件能否实现。结论写入：中微子样态 \(q=\operatorname{div}C=0,\sigma=-1\)，紧致半角模 \(k=(2n+1)/(2R)\)、\(\omega^2=c^2k^2\)、\(m^2=\omega^2\|A\|^2\)；若有通量/靶/截面，则 \(P_{\rm ext}=\varepsilon\phi_\nu N_TE_\nu\sigma\)，但仓库截面仅为 \(\sigma_{\rm struct}=N G_F^2\Phi_{\rm phase}|\mathcal M|^2\)，\(G_F,\Phi,\mathcal M,\varepsilon\) 均未推出。判决：环境能量提取不可设计；真实中微子芯片不可做，能做 MCU/DDS/PLL 隐相位仿真器；中微子无线能源不可设计，常规无线供电只能走电磁感应/谐振。华强北可做三类对照样机：隐相位仿真器、H1/\(\mu\) 判决台、常规电磁无线电能对照。死法五项：缺 \(g/G_F\)、\(\mathcal M\)、隐相位→电磁换能器、靶事件率标定、\(\varepsilon\) 账本。 | 只改 `theory-neutrino-no-go.md`、current-status、log；未改 Lean/数值脚本，未 commit。金额不入库。门禁：`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check`。 |
+
+## [2026-12-06] 形式化 | 隐相位换能判死 HPT1–HPT6
+
+| 2026-12-06 | 形式化 | **新增 `ProjectionPhysics/Explorations/HiddenPhaseTransducerNoGo.lean` + `theory-hidden-phase-transducer-no-go.md`** | leo：「我希望你来实现，继续根据这些线索往前推进」。实现定义层判死：定义 `PhaseBlindReadout` 与 `HiddenPhaseTransducer`；证明电荷、有效流、有效弱流密度（左/右态）与质量响应都是相位盲；证明相位盲读出不能做隐相位换能器；构造 `phaseProbe`，证明相位平移确实改变 `hiddenPhase`，但电荷、有效流、有效弱流和质量响应四类通道同时不变。物理解释：当前 \(q,J,gJ_aJ_b,1-\mu\) 四类读出看不见纯相位平移；换能必须新增 \(\theta\to C\) 或 \(\theta\to\mu\) 映射，本批未新增物理公设。 | 单独 `lake env lean` 通过；`lake build` 成功（8782 jobs，零 error，仅既有 Mathlib module warning）；已挂入根 `ProjectionPhysics.lean`；新增 wiki 页并补 index/current-status/log。未 commit。 |
+
+## [2026-12-06] 形式化 | 并行推进功率判死与弱访问判死
+
+| 2026-12-06 | 形式化 | **新增 `HiddenPhasePowerNoGo.lean` 与 `WeakVertexAccessNoGo.lean`** | leo：「继续根据干净的线索并行推进」。两个独立代码任务并行完成：① 功率线定义 `ExtractionInputs` 与 \(P_{\rm ext}=\varepsilon\phi N_TE\sigma\)，证明任一因子为零则功率为零；证明相位盲截面读出的功率读出仍相位盲、不能做隐相位换能器；`phaseProbe` 上功率读数相等。② 弱访问线定义 `WeakAccess := effectiveLDensity ≠ 0`，证明弱访问iff \(g\neq0,J_a\neq0,J_b\neq0\)，中性态与 neutrino-like FlowState 在当前有效模板下无弱访问，纯隐相位平移不改变弱访问。 | 两个模块单独 `lake env lean` 均通过；已挂入根 `ProjectionPhysics.lean`；新增合并 wiki 页 `theory-hidden-power-weak-no-go.md` 并补 index/current-status/log。统一 `lake build` 成功（8788 jobs，零 error）；`verify_all --fast` ALL PASS；`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` / `git diff --check` 全通过。未 commit。 |
+
+## [2026-12-06] 形式化 | 并行推进耦合缺失判死与弱访问对称性
+
+| 2026-12-06 | 形式化 | **新增 `HiddenPhaseCouplingNoGo.lean` 与 `WeakAccessSymmetry.lean`** | leo：「继续根据干净的线索并行推进」。两个独立代码任务并行完成：① 耦合线把 `HiddenPhaseToCFlowProvided`/`HiddenPhaseToMuProvided` 写成 `False` 账本；定义 `phasePowerDelta`，证明相位盲读出满足 \(\Delta P_\theta=0\)；`phaseProbe` 上由相位盲截面构造的功率读出相位差为零；给出 `CouplingFreeExtraction` 结构与 `extractablePowerReadout_couplingFree`。② 弱访问对称性证明单侧反演让有效弱流密度变号但非零性不变，双侧反演密度不变；弱访问在反演下等价、两次反演对合、中性态反演后仍无弱访问。 | 两个模块单独 `lake env lean` 通过；已挂入根 `ProjectionPhysics.lean`；扩展 `theory-hidden-power-weak-no-go.md` 并补 index/current-status/log。统一 `lake build` 成功（8794 jobs，零 error）；`verify_all --fast` ALL PASS；`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` / `git diff --check` 全通过。未 commit。 |

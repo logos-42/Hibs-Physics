@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-02
+last_confirmed: 2026-12-06
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,52 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-06 session：并行推进耦合缺失判死与弱访问对称性
+
+- **用户指令**：「继续根据干净的线索并行推进」。
+- **并行实现 1**：新增 `ProjectionPhysics/Explorations/HiddenPhaseCouplingNoGo.lean`（HPC1–HPC4）。把 `HiddenPhaseToCFlowProvided`/`HiddenPhaseToMuProvided` 写成 `False` 账本；定义 `phasePowerDelta`；证明相位盲读出满足 \(\Delta P_\theta=0\)；`phaseProbe` 上由相位盲截面构造的功率读出相位差为零；证明 `extractablePowerReadout_couplingFree`。
+- **并行实现 2**：新增 `ProjectionPhysics/Explorations/WeakAccessSymmetry.lean`（WAS1–WAS4）。证明单侧流动反演让有效弱流密度变号但非零性不变，双侧反演密度不变；证明弱访问在反演下等价、两次反演对合、中性态反演后仍无弱访问。
+- **整合**：两个模块已挂入根 `ProjectionPhysics.lean`；扩展 `theory-hidden-power-weak-no-go.md`，补 index。
+- **门禁**：两个模块单独 `lake env lean` 通过；统一 `lake build` 成功（8794 jobs，零 error，仅既有 module warning）；`verify_all.py --fast` 为 `ALL PASS`；`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` / `git diff --check` 全通过。
+- **边界**：没有新增物理公设；`False` 是“本批未允许新增耦合”的账本，不是宇宙级不可能定理；弱访问对称性仅是当前 \(gJ_aJ_b\) 有效模板的对称性。未 commit。
+
+## ★ 2026-12-06 session：并行推进功率判死与弱访问判死
+
+- **用户指令**：「继续根据干净的线索并行推进」。
+- **并行实现 1**：新增 `ProjectionPhysics/Explorations/HiddenPhasePowerNoGo.lean`（HPP1–HPP4）。定义 `ExtractionInputs` 与 \(P_{\rm ext}=\varepsilon\phi N_TE\sigma\)；证明任一因子为零则功率为零；证明相位盲截面读出构造出的功率读出仍相位盲、不能做隐相位换能器；`phaseProbe` 上相位盲功率读数相等。
+- **并行实现 2**：新增 `ProjectionPhysics/Explorations/WeakVertexAccessNoGo.lean`（WVA1–WVA4）。定义 `WeakAccess := effectiveLDensity ≠ 0`；证明弱访问 \(\iff g\neq0\wedge J_a\neq0\wedge J_b\neq0\)；中性态与 neutrino-like FlowState 在当前有效模板下无弱访问；纯隐相位平移不改变弱访问。
+- **整合**：两个模块已挂入根 `ProjectionPhysics.lean`；新增合并 wiki 页 `theory-hidden-power-weak-no-go.md` 并补 index。
+- **门禁**：两个模块单独 `lake env lean` 通过；统一 `lake build` 成功（8788 jobs，零 error，仅既有 module warning）；`verify_all.py --fast` 为 `ALL PASS`；`wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` / `git diff --check` 全通过。
+- **边界**：不新增物理公设；`ExtractionInputs` 是结构账本，不是真实功率测量；`WeakAccess` 仅是当前 `gJ_aJ_b` 有效模板的判死，不是完整 SM 弱顶点。未 commit。
+
+## ★ 2026-12-06 session：隐相位换能判死（HPT1–HPT6）Lean 落地
+
+- **用户指令**：「如果说我希望你来实现，继续根据这些线索往前推进，能不能继续下去？我希望你推进线索」。
+- **实现内容**：新增 Lean `ProjectionPhysics/Explorations/HiddenPhaseTransducerNoGo.lean`，并挂入根 `ProjectionPhysics.lean`。
+- **定义**：`PhaseBlindReadout` 与 `HiddenPhaseTransducer`；把“可分辨相位平移”和“相位盲”写成可检查结构。
+- **定理**：
+  - `chargeReadout` / `flowCurrentReadout` / `effectiveLDensityLeftReadout` / `effectiveLDensityRightReadout` / `massFactorReadout` 都是相位盲；
+  - `phase_blind_not_transducer`：相位盲读出不能做隐相位换能器；
+  - `phaseProbe_hiddenPhase_changes`：见证态相位平移确实改变 `hiddenPhase`；
+  - `phaseProbe_shift_channels_invisible`：电荷、有效流、有效弱流、质量响应三类通道同时不变；
+  - `phase_probe_blind_readout_eq`：任意相位盲读出在见证平移上给相同读数。
+- **物理解释**：不是“隐相位永远不可观测”，而是当前 \(q,J,gJ_aJ_b,1-\mu\) 四类读出看不见纯相位平移；换能必须新增 \(\theta\to C\) 或 \(\theta\to\mu\) 映射。
+- **门禁**：`lake env lean ...` 成功；`lake build` 成功（8782 jobs，零 error，仅既有 module warning）。
+- **边界**：新定理是定义层结构判死；未新增物理公设、未推出真实中微子器件、未做数值脚本。
+- **文档**：新增 `theory-hidden-phase-transducer-no-go.md` 并补 index。
+
+## ★ 2026-12-06 session：中微子能量提取/芯片/无线能源应用判决（NE1–NE8）
+
+- **用户问题**：中微子能否做能量提取、芯片制造、无线能源，以及华强北硬件能否实现。
+- **写入位置**：`theory-neutrino-no-go.md` 新增 §8「应用判决：能量提取 / 中微子芯片 / 无线能源（NE1–NE8）」，不新建 wiki 页。
+- **理论链**：中微子样态 \(q=\operatorname{div}C=0,\sigma=-1\)；紧致半角模 \(k=(2n+1)/(2R),\omega^2=c^2k^2,m^2=\omega^2\|A\|^2\)。若存在通量 \(\phi_\nu\)、靶数 \(N_T\)、能量 \(E_\nu\)、效率 \(\varepsilon\)，则 \(P_{\rm ext}=\varepsilon\phi_\nu N_TE_\nu\sigma\)；仓库截面仅为 \(\sigma_{\rm struct}=N G_F^2\Phi_{\rm phase}|\mathcal M|^2\)，\(G_F,\Phi,\mathcal M,\varepsilon\) 都未推出。
+- **判决一**：环境能量提取 = 当前不可设计；零电散度阻断普通电子学提取，隐相位不是电压/电流。
+- **判决二**：真实中微子芯片 = 不可做；可做的是华强北 MCU/DDS/PLL 上的**隐相位仿真器**（半角闭包、σ=±1、PMNS 重叠、弱选择规则），只是教学/仿真芯片。
+- **判决三**：中微子无线能源 = 不可设计；常规无线供电应走电磁感应/谐振耦合，与中微子无关。
+- **可落地样机**：① 隐相位仿真器（CH32V003/STM32F030 + AD9833/AD9850 + LM358/TL072 + ADS1115）；② H1/\(\mu\) 判决台（双层反绕 PCB 线圈 + H 桥 + 电流/频率读出）；③ 常规电磁无线电能对照（NE555/MCU + MOSFET + LC + 肖特基整流）。
+- **死法五项**：缺 \(g/G_F\) 来源、缺 \(\mathcal M\)、缺隐相位→电磁换能器、缺靶事件率标定、缺 \(\varepsilon\) 能量账本；五项全缺，所以不能宣称可用中微子供能/做芯片/做无线能源。
+- **边界**：只改文档，未改 Lean/数值脚本，未 commit。金额不入库。
 
 ## ★ 2026-12-04 session：引力场扫描通信研究（GSC1–GSC12）
 

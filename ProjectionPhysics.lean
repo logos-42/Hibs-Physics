@@ -171,3 +171,8 @@ import ProjectionPhysics.Explorations.DispersionGeneral
 import ProjectionPhysics.Explorations.BandDimension
 import ProjectionPhysics.Explorations.AetherMedium
 import ProjectionPhysics.Explorations.Seam
+import ProjectionPhysics.Explorations.HiddenPhaseTransducerNoGo
+import ProjectionPhysics.Explorations.HiddenPhasePowerNoGo
+import ProjectionPhysics.Explorations.WeakVertexAccessNoGo
+import ProjectionPhysics.Explorations.HiddenPhaseCouplingNoGo
+import ProjectionPhysics.Explorations.WeakAccessSymmetry
