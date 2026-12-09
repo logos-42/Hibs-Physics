@@ -12,6 +12,22 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-09 session：原型 v0 设计细节与公式
+
+- 新增 `docs/hardware/basic-lift-cell/07-prototype-v0.md`：定义 v0 为单 BLU bench 验证单元，不做悬浮/载人。
+- 给出双线圈串联反绕结构、\(\Gamma_1+\Gamma_2=0\)、\(L_{\rm eq}=L_1+L_2-2M\)、H 桥 \(V_{AB}\approx(2D-1)V_{\rm BUS}\)、RL 电流方程、纹波公式、电流采样、热模型、PI 电流环、\(R_{ci}\) 诊断接口。
+- 给出元件选择约束、PCB 布局原则、V0.0–V0.7 验收流程与边界。
+- 保持未标定纪律：不填匝数、线径、峰值电流、PWM 频率、实测升力/功率默认值。
+- 本批与上一批 `06-control-autonomy-optimization.md` 一起完成后 push。
+
+## ★ 2026-12-09 session：BLU 控制自主性与优化文档
+
+- 新增 `docs/hardware/basic-lift-cell/06-control-autonomy-optimization.md`：写清是否需要芯片、能否自主、BLU 可优化方向。
+- 结论：BLU 需要板载控制芯片，但不需要 AI 芯片或外部电脑；自主性来自闭环控制与安全状态机，不是纯被动工作。
+- 给出 L0–L5 自主性分级；L3 自主受控降落是载人前置条件。
+- 优化优先级：\(F_{\rm cell}/P_{\rm cell}\)、\(\eta_{\rm arr}\)、热稳定性与失效安全；优化时保持 \(R_1=R_2\)、\(\Gamma_1+\Gamma_2=0\) 不变量。
+- 只更新硬件文档夹与 wiki 入口，不改 Lean。本批完成后 push。
+
 ## ★ 2026-12-09 session：BLU 硬件文档夹与示意图
 
 - 新增 `docs/hardware/basic-lift-cell/`：存放基础升力单元硬件设计文档。

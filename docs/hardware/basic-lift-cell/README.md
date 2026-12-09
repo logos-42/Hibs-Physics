@@ -8,7 +8,9 @@
 - `02-circuit-topology.md`：基础电路原理图与电流回路；
 - `03-component-list.md`：基础电路元件清单；
 - `04-safety-state-machine.md`：失效安全状态机；
-- `05-array-layout.md`：平台 / 滑板 / 壳体的阵列布局示意。
+- `05-array-layout.md`：平台 / 滑板 / 壳体的阵列布局示意；
+- `06-control-autonomy-optimization.md`：是否需要芯片、自主性分级、BLU 优化方向与工程版本；
+- `07-prototype-v0.md`：原型 v0 的 bench 定位、反绕线圈等效电路、H 桥公式、电流/温度/\(R_{ci}\) 接口与验收流程。
 
 ## 纪律
 
