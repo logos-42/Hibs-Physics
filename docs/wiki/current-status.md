@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-06
+last_confirmed: 2026-12-09
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,14 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-09 session：BLU 硬件文档夹与示意图
+
+- 新增 `docs/hardware/basic-lift-cell/`：存放基础升力单元硬件设计文档。
+- 包含五个文件：总框图、基础电路原理图、元件清单、失效安全状态机、平台/滑板/壳体阵列布局。
+- 示意图采用 Mermaid 与 ASCII；电路给 bench v0 单 H 桥串联反绕双线圈、载人 v1 双 H 桥独立驱动两种拓扑。
+- 严格不填未标定的尺寸、匝数、峰值电流、频率、升力与功率，只保留仓库已有的 5–12 V H 桥 + MCU/PWM + 电流/频率/加速度读出口径。
+- 本批完成后 push。
 
 ## ★ 2026-12-08 session：基础升力单元 BLU 设计
 

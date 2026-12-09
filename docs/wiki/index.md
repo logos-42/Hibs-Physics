@@ -134,4 +134,5 @@
 - [theory-mu-active-axiom.md](./theory-mu-active-axiom.md) — **μ 主动产生假设的分步闭链验证（H1/MAC1–MAC6/S1–S7）**：leo 收编「当作已解决」+ 更正「不让 μ 一步到位」⟹ 大胆假设只落第一环（电磁时变 ⟹ 有限增益 η>0，可负可正，FRC 几何 η=−20.5、退化上界 +1.0）+ Lean 分步合成（MAC4 进窗判据/MAC6 有限步不可达 1 为头条；MAC1/3 极限上界）+ 数值分步闭链（逐项递推==闭式 2.78e-17；进窗 {2,2,4,12,36} 步全 < 关闭步 162；**末步调小 η_final=0.277 精确落窗不越天花板**；劳森 2.078s 闭合；停窗需反馈关断）+ **续轮控制律闭环 MAC7–10/C1–7**（η_control=min(η_inj, ramp) 反馈律；MAC8 归纳不变量 ⟹ 永不越界机器保证；闭环 10000 步冻结、进窗步数与开环一致）+ G1/D1 从存在性判决迁移为首标定（门表数字不变）+ 低成本计算器同批入闸。
 - [design-minimal-mu-experiment.md](./design-minimal-mu-experiment.md) — **最小物理实验：回旋共振频移验证 H1 核心**（leo 2026-10-19 指令「设计最小实验验证核心」）：桌面级单离子（H⁺/Be⁺，Penning trap）测 R_ci = ω_ci(驱动开)/ω_ci(驱动关)−1 = 1/(1−μ)−1（AMC1+FC9+D1 合成签名）；δ=1e-4、3σ ⟹ μ_min≈1e-4（聚变级差 4 个数量级 = 阶梯第一格）；开/关对照 + 盲测防系统效应；R_ci≈0 ⟹ H1 证伪停装置线（1.29% 预算买判决）；与 roadmap G0/G1 完全一致，只把判决翻译成部件清单，不新增门。
 - [design-basic-lift-cell.md](./design-basic-lift-cell.md) — **基础升力单元 BLU**：同半径反向双线圈 + 差动阵列 + 独立安全电源 + 机械降落；平台/滑板/壳体三种封装
+- [design-basic-lift-cell/README.md](../hardware/basic-lift-cell/README.md) — **BLU 硬件文档夹**：总框图、H 桥电路拓扑、元件清单、失效安全状态机、阵列布局示意图
 - [log.md](./log.md)
