@@ -71,15 +71,19 @@
 - 结构外壳同时承担安装和安全保护；
 - 姿态控制权限最大，但安全要求最高。
 
-## 4. 阵列总公式
+## 4. 阵列总公式（机械类比，已降为保守估计）
+
+> 注意：这一节是早期机械推力类比，只适合做保守估算。
+> 当前主模型已改为 `08-field-coverage-support-redesign.md` 的场覆盖承载：
+> 静态悬浮看 \(A_{\rm load+device}\subseteq A_{\rm field}\) 与 \(a_{\rm res}\le a_{\rm tol}\)，不是 BLU 从下面“托住”多少 kg。
 
 设：
 
-- 单 BLU 实测有效升力：\(F_{\rm cell}\)
+- 单 BLU 等效机械推力：\(F_{\rm cell}\)
 - 阵列效率：\(\eta_{\rm arr}\)
 - 总质量：\(M_{\rm tot}\)
 
-所需单元数：
+保守机械类比所需单元数：
 
 \[
 N\ge \frac{M_{\rm tot}g}{\eta_{\rm arr}F_{\rm cell}}
@@ -92,3 +96,4 @@ N_{\rm design}\ge k_{\rm safety}N,\qquad k_{\rm safety}>1
 \]
 
 其中 \(F_{\rm cell}\)、\(\eta_{\rm arr}\)、\(k_{\rm safety}\) 全部需要实验标定。
+该公式不得再作为反引力静态承载的第一原理上限。

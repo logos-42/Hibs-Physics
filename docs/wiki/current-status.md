@@ -12,6 +12,18 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-09 session：场覆盖承载重构
+
+- 新增 `docs/hardware/basic-lift-cell/08-field-coverage-support-redesign.md`：修正此前按 \(F_{\rm cell}\) 机械推力估算承载的逻辑。
+- 新原则：反引力不是底部托举，而是让载荷+设备整体进入低梯度场覆盖体积：
+  \[
+  A_{\rm load+device}\subseteq A_{\rm field},\qquad a_{\rm res}=|\nabla\Phi_{\rm res}|\le a_{\rm tol}
+  \]
+- 静态承载不按载荷 kg 线性消耗推力；质量主要进入动态、结构、热和失效落地。
+- 新指标：覆盖系数 \(C_{\rm cov}\)、覆盖效率 \(\eta_{\rm cov}\)、体积承载密度 \(\rho_{\rm support}\)、残余加速度 \(a_{\rm res}\)。
+- 结构路线：底部阵列效率最低；优先双环覆盖、门架半环、全壳场舱。旧 \(05\)-array-layout 的 \(F_{\rm cell}\) 公式降为保守机械类比，不再作为第一原理上限。
+- 本批完成后 push。
+
 ## ★ 2026-12-09 session：原型 v0 设计细节与公式
 
 - 新增 `docs/hardware/basic-lift-cell/07-prototype-v0.md`：定义 v0 为单 BLU bench 验证单元，不做悬浮/载人。

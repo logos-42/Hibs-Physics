@@ -10,7 +10,8 @@
 - `04-safety-state-machine.md`：失效安全状态机；
 - `05-array-layout.md`：平台 / 滑板 / 壳体的阵列布局示意；
 - `06-control-autonomy-optimization.md`：是否需要芯片、自主性分级、BLU 优化方向与工程版本；
-- `07-prototype-v0.md`：原型 v0 的 bench 定位、反绕线圈等效电路、H 桥公式、电流/温度/\(R_{ci}\) 接口与验收流程。
+- `07-prototype-v0.md`：原型 v0 的 bench 定位、反绕线圈等效电路、H 桥公式、电流/温度/\(R_{ci}\) 接口与验收流程；
+- `08-field-coverage-support-redesign.md`：承载逻辑重构——从底部托举改为场覆盖体积包裹，修正旧 \(F_{\rm cell}\) 机械类比。
 
 ## 纪律
 
