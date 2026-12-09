@@ -475,3 +475,7 @@
 ## [2026-12-06] 研究 | 中微子应用分层落地图景
 
 | 2026-12-06 | 研究 | **新增 `theory-neutrino-applications-imagination.md`** | leo 问中微子的利用方式、实现落地空间，并要求带想象力介绍材料学、能源、编程。本页按“已可落地 / 条件落地 / 想象层”分层：A 层为隐相位仿真器与协议/软件栈；B 层为材料隐相位共振筛选、低速率能量门控、穿透式隐相位层析；C 层为中微子固件、中微子时钟、分布式隐相位网络。写死硬边界：当前不能直接支持中微子发电、芯片或无线通信，真实应用必须先找到 \(\theta\to C\) 或 \(\theta\to\mu\) 换能。 | 只新增 `theory-neutrino-applications-imagination.md`，补 index/current-status/log；未改 Lean/数值脚本；未 commit。门禁：`git diff --check` / `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全通过。 |
+
+## [2026-12-08] 设计 | 基础升力单元 BLU（平台/滑板/壳体通用）
+
+| 2026-12-08 | 设计 | **新增 `design-basic-lift-cell.md`** | leo：「设计一个基础组件，可以让人站在上面飞行；平台、滑板、壳子都可用，人+装置一起飞」。方案把三种形态统一为 BLU 阵列：同半径反向双线圈场源、H 桥/PWM、电流/温度/IMU/高度读出、MCU 状态机、承载机械层。悬浮靠 \(Q_A\to0\)，平移/刹车靠前后势梯度，转弯靠左右差动与偏航相位；安全采用主电、控制电源、降落储能、机械缓冲四层。设 B0–B7 门，未过 B5 不允许载人。 | 只新增设计页并补 index/current-status/log；未写具体尺寸/匝数/实测升力/功率默认值，未改 Lean。门禁后 push。 |
