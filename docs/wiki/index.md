@@ -82,6 +82,7 @@
 - [theory-pes-sign-depth.md](./theory-pes-sign-depth.md) — **符号嵌套层数 N**：闭包律不唯一决定层数；容量条件 \(L^d\le2^N\) 给出最小容量深度 \(N_{\min}\)，低于它符号型全息模型不存在
 - [theory-pes-cutoff.md](./theory-pes-cutoff.md) — **物理截止 C 与符号容量**：若 \(N\le C\)，全息模型迫使 \(L^d\le2^C\) 且 \(N_{\min}\le C\)；具体 \(10^3\) 格宇宙要求 \(C\ge10\)
 - [theory-pes-frequency-spacing.md](./theory-pes-frequency-spacing.md) — **频率间隔律**：连续频率截止不定层数（任意频带可容纳任意 N）；只有离散 C 槽单射才给 \(N\le C\) 与 \(L^d\le2^C\)
+- [theory-pes-compact-slots.md](./theory-pes-compact-slots.md) — **紧致频率槽**：紧致相位圆给相邻模间隔 \(c/(2R)\)；截断 \(\Omega\) 下 \(N\) 层迫使 \((N-1)c/(2R)\le\Omega\)，并与全息容量联合夹住 \(N\)
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见

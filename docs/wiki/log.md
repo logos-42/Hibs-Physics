@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 紧致频率槽与层数增长停止
+
+| 2026-12-16 | 形式化 | **新增 `PESHolographicCompactSlots.lean` + `theory-pes-compact-slots.md`** | leo：「继续推进干净的数学线索」。把频率间隔律接到紧致隐纤维模：复用 modeWavenumber R m=m/(2R)，定义 compactModeFrequency 并证明相邻频差 c/(2R)；连续 N 层频率梯严格递增，若全在截止 Ω 内则 (N−1)c/(2R)≤Ω；与符号全息容量联合夹住 N。具体 R=1,c=1,Ω=9/2 时 11 层不可能。边界：不声明自然使用紧致模梯或 Ω 来源。 | `lake build ProjectionPhysics.Explorations.PESHolographicCompactSlots` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-16] 形式化 | 频率间隔律与层数截止
 
 | 2026-12-16 | 形式化 | **新增 `PESHolographicSpacing.lean` + `theory-pes-frequency-spacing.md`** | leo：「继续推进干净的数学线索，攻击下去」。攻击“频率截止自动限制层数”：构造等间距频率梯，证明任意非零实频带容纳任意有限 N 条严格递增频率，故连续截止不定 N；只有要求离散 C 槽单射 Fin N→Fin C 才有 N≤C，与符号全息容量合得 L^d≤2^C；具体 9 槽装不下 10 层。边界：不声明自然离散谱、最小间隔或倍频律。 | `lake build ProjectionPhysics.Explorations.PESHolographicSpacing` 成功，无 sorry/admit；门禁后 push。 |

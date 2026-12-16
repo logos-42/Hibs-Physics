@@ -12,6 +12,16 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：紧致频率槽与层数增长停止
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicCompactSlots.lean`：把离散频率间隔接到已有紧致隐纤维模。
+- 复用 `modeWavenumber R m = m/(2R)`，定义 `compactModeFrequency R c m = c*m/(2R)`；证明相邻模频差恒为 \(c/(2R)\)。
+- 定义连续 N 层紧致频率梯 `compactFrequencyLadder R c m0 N`，证明严格递增；若全落在截止 \(\Omega\) 内，则必有 \((N-1)c/(2R)\le\Omega\)。
+- 与 `SignHolographicUniverse` 联合得到容量下界 \(L^d\le2^N\) 与频宽上界 \((N-1)c/(2R)\le\Omega\)。
+- 具体判死：R=1,c=1,Ω=9/2 时任何 11 层紧致频率梯都放不下。
+- 边界：不声明自然使用紧致模梯或截止 Ω 的来源；Ω 仍待物理化。
+- 编译成功，无 sorry/admit；新增 `theory-pes-compact-slots.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：频率间隔律与层数截止
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicSpacing.lean`：攻击“有频率截止就自动限制层数”的隐含前提。
