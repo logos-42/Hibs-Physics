@@ -620,7 +620,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
 ## [2026-12-16] 形式化 | 互斥分支把检索维度降到 1
 
-| 2026-12-16 | 形式化 | **新增 `PESMutualExclusionRetrieval.lean` + `theory-pes-mutual-exclusion-retrieval.md`** | leo：「继续推进数学线索」。修正“标签总数 r 决定下界”误读：证明两个不同分支同时成功 ⇒ d≥2；构造 optionBranchModel（Point=Option(Fin r)、成功标签函数、单坐标读出）证明每状态至多一个成功分支时 d=1 足够且 sound/complete 成立；任意 d=1 模型自动互斥。下界由同状态同时成功分支数决定，非标签总数；全 r 个同时成功仍 d≥r 且 d=r 可达。边界：不证明自然分支互斥、图灵机时间或 P=NP。 | 本地不编译；待服务器构建验证后回写。 |
+| 2026-12-16 | 形式化 | **新增 `PESMutualExclusionRetrieval.lean` + `theory-pes-mutual-exclusion-retrieval.md`** | leo：「继续推进数学线索」。修正“标签总数 r 决定下界”误读：证明两个不同分支同时成功 ⇒ d≥2；构造 optionBranchModel（Point=Option(Fin r)、成功标签函数、单坐标读出）证明每状态至多一个成功分支时 d=1 足够且 sound/complete 成立；任意 d=1 模型自动互斥。下界由同状态同时成功分支数决定，非标签总数；全 r 个同时成功仍 d≥r 且 d=r 可达。边界：不证明自然分支互斥、图灵机时间或 P=NP。 | 修复 `79b5ce7` 后服务器 `lake build ProjectionPhysics.Explorations.PESMutualExclusionRetrieval` 成功（6608 jobs），仅 module-system warnings。 |
 
 ## [2026-12-16] 形式化 | 多分支检索维度 sharpness
 

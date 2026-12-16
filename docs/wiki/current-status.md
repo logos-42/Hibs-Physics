@@ -19,7 +19,7 @@ status: current
 - 构造单坐标互斥模型 `optionBranchModel`：Point=Option (Fin r)、唯一成功标签函数 `success : State→Option (Fin r)`、单坐标直接读出；证明 sound/complete 与每状态至多一个成功分支。
 - 证明任意 d=1 模型自动互斥；若每状态至多一个分支成功，则无论标签总数 r 多大，d=1 足够。
 - 修正规律：下界是“同一状态必须同时读出的分支数”，不是标签总数 r。若 r 个全部同时成功仍为 d≥r 且 d=r 可达。
-- 边界：不证明自然分支互斥/依赖关系、图灵机时间或 P=NP。本地不编译；待服务器构建验证。
+- 边界：不证明自然分支互斥/依赖关系、图灵机时间或 P=NP。本地不编译；服务器构建 `PESMutualExclusionRetrieval` 成功（6608 jobs），仅 module-system warnings。
 
 ## ★ 2026-12-16 session：多分支检索维度 sharpness
 

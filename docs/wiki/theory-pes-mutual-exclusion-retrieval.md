@@ -240,4 +240,9 @@ d\ge
 lake build ProjectionPhysics.Explorations.PESMutualExclusionRetrieval
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6608 jobs)
+- 仅 module-system 提示警告，无构建错误。
+
+首次服务器构建在坐标不等式证明处失败，修复提交 `79b5ce7` 后通过。
