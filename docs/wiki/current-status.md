@@ -12,6 +12,17 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：物理截止 C 与符号容量
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicCutoff.lean`：把层数 N 的物理来源压成截止参数 \(C\) 上界，实际可用层数满足 \(N\le C\)。
+- 证明：
+  - 若 `SignHolographicUniverse L d N` 且 \(N\le C\)，则容量下界 \(L^d\le2^N\le2^C\)；
+  - 且 \(N_{\min}(L,d)\le N\le C\)；
+  - 若 \(C<N_{\min}(L,d)\) 或 \(2^C<L^d\)，则所有 \(N\le C\) 的符号型全息模型都不存在。
+- 具体证明 \(N_{\min}(10,3)=10\)（\(2^9=512<1000\le1024=2^{10}\)），所以 \(10^3\) 格宇宙要求 \(C\ge10\)，\(C=9\) 全灭。
+- 边界：\(C\) 的频率/能量动力学来源仍未推出；不声明自然存在有限截止或全息实现。
+- 编译成功，无 sorry/admit；新增 `theory-pes-cutoff.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：符号嵌套层数 N 的容量下界
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicDepth.lean`：攻击层数 \(N\) 的来源。
