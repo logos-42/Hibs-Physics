@@ -620,7 +620,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
 ## [2026-12-16] 形式化 | 连续相位对有限宇宙有足够容量
 
-| 2026-12-16 | 形式化 | **新增 `PESContinuousCapacityPositive.lean` + `theory-pes-continuous-capacity-positive.md`** | leo：「继续推下去」。给出连续相位正向对比：任意有限 K 个状态可单射到 Fin N→ℝ (N>0)，任意有限类型（包括 UniverseGrid L d）都有到连续 N 层相位的 HolographicEncoding；N=1 单个连续实坐标在基数层面足以编码任意有限宇宙。结论：有限容量限制只来自离散粗粒化；但任意编码未必物理可实现/局域/低能量。 | 本地不编译；待服务器构建验证后回写。 |
+| 2026-12-16 | 形式化 | **新增 `PESContinuousCapacityPositive.lean` + `theory-pes-continuous-capacity-positive.md`** | leo：「继续推下去」。给出连续相位正向对比：任意有限 K 个状态可单射到 Fin N→ℝ (N>0)，任意有限类型（包括 UniverseGrid L d）都有到连续 N 层相位的 HolographicEncoding；N=1 单个连续实坐标在基数层面足以编码任意有限宇宙。结论：有限容量限制只来自离散粗粒化；但任意编码未必物理可实现/局域/低能量。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESContinuousCapacityPositive` 成功（6612 jobs），仅 module-system warnings。 |
 
 ## [2026-12-16] 形式化 | 连续相位不能被有限容量单射编码
 

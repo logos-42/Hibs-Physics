@@ -213,4 +213,9 @@ L^d\le2^N
 lake build ProjectionPhysics.Explorations.PESContinuousCapacityPositive
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6612 jobs)
+- 仅 module-system 提示警告，无构建错误。
+
+说明：`finiteContinuousEncoding` 需 `hK : 0 < K`（非空有限域），`finiteTypeContinuousEncoding` 需 `[Nonempty Global]`；`UniverseGrid L d` 在 `0 < L` 时非空。
