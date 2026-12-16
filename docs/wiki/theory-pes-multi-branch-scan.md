@@ -240,4 +240,7 @@ d_{\min}=\max_s successCount(s)
 lake build ProjectionPhysics.Explorations.PESMultiBranchScan
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6608 jobs)
+- 仅 module-system 提示警告，无构建错误。

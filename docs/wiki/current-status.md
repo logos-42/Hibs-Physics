@@ -18,7 +18,7 @@ status: current
 - 定义 `multiRetrievalScan H s : Fin r → Bool`：第 b 位表示是否某种坐标读出 some b；由 sound/complete 证明它精确等价于 `branchSuccessful s b`。
 - 证明聚合扫描输出空间容量为 \(2^r\)，与坐标数 d 无关；若聚合扫描在状态上单射，则 \(|State|\le2^r\)。
 - 对照：完整坐标签名 `Fin d→Option (Fin r)` 容量 \((r+1)^d\)；聚合只留标签支持集合，丢坐标位置/顺序信息。r=2 时聚合容量 4，对应前面双分支扫描结论。
-- 边界：不证明物理系统采用哪种读出、不证明图灵机时间或 P=NP。本地不编译；待服务器构建验证。
+- 边界：不证明物理系统采用哪种读出、不证明图灵机时间或 P=NP。本地不编译；服务器构建 `PESMultiBranchScan` 成功（6608 jobs），仅 module-system warnings。
 
 ## ★ 2026-12-16 session：分支成功关系下的最小检索维度刻画
 

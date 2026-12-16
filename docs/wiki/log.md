@@ -620,7 +620,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
 ## [2026-12-16] 形式化 | 多分支聚合扫描容量 2^r
 
-| 2026-12-16 | 形式化 | **新增 `PESMultiBranchScan.lean` + `theory-pes-multi-branch-scan.md`** | leo：「继续推进数学线索」。定义 multiRetrievalScan:Fin r→Bool 表示每标签是否有坐标读出 some b，证明其精确等价 branchSuccessful；聚合并发扫描容量 2^r，若单射则 |State|≤2^r；与完整多分支坐标签名容量 (r+1)^d 对照；r=2 时聚合容量 4。边界：不证明物理读出方式或 P=NP。 | 本地不编译；待服务器构建验证后回写。 |
+| 2026-12-16 | 形式化 | **新增 `PESMultiBranchScan.lean` + `theory-pes-multi-branch-scan.md`** | leo：「继续推进数学线索」。定义 multiRetrievalScan:Fin r→Bool 表示每标签是否有坐标读出 some b，证明其精确等价 branchSuccessful；聚合并发扫描容量 2^r，若单射则 |State|≤2^r；与完整多分支坐标签名容量 (r+1)^d 对照；r=2 时聚合容量 4。边界：不证明物理读出方式或 P=NP。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESMultiBranchScan` 成功（6608 jobs），仅 module-system warnings。 |
 
 ## [2026-12-16] 形式化 | 分支成功关系下的最小检索维度精确刻画
 
