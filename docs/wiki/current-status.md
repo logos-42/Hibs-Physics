@@ -12,6 +12,23 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：紧致截止到闭式容量上界
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicCutoffCapacity.lean`：把截止 Ω 推进到闭式层数与容量界。
+- 定义：
+  \[
+  compactDepthBound(R,c,\Omega)=\left\lfloor\frac{2R\Omega}{c}\right\rfloor+1
+  \]
+- 证明若紧致频率梯全落在 Ω 内，则 \(N\le compactDepthBound(R,c,\Omega)\)。
+- 联合符号全息编码得：
+  \[
+  L^d\le2^N\le2^{\left\lfloor2R\Omega/c\right\rfloor+1}
+  \]
+  若 \(compactDepthBound(R,c,\Omega)<N\)，紧致频率梯与符号全息模型均判死。
+- 具体：R=1,c=1,Ω=9/2 时层数上界为 10，任意该参数下符号全息宇宙满足 \(L^d\le1024\)。
+- 边界：不证明 Ω 的动力学来源或自然全息实现；剩余缺口是 \(\Omega\sim\Omega(E_{\max},R,c)\)。
+- 编译成功，无 sorry/admit；新增 `theory-pes-cutoff-capacity.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：紧致频率槽与层数增长停止
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicCompactSlots.lean`：把离散频率间隔接到已有紧致隐纤维模。
