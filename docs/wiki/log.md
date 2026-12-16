@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 多分支检索维度 sharpness
+
+| 2026-12-16 | 形式化 | **新增 `PESMultiBranchRetrieval.lean` + `theory-pes-multi-branch-retrieval.md`** | leo：「继续推进数学线索」。推广双分支 sharpness 到 r 标签：定义 MultiBranchRetrieval；证明同一状态 r 个分支都可成功 ⇒ 每个标签占不同坐标 ⇒ r≤d；构造坐标 i 读 some i 的显式模型达到 d=r；完整签名 Fin d→Option(Fin r) 容量 (r+1)^d，若单射则 |State|≤(r+1)^d。边界：不证明 P=NP、图灵机时间或物理实现。 | 本地不编译；待服务器构建验证后回写。 |
+
 ## [2026-12-16] 形式化 | 检索维度 d=2 sharpness
 
 | 2026-12-16 | 形式化 | **新增 `PESRetrievalSharpness.lean` + `theory-pes-retrieval-sharpness.md`** | leo：「继续推进数学线索」。迁移 P=NP 检索 sharpness：同一状态 true/false 双分支同时可成功时 d=1 不可能；构造显式 d=2 模型（Fin 2 → Option Bool：0→some true,1→some false）；证明通用双分支最小检索维度恰为 2。边界：不证明 P=NP、图灵机时间、物理实现。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESRetrievalSharpness` 成功（6628 jobs），仅 module-system warnings。 |

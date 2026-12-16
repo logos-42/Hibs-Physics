@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：多分支检索维度 sharpness
+
+- 新增 `ProjectionPhysics/Explorations/PESMultiBranchRetrieval.lean`：把双分支 sharpness 推广到 r 个分支标签。
+- 定义 `MultiBranchRetrieval State Point r d`，坐标读数 `retrieve : Point→Fin d→Option (Fin r)`，每个坐标最多一个标签。
+- 证明若同一状态 r 个不同分支都可成功，则必须有 \(r\le d\)：不同标签需不同坐标。
+- 构造 `multiSharpModel`：坐标 i 读出 some i、所有分支可成功，证明最小检索维度恰为 r。
+- 定义完整多分支签名 `Fin d→Option (Fin r)`，容量精确 \((r+1)^d\)；若签名在状态上单射则 \(|State|\le(r+1)^d\)。
+- 边界：不证明 P=NP、图灵机时间、自然多分支结构或物理实现。本地不编译；待服务器构建验证。
+
 ## ★ 2026-12-16 session：检索维度 d=2 sharpness
 
 - 新增 `ProjectionPhysics/Explorations/PESRetrievalSharpness.lean`：迁移 P=NP `HolographicRetrievalSharpness` 的双分支 sharpness 结论。

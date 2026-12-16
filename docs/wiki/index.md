@@ -98,6 +98,7 @@
 - [theory-pes-retrieval-capacity.md](./theory-pes-retrieval-capacity.md) — **检索维度容量下界**：d 个坐标读数有 \(3^d\) 结果；若检索签名完备则 \(2^n\le3^d\)，10-bit 状态需 d≥7
 - [theory-pes-retrieval-observability.md](./theory-pes-retrieval-observability.md) — **扫描 vs 签名**：一次 `retrievalScan` 只有 4 输出，若单射则状态数≤4；3-bit 8 状态不可能；完整区分需 \(d\) 坐标签名 \(3^d\)
 - [theory-pes-retrieval-sharpness.md](./theory-pes-retrieval-sharpness.md) — **检索维度 sharpness**：同一状态双分支同时可成功时 \(d=1\) 不可能；显式 \(d=2\) 模型证明通用最小维度恰为 2
+- [theory-pes-multi-branch-retrieval.md](./theory-pes-multi-branch-retrieval.md) — **多分支检索维度**：同一状态 r 个分支都可成功 ⇒ \(d\ge r\)，且 \(d=r\) 可达；完整签名容量 \((r+1)^d\)
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
