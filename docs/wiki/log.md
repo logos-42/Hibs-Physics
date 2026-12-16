@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 工具链/配置 | 升级 Lean 与 Mathlib 到 v4.37.0-rc1
+
+| 2026-12-16 | 工具链/配置 | **Lean/Mathlib 升级到 `v4.37.0-rc1`** | leo：「本仓库的依赖更新到 v4.37.0-rc1，本地不编译，在服务器编译」。根与 `SpiralLattice/lean-toolchain`、根 `lakefile.toml` 的 mathlib `rev` 更新；本地 ignored `lake-manifest.json` 对齐 Mathlib `31ce06e` 依赖；本地提交/推送用 `LEFTHOOK=0` 跳过编译钩子。服务器 `/work/liuyuanjie/ProjectionPhysics` 复用 P-NP 已构建 Mathlib packages：目标模块 6648 jobs、全仓 8819 jobs、SpiralLattice 21 jobs 全部 Build completed successfully（仅 module-system warnings）。 | 已 server build 验证并 push。 |
+
 ## [2026-12-16] 形式化 | 有限场源供给硬顶
 
 | 2026-12-16 | 形式化 | **新增 `PESHolographicFieldBudget.lean` + `theory-pes-field-budget.md`** | leo：「在服务器运行编译，本地不运行编译」。把全息最小预算接到离散场源上限：定义 DiscreteFieldSource（M 细胞、每细胞能量≤u_max），证明总供给≤M·u_max；若模式总能量由场源供给且符号全息成立，则 E_min≤M·u_max，供给不足判死；具体 10^3 格宇宙最小预算 45/2，9 细胞×2 的供给 18 判死。边界：不证明自然场源或全息耦合。Lean 轻量类型检查通过；正式构建在服务器执行。 | 本地只做文档门禁；服务器构建后补记结果。 |

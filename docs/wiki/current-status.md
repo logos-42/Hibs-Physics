@@ -12,6 +12,20 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：Lean/Mathlib 升级到 v4.37.0-rc1
+
+- 按 leo 要求更新依赖：
+  - 根 `lean-toolchain` 与 `SpiralLattice/lean-toolchain` 改为 `leanprover/lean4:v4.37.0-rc1`；
+  - `lakefile.toml` 的 mathlib `rev` 改为 `v4.37.0-rc1`；
+  - 本地 `lake-manifest.json`（已忽略文件）对齐到服务器 P-NP 使用的 Mathlib `31ce06e...`（该提交正是 bump toolchain to v4.37.0-rc1）及对应依赖。
+- 按 leo 要求不在本地编译；提交/推送使用 `LEFTHOOK=0` 跳过本地编译钩子。
+- 服务器 `/work/liuyuanjie/ProjectionPhysics` 使用既有 P-NP 的已构建 Mathlib packages 共享缓存，正式构建结果：
+  - Lean `4.37.0-rc1`；
+  - 目标模块 `PESHolographicFieldBudget`：Build completed successfully (6648 jobs)；
+  - 全仓 `lake build`：Build completed successfully (8819 jobs)；
+  - `SpiralLattice`：Build completed successfully (21 jobs)；
+  - 仅模块系统提示警告，无构建错误。
+
 ## ★ 2026-12-16 session：有限场源供给硬顶
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicFieldBudget.lean`：把全息最小预算接到有限场源供给。
