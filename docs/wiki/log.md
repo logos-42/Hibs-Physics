@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 符号嵌套层数 N 的容量下界
+
+| 2026-12-16 | 形式化 | **新增 `PESHolographicDepth.lean` + `theory-pes-sign-depth.md`** | leo：「继续根据线索推进，推进干净的数学」。攻击 N 来源：先证闭包律不选择 N（1 层与 2 层均可实现）；再定义容量 SignDepthCaptures(L,d,N) := L^d≤2^N，证明对 N 单调、任意有限宇宙存在足够深度（取 N=L^d），定义 minSignDepth=N_min 并证明容量成立、最小性、低于它不可能存在 SignHolographicUniverse。边界：N_min 是必要容量下界，不是物理层数来源。 | `lake build ProjectionPhysics.Explorations.PESHolographicDepth` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-16] 形式化 | 符号型嵌套容量的 q 来源
 
 | 2026-12-16 | 形式化 | **新增 `PESHolographicSignSource.lean` + `theory-pes-sign-source.md`** | leo：「继续推进缺口，数学要干净」。攻击上一轮 q,N 缺口中的 q：对闭包符号定义 ClosureSign={σ:ℝ|σ²=1}，证明 σ²=1⇔σ=±1 并构造 ClosureSign≃Fin2，故基数=2；复用旋量 2π=-I、4π=I 证明两端点不同，说明两类符号都真实出现；将符号层嵌套容量写成 2^N，证明全息充分必要条件 L^d≤2^N；具体判死 2^9=512<10^3。边界：只对符号层推出 q=2；一般相位层 q 与层数 N 仍未物理化。 | `lake build ProjectionPhysics.Explorations.PESHolographicSignSource` 成功，无 sorry/admit；门禁后 push。 |

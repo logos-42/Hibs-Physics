@@ -12,6 +12,23 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：符号嵌套层数 N 的容量下界
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicDepth.lean`：攻击层数 \(N\) 的来源。
+- 证明闭包律不唯一决定 \(N\)：任意 \(N\) 都有非空符号嵌套态，且至少 \(N=1,2\) 两个不同深度都满足结构。
+- 定义容量：
+  \[
+  SignDepthCaptures(L,d,N)\leftrightarrow L^d\le2^N
+  \]
+  证明对 \(N\) 单调、对任意有限 \(L^d\) 存在；取 \(N=L^d\) 即足够。
+- 定义最小容量深度：
+  \[
+  N_{\min}(L,d)=\min\{N\mid L^d\le2^N\}
+  \]
+  证明其满足容量、最小性、低于它容量不足；若 \(N<N_{\min}\)，则不存在符号型全息编码 `SignHolographicUniverse`。
+- 边界：\(N_{\min}\) 是必要容量下界，不是物理层数来源；不声明自然实现全息。
+- 编译成功，无 sorry/admit；新增 `theory-pes-sign-depth.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：符号型嵌套容量的 q 来源
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicSignSource.lean`：攻击上一轮留下的 \(q,N\) 自由参数缺口中的 \(q\)。
