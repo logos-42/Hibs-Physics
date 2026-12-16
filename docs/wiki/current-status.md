@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：一次扫描 vs 完整检索签名
+
+- 新增 `ProjectionPhysics/Explorations/PESRetrievalObservability.lean`：区分一次分支扫描和完整检索签名。
+- 证明若两状态 `retrievalScan` 相同，则它们对 true/false 分支的可成功性完全相同（`retrievalScan_eq_imp_branchSuccessful_iff`）。
+- 一次扫描输出 `Bool×Bool`，只有 4 种结果；若扫描在状态上单射则状态数≤4。
+- 具体：3-bit 搜索空间有 8 个状态，因此 `retrievalScan` 不可能单射；一次扫描只能做分支判定器，不能当完整状态编码器。
+- 完整状态区分需要读取全部 `Fin d→Option Bool` 签名（容量 \(3^d\)），与一次 scan 的 4 输出不能混淆。
+- 边界：不证明 P=NP、图灵机时间或物理实现。本地不编译；待服务器构建验证。
+
 ## ★ 2026-12-16 session：检索维度的可观测容量下界
 
 - 新增 `ProjectionPhysics/Explorations/PESRetrievalCapacity.lean`：给检索维度 d 一个可观测信息下界。

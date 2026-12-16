@@ -96,6 +96,7 @@
 - [theory-pes-cyclic-phase-capacity.md](./theory-pes-cyclic-phase-capacity.md) — **循环相位容量**：参考 P=NP `HoloPhase q=ZMod q`；容量 \(q^{kn}\)，\(2^n\le q^{kn}\)，\(q=2,k=1\) 饱和，\(q=1\) 不可编码；含高低频相位可逆耦合
 - [theory-pes-retrieval-dimension-transfer.md](./theory-pes-retrieval-dimension-transfer.md) — **全息检索维度迁移**：通用 `pointAt/retrieve/branchSuccessful`；一次 \(Fin\,d\) 扫描精确等价分支支持；实例化到 `SearchSpace n` 与循环相位点
 - [theory-pes-retrieval-capacity.md](./theory-pes-retrieval-capacity.md) — **检索维度容量下界**：d 个坐标读数有 \(3^d\) 结果；若检索签名完备则 \(2^n\le3^d\)，10-bit 状态需 d≥7
+- [theory-pes-retrieval-observability.md](./theory-pes-retrieval-observability.md) — **扫描 vs 签名**：一次 `retrievalScan` 只有 4 输出，若单射则状态数≤4；3-bit 8 状态不可能；完整区分需 \(d\) 坐标签名 \(3^d\)
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
