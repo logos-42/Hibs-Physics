@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：全息嵌套相位点、相位平面共振与检索维度
+
+- 新增 `PESPhasePlaneResonance.lean`：把半角两平面相位接到 `PhaseResonant`；两平面取 \(\theta/2\) 与 \((\theta+2\pi)/2\)，后者为前者相反数，构成最小非空两点共振见证；与第三法向同构。
+- 新增 `PESHolographicNestedPoint.lean`：定义 `NestedPhasePoint N`（N 层频率/相位、最低最高频与相位、频率夹逼）、前缀嵌套投影 `restrictPhase` 及传递性；高低频差频桥 `LowHighCoupling` 存在且桥频为正；`HolographicEncoding` 左逆给出 `pointOf` 单射与 `decode` 满射；`NestedHoloModel` 表示每个局部点可重建整体。
+- 新增 `HolographicSearchDimension.lean`：`SearchSpace n = Fin n → Bool`，基数 \(2^n\)；精确全息编码强制 \(|Q|\ge 2^n\)，小于则不可能；显式 `GlobalScanOracle` 原语下，一次扫描等价于搜索存在性判定。
+- 诚实边界：全息编码本身不推出 P=NP；全局一次扫描是额外原语，标准图灵机不免费提供。不声明自然存在该原语或全息点模型。
+- 三个模块统一编译构建成功（6427/6371/6409 jobs 各自成功），无 sorry/admit；新增三页 wiki 并补 index/log。本批完成后 push。
+
 ## 2026-12-15 GSC-1 配对通信与扫描语言
 
 [总结提炼报告](../../hardware/gsc/REPORT.md) 记录 GSL、GSA、GVM1、UDP 回环、三档 FPGA 基带及双层反绕试片。二维位置来自模拟锚距。尚无实测引力频段和物理传输依据。后续硬件提交的报告见[索引](../../hardware/REPORTS.md)。

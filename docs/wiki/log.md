@@ -618,3 +618,6 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 全息嵌套相位点、相位平面共振与检索维度
+
+| 2026-12-16 | 形式化 | **新增 `PESPhasePlaneResonance.lean`、`PESHolographicNestedPoint.lean`、`HolographicSearchDimension.lean` 及三页 wiki** | leo：「最核心的数学应该是全息的，检索也是一种维度；P=NP 可视为把多项式时间切换为单维检索遍历」。① 相位平面共振：两平面半角相位差 2π 后相消，构成最小 PhaseResonant 两点见证，并与涌现法向共生；② 全息嵌套点：定义 N 层频率/相位、前缀嵌套、最高最低差频桥、HolographicEncoding 左逆 ⇒ 单射、NestedHoloModel；③ 检索维度：SearchSpace n 基数 2^n，精确编码强制 |Q|≥2^n；显式 GlobalScanOracle 下一次扫描判定搜索存在性。边界：不证明全息原语存在，不证 P=NP。 | 三模块统一构建通过，无 sorry/admit；门禁后 push。 |
