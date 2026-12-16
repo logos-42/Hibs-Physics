@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：全息检索维度迁移
+
+- 新增 `ProjectionPhysics/Explorations/PESRetrievalDimension.lean`：参考 P=NP 的 `HolographicRetrievalDimension`，抽出与具体约束系统无关的通用结构。
+- 定义 `HolographicRetrievalDimension State Point d`：`pointAt`、`retrieve : Point→Fin d→Option Bool`、`branchSuccessful` 及 sound/complete。
+- 定义 `retrievalScan` 一次遍历 `Fin d`，证明两个分量分别精确等价于存在坐标读出 true/false；`retrievalSupports` 与 `branchSuccessful` 精确等价；扫描长度恰为 d。
+- 实例化到本仓库：`State=SearchSpace n`、`Point=HoloPointState n q k`，得到 `CyclicRetrievalDimension` 与 `cyclic_retrievalSupports_iff`。
+- 边界：有限坐标扫描不等同于图灵机多项式时间实现，不证明 P=NP 或物理可实现。本地不编译；待服务器构建验证。
+
 ## ★ 2026-12-16 session：参考 P=NP 的循环相位容量模型
 
 - 新增 `ProjectionPhysics/Explorations/PESCyclicPhaseCapacity.lean`：迁移 P=NP 的 `HoloPhase q=ZMod q` 与 `HoloPointState n q k=Fin k→Fin n→ZMod q`。

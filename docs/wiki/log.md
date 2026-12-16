@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 全息检索维度迁移
+
+| 2026-12-16 | 形式化 | **新增 `PESRetrievalDimension.lean` + `theory-pes-retrieval-dimension-transfer.md`** | leo：「继续推进数学线索」。参考 P=NP `HolographicRetrievalDimension`：定义通用 `HolographicRetrievalDimension State Point d` 与一次 Fin d 扫描；证明扫描两分量精确等价存在坐标读出 true/false、retrievalSupports 等价 branchSuccessful、扫描长度恰 d；实例化到 SearchSpace n 与循环相位点 HoloPointState n q k。边界：有限坐标扫描不自动等于图灵机多项式时间，不证明 P=NP 或物理实现。 | 本地不编译；待服务器构建验证后回写。 |
+
 ## [2026-12-16] 形式化 | 循环相位 q 的有限全息容量（参考 P=NP）
 
 | 2026-12-16 | 形式化 | **新增 `PESCyclicPhaseCapacity.lean` + `theory-pes-cyclic-phase-capacity.md`** | leo：「你可以参考 p=np 项目的数学来学习一下推进」。迁移 P=NP `HoloPhase q=ZMod q` 与 `HoloPointState n q k`：证明容量 \(q^{kn}\)、编码 \(2^n\) 赋值必要 \(2^n\le q^{kn}\)、\(q=2,k=1\) 饱和并与 SignNestedState 容量一致、\(q=1\) 不可编码；加入高低频相位加法耦合及可逆恢复；证明嵌套循环相位容量 \(q^N\) 与 \(L^d\le q^N\)，单层 10^3 格宇宙需 q≥1000。边界：不声明自然相位采 ZMod q 或真实扫描可实现。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESCyclicPhaseCapacity` 成功（6624 jobs），仅 module-system warnings。 |
