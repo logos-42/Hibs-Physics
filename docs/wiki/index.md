@@ -92,6 +92,7 @@
 - [theory-pes-field-budget.md](./theory-pes-field-budget.md) — **有限场源硬顶**：离散场源供给 ≤ \(M u_{\max}\)；全息要求 \(E_{\min}\le M u_{\max}\)，9 细胞×2 支撑不了 10³ 格宇宙
 - [theory-pes-phase-capacity-limit.md](./theory-pes-phase-capacity-limit.md) — **闭包符号容量限制**：m=1 与 m=3 同闭包符号 −1 但频率不同；\(2^N\) 只数符号扇区，不等于完整相位容量
 - [theory-pes-continuous-capacity.md](./theory-pes-continuous-capacity.md) — **连续相位有限容量 no-go**：连续实数相位不能被任何有限 \(q^N\) 容量单射编码；有限容量只适用于离散化/商化后的相位扇区
+- [theory-pes-continuous-capacity-positive.md](./theory-pes-continuous-capacity-positive.md) — **连续相位容量足够**：任意有限宇宙都可单射编码到一层连续实相位；有限容量限制来自离散化，但任意编码未证明物理可实现/低能量
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
