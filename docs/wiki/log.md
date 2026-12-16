@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 检索维度 d=2 sharpness
+
+| 2026-12-16 | 形式化 | **新增 `PESRetrievalSharpness.lean` + `theory-pes-retrieval-sharpness.md`** | leo：「继续推进数学线索」。迁移 P=NP 检索 sharpness：同一状态 true/false 双分支同时可成功时 d=1 不可能；构造显式 d=2 模型（Fin 2 → Option Bool：0→some true,1→some false）；证明通用双分支最小检索维度恰为 2。边界：不证明 P=NP、图灵机时间、物理实现。 | 本地不编译；待服务器构建验证后回写。 |
+
 ## [2026-12-16] 形式化 | 一次扫描 vs 完整检索签名
 
 | 2026-12-16 | 形式化 | **新增 `PESRetrievalObservability.lean` + `theory-pes-retrieval-observability.md`** | leo：「继续推进数学线索」。区分一次分支扫描与完整检索签名：若两状态 retrievalScan 相同，则 true/false 分支可成功性全同；scan 输出 Bool×Bool 仅 4 结果，若单射则状态数≤4；3-bit 搜索空间 8 状态故 scan 不可能单射；完整区分需读取 Fin d→Option Bool 签名（容量 3^d）。边界：不证明 P=NP 或物理实现。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESRetrievalObservability` 成功（6630 jobs），仅 module-system warnings。 |

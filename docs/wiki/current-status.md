@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：检索维度 d=2 sharpness
+
+- 新增 `ProjectionPhysics/Explorations/PESRetrievalSharpness.lean`：迁移 P=NP `HolographicRetrievalSharpness` 的双分支 sharpness 结论。
+- 证明若同一状态 true/false 两分支都可成功，则 `HolographicRetrievalDimension ... 1` 不存在（`no_dim_one_dual`）：唯一坐标不可能同时读出 some true 与 some false。
+- 构造显式 `dualBranchModel`：State=Unit、Point=Fin 2→Option Bool、坐标 0 读 true、坐标 1 读 false、两个 branchSuccessful 都真。
+- 证明通用 sharpness：双分支同时成功时最小检索维度恰为 2。
+- 边界：不证明 P=NP、图灵机时间、自然物理实现或真实双分支结构。本地不编译；待服务器构建验证。
+
 ## ★ 2026-12-16 session：一次扫描 vs 完整检索签名
 
 - 新增 `ProjectionPhysics/Explorations/PESRetrievalObservability.lean`：区分一次分支扫描和完整检索签名。
