@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：互斥分支把检索维度降到 1
+
+- 新增 `ProjectionPhysics/Explorations/PESMutualExclusionRetrieval.lean`：攻击“标签总数 r 决定维度下界”的误读。
+- 证明若某状态存在两个不同分支同时成功，则 \(d\ge2\)（不同标签不能共用坐标）。
+- 构造单坐标互斥模型 `optionBranchModel`：Point=Option (Fin r)、唯一成功标签函数 `success : State→Option (Fin r)`、单坐标直接读出；证明 sound/complete 与每状态至多一个成功分支。
+- 证明任意 d=1 模型自动互斥；若每状态至多一个分支成功，则无论标签总数 r 多大，d=1 足够。
+- 修正规律：下界是“同一状态必须同时读出的分支数”，不是标签总数 r。若 r 个全部同时成功仍为 d≥r 且 d=r 可达。
+- 边界：不证明自然分支互斥/依赖关系、图灵机时间或 P=NP。本地不编译；待服务器构建验证。
+
 ## ★ 2026-12-16 session：多分支检索维度 sharpness
 
 - 新增 `ProjectionPhysics/Explorations/PESMultiBranchRetrieval.lean`：把双分支 sharpness 推广到 r 个分支标签。
