@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：紧致圆不给最大能量
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicEnergyUnbounded.lean`：对 \(E_{\max}\) 来源做干净 no-go。
+- 证明紧致模频率 \(\omega_m=cm/(2R)\) 无上界：对任意 \(B\in\mathbb R\)，存在 \(m\) 使 \(B<\omega_m\)。
+- 证明若 \(\hbar,c,R>0\)，则模式能量 \(\hbar\omega_m\) 也无上界；不存在统一 \(E_{\rm bound}\) 使所有紧致模满足 \(\hbar\omega_m\le E_{\rm bound}\)。
+- 结论：紧致量子化只给间隔 \(c/(2R)\)，不给最大能量；\(E_{\max}\) 必须是额外物理输入（总能量预算、最大场强、耗散截止或外部登记）。
+- 边界：不声明自然存在有限 \(E_{\max}\)，也不构造能量预算。
+- 编译成功，无 sorry/admit；新增 `theory-pes-energy-unbounded.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：能量上限 E_max 到全息容量界
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicEnergyCutoff.lean`：把截止 Ω 接到能量上限 \(E_{\max}\)。
