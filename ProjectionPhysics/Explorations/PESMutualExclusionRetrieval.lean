@@ -35,13 +35,16 @@ theorem two_distinct_branches_dim_ge_two {State Point : Type} {r d : ℕ}
   have hne : ib ≠ ic := by
     intro h
     have hsome : (some b : Option (Fin r)) = some c := by
-      rw [← hib, ← h, hic]
+      calc
+        (some b : Option (Fin r)) = H.retrieve (H.pointAt s) ib := hib.symm
+        _ = H.retrieve (H.pointAt s) ic := by rw [h]
+        _ = some c := hic
     exact hbc (Option.some.inj hsome)
   let twoCoord : Fin 2 → Fin d := fun i =>
     if i = (0 : Fin 2) then ib else ic
   have hinj : Function.Injective twoCoord := by
     intro i j hij
-    fin_cases i <;> fin_cases j <;> simp_all [twoCoord, hne]
+    fin_cases i <;> fin_cases j <;> simp_all [twoCoord]
   have hcard := Fintype.card_le_of_injective twoCoord hinj
   simpa using hcard
 
