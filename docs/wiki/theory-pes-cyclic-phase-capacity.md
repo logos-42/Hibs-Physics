@@ -288,4 +288,7 @@ single_layer_cyclic_q_ge_1000
 lake build ProjectionPhysics.Explorations.PESCyclicPhaseCapacity
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6624 jobs)
+- 仅 module-system 提示警告，无构建错误。
