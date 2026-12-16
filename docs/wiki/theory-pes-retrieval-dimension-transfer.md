@@ -218,4 +218,7 @@ cyclic_retrievalSupports_iff
 lake build ProjectionPhysics.Explorations.PESRetrievalDimension
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6626 jobs)
+- 仅 module-system 提示警告，无构建错误。
