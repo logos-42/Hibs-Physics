@@ -127,6 +127,7 @@ theorem minimal_dimension_sharp {State : Type} {r k : ℕ}
       (∀ s : State, successCount success s ≤ k) := by
   constructor
   · rintro ⟨H, hHb⟩ s
+    classical
     have hle := successCount_le_dim H s
     have hcount : successCount H.branchSuccessful s =
         successCount success s := by
