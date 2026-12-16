@@ -12,6 +12,20 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：总能量预算 E_tot 到全息容量
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicEnergyBudget.lean`：把 \(E_{\max}\) 接到有限总能量预算 \(E_{\rm tot}\)。
+- 定义 `ladderEnergy` 与 `EnergyBudget`：N 层模式能量非负且总和 ≤ \(E_{\rm tot}\)。
+- 证明非负有限和单项不超过总和：每个模式能量 ≤ \(E_{\rm tot}\)，因此取 \(E_{\max}=E_{\rm tot}\)。
+- 联合能量截止容量界得：
+  \[
+  L^d\le2^{\left\lfloor 2R E_{\rm tot}/(\hbar c)\right\rfloor+1}
+  \]
+  若该层数界低于 \(N_{\min}(L,d)\)，则预算下不存在符号全息模型。
+- 具体：R=c=ħ=1, E_tot=4 时容量上界 512<1000，所以 10^3 格宇宙不可能。
+- 边界：不证明自然存在有限总能量预算或预算来源；只把缺口推进为 \(E_{\rm tot}\) 的物理来源。
+- 编译成功，无 sorry/admit；新增 `theory-pes-energy-budget.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：紧致圆不给最大能量
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicEnergyUnbounded.lean`：对 \(E_{\max}\) 来源做干净 no-go。

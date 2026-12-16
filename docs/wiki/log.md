@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 总能量预算 E_tot 到全息容量
+
+| 2026-12-16 | 形式化 | **新增 `PESHolographicEnergyBudget.lean` + `theory-pes-energy-budget.md`** | leo：「继续推进干净的数学线索」。把 E_max 接到有限总能量预算 E_tot：定义 ladderEnergy 与 EnergyBudget（模式能量非负、总和≤E_tot），用有限非负和单项≤总和证明每个模式能量≤E_tot；代入能量截止容量界得 L^d≤2^(⌊2R E_tot/(ħc)⌋+1)，层数界低于 N_min 则不存在模型；具体 E_tot=4,R=c=ħ=1 时 512<1000，10^3 格宇宙不可能。边界：不证明总预算来源或自然存在。 | `lake build ProjectionPhysics.Explorations.PESHolographicEnergyBudget` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-16] 形式化 | 紧致圆不给最大能量
 
 | 2026-12-16 | 形式化 | **新增 `PESHolographicEnergyUnbounded.lean` + `theory-pes-energy-unbounded.md`** | leo：「继续开始推进干净的线索，开始数学推进」。对 E_max 来源做 no-go：紧致模频率 cm/(2R) 对任意 B 存在 m 使 B<ω_m；若 ħ,c,R>0 则 ħω_m 也无上界，故不存在统一有限 E_bound 约束全部紧致模。结论：紧致量子化只给间隔 c/(2R) 不给最大能量，E_max 必须来自总能量预算/最大场强/耗散截止或外部登记。 | `lake build ProjectionPhysics.Explorations.PESHolographicEnergyUnbounded` 成功，无 sorry/admit；门禁后 push。 |
