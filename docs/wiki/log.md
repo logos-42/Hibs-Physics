@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 频率间隔律与层数截止
+
+| 2026-12-16 | 形式化 | **新增 `PESHolographicSpacing.lean` + `theory-pes-frequency-spacing.md`** | leo：「继续推进干净的数学线索，攻击下去」。攻击“频率截止自动限制层数”：构造等间距频率梯，证明任意非零实频带容纳任意有限 N 条严格递增频率，故连续截止不定 N；只有要求离散 C 槽单射 Fin N→Fin C 才有 N≤C，与符号全息容量合得 L^d≤2^C；具体 9 槽装不下 10 层。边界：不声明自然离散谱、最小间隔或倍频律。 | `lake build ProjectionPhysics.Explorations.PESHolographicSpacing` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-16] 形式化 | 物理截止 C 与符号容量
 
 | 2026-12-16 | 形式化 | **新增 `PESHolographicCutoff.lean` + `theory-pes-cutoff.md`** | leo：「可以继续推进，数学要干净，开始攻击」。把层数 N 的物理来源压成截止参数 C 上界 N≤C：证明 SignHolographicUniverse L d N 且 N≤C 蕴含 L^d≤2^C 且 N_min≤C；若 C<N_min 或 2^C<L^d，则所有 N≤C 的符号全息模型不存在；具体证明 minSignDepth(10,3)=10，10^3 格宇宙要求 C≥10，C=9 全灭。边界：不声明 C 的动力学来源、有限截止或自然全息。 | `lake build ProjectionPhysics.Explorations.PESHolographicCutoff` 成功，无 sorry/admit；门禁后 push。 |

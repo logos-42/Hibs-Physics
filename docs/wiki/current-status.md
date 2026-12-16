@@ -12,6 +12,16 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：频率间隔律与层数截止
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicSpacing.lean`：攻击“有频率截止就自动限制层数”的隐含前提。
+- 构造 `evenlySpacedLadder`：对任意实数频带 \(a<b\) 和任意 \(N\)，\(N\) 条严格递增频率都能落在 \((a,b)\)；因此连续频率截止不能给有限层数上界。
+- 证明对任意 \(C\)，存在 \(N>C\) 的严格递增频率梯落在同一频带。
+- 若频率必须落入 \(C\) 个离散槽且单射 \(Fin N\to Fin C\)，则 \(N\le C\)；再接符号全息容量得 \(L^d\le2^C\)。
+- 具体：9 个频率槽装不下 10 层独立频率。
+- 边界：不声明自然频率离散、存在最小间隔或满足倍频律；只证明连续截止不够，离散槽才有 C。
+- 编译成功，无 sorry/admit；新增 `theory-pes-frequency-spacing.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：物理截止 C 与符号容量
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicCutoff.lean`：把层数 N 的物理来源压成截止参数 \(C\) 上界，实际可用层数满足 \(N\le C\)。
