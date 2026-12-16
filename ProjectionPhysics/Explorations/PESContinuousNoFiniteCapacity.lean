@@ -35,7 +35,6 @@ theorem no_injective_real_to_fin (q : ℕ) (f : ℝ → Fin q) :
   have hcomp : Function.Injective (f ∘ g) := hf.comp hg
   have hcard := Fintype.card_le_of_injective (f ∘ g) hcomp
   simp at hcard
-  omega
 
 /-- N 层连续实相位不能被任何有限状态空间单射编码（N>0）。 -/
 theorem no_injective_continuous_nested_to_finite
@@ -55,7 +54,6 @@ theorem no_injective_continuous_nested_to_finite
   have hcomp : Function.Injective (f ∘ g) := hf.comp hg
   have hcard := Fintype.card_le_of_injective (f ∘ g) hcomp
   simp at hcard
-  omega
 
 /-- 连续 N 层相位到一个符号嵌套态的单射不存在。 -/
 theorem no_injective_continuous_phase_to_sign_nested
