@@ -72,7 +72,9 @@ theorem exists_model_of_successCount_le {State : Type} {r k : ℕ}
   have hinjOf : ∀ s : State, Function.Injective (injOf s) := by
     intro s x y hxy
     let e := Fintype.equivFin {b : Fin r // success s b}
-    have hv : (e x).val = (e y).val := congrArg Fin.val hxy
+    have hv0 : (injOf s x).val = (injOf s y).val := congrArg Fin.val hxy
+    have hv : (e x).val = (e y).val := by
+      simpa [injOf, e] using hv0
     exact e.injective (Fin.ext hv)
   let codeOf : State → Fin k → Option (Fin r) :=
     fun s i =>
