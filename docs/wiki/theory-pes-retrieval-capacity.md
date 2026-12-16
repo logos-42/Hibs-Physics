@@ -235,4 +235,7 @@ no_retrieval_dim_le_6_for_10_bits
 lake build ProjectionPhysics.Explorations.PESRetrievalCapacity
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6628 jobs)
+- 仅 module-system 提示警告，无构建错误。

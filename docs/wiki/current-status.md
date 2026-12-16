@@ -18,7 +18,7 @@ status: current
 - 定义检索签名 `retrievalSignature H s : Fin d → Option Bool`；每个坐标三种读数，故容量精确 \(3^d\)。
 - 证明若检索签名单射（可观测完备），则 \(|State|\le3^d\)；对 n-bit 搜索空间得到 \(2^n\le3^d\)。
 - 具体：10-bit 状态有 1024 个，而 \(3^6=729<1024\)，故若检索签名完备则 d≤6 不可能（必须 d≥7）。
-- 边界：检索签名完备性是额外观测假设；不证明图灵机多项式时间、物理可测或 P=NP。本地不编译；待服务器构建验证。
+- 边界：检索签名完备性是额外观测假设；不证明图灵机多项式时间、物理可测或 P=NP。本地不编译；服务器构建 `PESRetrievalCapacity` 成功（6628 jobs），仅 module-system warnings。
 
 ## ★ 2026-12-16 session：全息检索维度迁移
 

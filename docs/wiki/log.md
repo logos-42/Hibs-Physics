@@ -620,7 +620,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
 ## [2026-12-16] 形式化 | 检索维度的可观测容量下界
 
-| 2026-12-16 | 形式化 | **新增 `PESRetrievalCapacity.lean` + `theory-pes-retrieval-capacity.md`** | leo：「继续推进数学线索」。给检索维度 d 下界：定义 retrievalSignature: Fin d→Option Bool，容量 3^d；若签名单射则可观测状态数≤3^d，对 SearchSpace n 得 2^n≤3^d；具体 10-bit 状态 1024>3^6=729，故 d≤6 不可能。边界：签名完备是额外观测量假设；不证明图灵机多项式时间、物理可测或 P=NP。 | 本地不编译；待服务器构建验证后回写。 |
+| 2026-12-16 | 形式化 | **新增 `PESRetrievalCapacity.lean` + `theory-pes-retrieval-capacity.md`** | leo：「继续推进数学线索」。给检索维度 d 下界：定义 retrievalSignature: Fin d→Option Bool，容量 3^d；若签名单射则可观测状态数≤3^d，对 SearchSpace n 得 2^n≤3^d；具体 10-bit 状态 1024>3^6=729，故 d≤6 不可能。边界：签名完备是额外观测量假设；不证明图灵机多项式时间、物理可测或 P=NP。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESRetrievalCapacity` 成功（6628 jobs），仅 module-system warnings。 |
 
 ## [2026-12-16] 形式化 | 全息检索维度迁移
 
