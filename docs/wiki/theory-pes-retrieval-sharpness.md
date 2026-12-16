@@ -191,4 +191,7 @@ d\ge2
 lake build ProjectionPhysics.Explorations.PESRetrievalSharpness
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6628 jobs)
+- 仅 module-system 提示警告，无构建错误。
