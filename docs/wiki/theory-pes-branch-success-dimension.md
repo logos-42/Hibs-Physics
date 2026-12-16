@@ -203,4 +203,9 @@ minimal_dimension_sharp
 lake build ProjectionPhysics.Explorations.PESBranchSuccessDimension
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6608 jobs)
+- 仅弃用（`dif_pos`/`dif_neg`）与 module-system 提示警告，无构建错误。
+
+首次构建缺 `Fintype {b // success s b}` 实例；修复 `6fbb7a5` 后在 `injOf` 单射证明处需展开定义；修复 `f7dd520` 后通过。

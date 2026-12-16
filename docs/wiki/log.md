@@ -620,7 +620,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
 ## [2026-12-16] 形式化 | 分支成功关系下的最小检索维度精确刻画
 
-| 2026-12-16 | 形式化 | **新增 `PESBranchSuccessDimension.lean` + `theory-pes-branch-success-dimension.md`** | leo：「继续推进数学线索」。统一 sharpness：定义 successCount(s)=同时成功分支数；下界 successCount≤d（成功标签子类型单射坐标）；上界若所有状态 successCount≤k，用 Point=Fin k→Option(Fin r) 枚举每个状态的成功标签，构造 d=k 模型；证明精确刻画：存在实现该成功关系的 d=k 模型 ⇔ ∀s, successCount≤k，即最小检索维度=max 同时成功分支数。互斥/双分支/全 r 均特例。边界：不证明自然分支关系或 P=NP。 | 本地不编译；待服务器构建验证后回写。 |
+| 2026-12-16 | 形式化 | **新增 `PESBranchSuccessDimension.lean` + `theory-pes-branch-success-dimension.md`** | leo：「继续推进数学线索」。统一 sharpness：定义 successCount(s)=同时成功分支数；下界 successCount≤d（成功标签子类型单射坐标）；上界若所有状态 successCount≤k，用 Point=Fin k→Option(Fin r) 枚举每个状态的成功标签，构造 d=k 模型；证明精确刻画：存在实现该成功关系的 d=k 模型 ⇔ ∀s, successCount≤k，即最小检索维度=max 同时成功分支数。互斥/双分支/全 r 均特例。边界：不证明自然分支关系或 P=NP。 | 修复 `6fbb7a5`、`f7dd520` 后服务器 `lake build ProjectionPhysics.Explorations.PESBranchSuccessDimension` 成功（6608 jobs），仅弃用与 module-system 警告。 |
 
 ## [2026-12-16] 形式化 | 互斥分支把检索维度降到 1
 

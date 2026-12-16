@@ -19,7 +19,7 @@ status: current
 - 下界：任意多分支检索模型都把状态的成功标签子类型单射到坐标，故 `successCount ≤ d`。
 - 上界：若所有状态 `successCount ≤ k`，构造 d=k 模型（Point=Fin k→Option(Fin r)，把每个状态成功标签枚举进坐标），sound/complete 成立。
 - 精确刻画：`∃ H ... (∀s b, branchSuccessful ↔ success) ↔ ∀s, successCount ≤ k`；即最小检索维度 = 最大同时成功分支数。互斥=1、双分支=2、全 r=r 均为特例。
-- 边界：不证明自然分支成功关系、最大同时成功数、图灵机时间或 P=NP。本地不编译；待服务器构建验证。
+- 边界：不证明自然分支成功关系、最大同时成功数、图灵机时间或 P=NP。本地不编译；修复 `6fbb7a5`、`f7dd520` 后服务器构建 `PESBranchSuccessDimension` 成功（6608 jobs），仅弃用与 module-system 警告。
 
 ## ★ 2026-12-16 session：互斥分支把检索维度降到 1
 
