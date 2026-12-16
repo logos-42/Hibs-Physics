@@ -12,6 +12,23 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：defect 信号窗口
+
+- 新增 `ProjectionPhysics/Explorations/PESDefectSignalWindow.lean`：把线性 defect→μ 模型推进到 3σ 可达窗口。
+- 取 \(\mu_{\rm base}=0\) 时：
+  \[
+  \mu(p)=cD(p),\qquad
+  Pass3\sigma(\mu(p),\sigma)\leftrightarrow cD(p)>\tau(\sigma)
+  \]
+  其中 \(\tau(\sigma)=3\sigma/(1+3\sigma)\)。
+- 证明：
+  - 若某点过 3σ，则 \(D(p)>\tau(\sigma)/c\)；
+  - 若扫描上界 \(D(p)\le D_{\rm cap}\) 且 \(cD_{\rm cap}\le\tau(\sigma)\)，则全参数空间无 3σ 信号；
+  - 若已有信号，则必有 \(D_{\rm cap}>\tau(\sigma)/c\) 且 \(c>\tau(\sigma)/D_{\rm cap}\)。
+- 真实实验缺口压成两个量：耦合 \(c\) 与最大可达 defect \(D_{\rm cap}\)；判据 \(cD_{\rm cap}>\tau(\sigma)\)。
+- 边界：不证明真实 \(c,D_{\rm cap},\sigma\) 或实验信号存在；下一步攻 \(D_{\rm cap}\) 的物理来源。
+- 编译成功，无 sorry/admit；新增 `theory-pes-defect-signal-window.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：全息宇宙与单点空间的基数攻击
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicUniverse.lean`：把“全息理论 + 嵌套理论”压成有限容量模型。
