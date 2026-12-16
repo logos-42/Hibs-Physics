@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：参考 P=NP 的循环相位容量模型
+
+- 新增 `ProjectionPhysics/Explorations/PESCyclicPhaseCapacity.lean`：迁移 P=NP 的 `HoloPhase q=ZMod q` 与 `HoloPointState n q k=Fin k→Fin n→ZMod q`。
+- 证明全息点容量精确为 \(q^{kn}\)；任何把 \(2^n\) 个布尔赋值无损编码进该状态空间的单射都满足 \(2^n\le q^{kn}\)。
+- 证明 \(q=2,k=1\) 容量精确等于 \(2^n\)，并与本仓库 `SignNestedState n` 容量一致；\(q=1,0<n\) 时不存在单射编码。
+- 加入循环相位高低频耦合：`couplePhase=low+high`，`uncouplePhase=coupled-high`，证明 `uncouplePhase_couplePhase` 可逆恢复。
+- 定义本仓库单点循环嵌套状态 `Fin N→ZMod q`，容量 \(q^N\)，全息编码必要条件 \(L^d\le q^N\)；单层编码 10^3 格宇宙必须 q≥1000。
+- 边界：仅把“相位取循环群 ZMod q”作为显式离散模型；不声明自然相位采用 ZMod q 或真实检索扫描可实现。本地不编译，待服务器构建验证。
+
 ## ★ 2026-12-16 session：连续相位对有限宇宙有足够容量
 
 - 新增 `ProjectionPhysics/Explorations/PESContinuousCapacityPositive.lean`：给出上一轮 no-go 的正向对比。

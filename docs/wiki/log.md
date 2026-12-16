@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 循环相位 q 的有限全息容量（参考 P=NP）
+
+| 2026-12-16 | 形式化 | **新增 `PESCyclicPhaseCapacity.lean` + `theory-pes-cyclic-phase-capacity.md`** | leo：「你可以参考 p=np 项目的数学来学习一下推进」。迁移 P=NP `HoloPhase q=ZMod q` 与 `HoloPointState n q k`：证明容量 \(q^{kn}\)、编码 \(2^n\) 赋值必要 \(2^n\le q^{kn}\)、\(q=2,k=1\) 饱和并与 SignNestedState 容量一致、\(q=1\) 不可编码；加入高低频相位加法耦合及可逆恢复；证明嵌套循环相位容量 \(q^N\) 与 \(L^d\le q^N\)，单层 10^3 格宇宙需 q≥1000。边界：不声明自然相位采 ZMod q 或真实扫描可实现。 | 本地不编译；待服务器构建验证后回写。 |
+
 ## [2026-12-16] 形式化 | 连续相位对有限宇宙有足够容量
 
 | 2026-12-16 | 形式化 | **新增 `PESContinuousCapacityPositive.lean` + `theory-pes-continuous-capacity-positive.md`** | leo：「继续推下去」。给出连续相位正向对比：任意有限 K 个状态可单射到 Fin N→ℝ (N>0)，任意有限类型（包括 UniverseGrid L d）都有到连续 N 层相位的 HolographicEncoding；N=1 单个连续实坐标在基数层面足以编码任意有限宇宙。结论：有限容量限制只来自离散粗粒化；但任意编码未必物理可实现/局域/低能量。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESContinuousCapacityPositive` 成功（6612 jobs），仅 module-system warnings。 |
