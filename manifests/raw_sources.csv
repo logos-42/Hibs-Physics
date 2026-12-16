@@ -98,3 +98,112 @@ session-20261214-blu-pcb-src,local,ProjectionPhysics,artifact,src,artifacts/blu_
 session-20261214-blu-pcb-checklist,local,ProjectionPhysics,artifact,checklist.md,artifacts/blu_v0_pcb/inspection/checklist.md,compiled,docs/wiki/design-blu-v0-pcb.md,在线查看器目检清单 + tracespace 截图索引 + 下单前人工确认项
 session-20261214-blu-pcb-tracespace,local,ProjectionPhysics,artifact,inspection,artifacts/blu_v0_pcb/inspection/,compiled,docs/wiki/design-blu-v0-pcb.md,tracespace view 在线查看器截图 4 张（overview top/bottom, top/bottom copper）
 session-20261214-blu-pcb-verify-gerber,local,ProjectionPhysics,artifact,verify_gerber.py,artifacts/blu_v0_pcb/src/verify_gerber.py,compiled,docs/wiki/design-blu-v0-pcb.md,Gerber/钻孔回读自检脚本（9 文件解析/范围/数量核对，PASS）
+upstream-fee9fd5-3,local,ProjectionPhysics,artifact,fig_compare.png,artifacts/sinkmuopt/fig_compare.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-4,local,ProjectionPhysics,artifact,fig_antiphase_global.png,paper/figures/fig_antiphase_global.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-5,local,ProjectionPhysics,artifact,fig_charge_helix.png,paper/figures/fig_charge_helix.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-6,local,ProjectionPhysics,artifact,fig_photon_models.png,paper/figures/fig_photon_models.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-7,local,ProjectionPhysics,artifact,fig_photon_turns.png,paper/figures/fig_photon_turns.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-8,local,ProjectionPhysics,artifact,fig_tilted_lightcone.png,paper/figures/fig_tilted_lightcone.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-9,local,ProjectionPhysics,artifact,fig_triple_rank.png,paper/figures/fig_triple_rank.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-10,local,ProjectionPhysics,artifact,fig_antiphase_global.png,paper/figures_en/fig_antiphase_global.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-11,local,ProjectionPhysics,artifact,fig_charge_helix.png,paper/figures_en/fig_charge_helix.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-12,local,ProjectionPhysics,artifact,fig_photon_models.png,paper/figures_en/fig_photon_models.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-13,local,ProjectionPhysics,artifact,fig_photon_turns.png,paper/figures_en/fig_photon_turns.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-14,local,ProjectionPhysics,artifact,fig_tilted_lightcone.png,paper/figures_en/fig_tilted_lightcone.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-15,local,ProjectionPhysics,artifact,fig_triple_rank.png,paper/figures_en/fig_triple_rank.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-16,local,ProjectionPhysics,artifact,projection-sink-photon-zh.pdf,paper2/projection-sink-photon-zh.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-17,local,ProjectionPhysics,artifact,projection-sink-photon.pdf,paper2/projection-sink-photon.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-18,local,ProjectionPhysics,artifact,projection-yangmills-gap-zh.pdf,paper3/projection-yangmills-gap-zh.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-19,local,ProjectionPhysics,artifact,projection-yangmills-gap.pdf,paper3/projection-yangmills-gap.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-20,local,ProjectionPhysics,artifact,fig_capacity_dim.png,paper4/fig_capacity_dim.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-21,local,ProjectionPhysics,artifact,fig_comm_vs_sqrtQ.png,paper4/fig_comm_vs_sqrtQ.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-22,local,ProjectionPhysics,artifact,fig_phase_group_speed.png,paper4/fig_phase_group_speed.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-23,local,ProjectionPhysics,artifact,fig_two_cones_directional.png,paper4/fig_two_cones_directional.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-24,local,ProjectionPhysics,artifact,projection-instant-cnot-speed-zh.pdf,paper4/projection-instant-cnot-speed-zh.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-25,local,ProjectionPhysics,artifact,projection-instant-cnot-speed.pdf,paper4/projection-instant-cnot-speed.pdf,new,,上游已跟踪产物补登记
+aether-6rounds-source,local,ProjectionPhysics,markdown,aether-6rounds.md,docs/adversarial/aether-6rounds.md,compiled,docs/wiki/theory-aether-medium.md,登记现有来源
+hf1s-core,local,ProjectionPhysics,artifact,server,hardware/hf1/server/,compiled,docs/wiki/current-status.md,HF1S 并行格点计算加速器
+hf1s-die,local,ProjectionPhysics,artifact,asic,hardware/hf1/server/asic/,compiled,hardware/hf1/server/README.md,SKY130HD 标准单元映射及预布局
+hf1s-map,local,ProjectionPhysics,artifact,HF1S-wafer.svg,hardware/hf1/server/asic/HF1S-wafer.svg,compiled,hardware/hf1/server/README.md,验证晶圆排布与芯片示意
+hf1-design-20261215,local,ProjectionPhysics,markdown,README.md,hardware/hf1/README.md,compiled,docs/wiki/current-status.md,HF1 独立新设计与试验边界
+hf1-pcb-20261215,local,ProjectionPhysics,artifact,pcb,hardware/hf1/pcb/,compiled,hardware/hf1/README.md,电路图和板图及光绘钻孔和物料
+hf1-mech-20261215,local,ProjectionPhysics,artifact,mechanical,hardware/hf1/mechanical/,compiled,hardware/hf1/README.md,Sculta 场景与塑件机架
+hf1-verification-20261215,local,ProjectionPhysics,artifact,verification,hardware/hf1/verification/,compiled,hardware/hf1/README.md,台架模型与检查记录
+hf1-fw-20261215,local,ProjectionPhysics,artifact,firmware,hardware/hf1/firmware/,compiled,hardware/hf1/README.md,固件与可烧录文件
+hf1-bom,local,ProjectionPhysics,artifact,BOM.csv,hardware/hf1/pcb/BOM.csv,compiled,hardware/hf1/README.md,双节点台架物料清单
+hf1-layout,local,ProjectionPhysics,artifact,layout.svg,hardware/hf1/pcb/layout.svg,compiled,hardware/hf1/README.md,双层板视图
+hf1-schematic,local,ProjectionPhysics,artifact,schematic.svg,hardware/hf1/pcb/schematic.svg,compiled,hardware/hf1/README.md,节点电路
+hf1-cad,local,ProjectionPhysics,artifact,hf1.png,hardware/hf1/mechanical/hf1.png,compiled,hardware/hf1/README.md,爆炸视图
+hf1-electrodes,local,ProjectionPhysics,artifact,field.csv,hardware/hf1/verification/field.csv,compiled,hardware/hf1/README.md,理想场间隙扫描
+hf1-wave,local,ProjectionPhysics,artifact,transient.csv,hardware/hf1/verification/transient.csv,compiled,hardware/hf1/README.md,ngspice 瞬态抽样
+hf1-plot,local,ProjectionPhysics,artifact,transient.svg,hardware/hf1/verification/transient.svg,compiled,hardware/hf1/README.md,差分接收仿真波形
+hf1p-20261215,local,ProjectionPhysics,artifact,pocket,hardware/hf1/pocket/,compiled,docs/wiki/current-status.md,小型板电路提示词与 KiCad 版图和检查
+hf1p-sch,local,ProjectionPhysics,artifact,HF1P-circuit.svg,hardware/hf1/pocket/HF1P-circuit.svg,compiled,hardware/hf1/pocket/README.md,带提示词的电路图
+hf1p-map,local,ProjectionPhysics,artifact,HF1P-copper.svg,hardware/hf1/pocket/HF1P-copper.svg,compiled,hardware/hf1/pocket/README.md,小型设备双面走线
+hf1p-parts,local,ProjectionPhysics,artifact,HF1P-BOM.csv,hardware/hf1/pocket/HF1P-BOM.csv,compiled,hardware/hf1/pocket/README.md,小型板材料
+hf1-preview-hf1p-circuit,local,ProjectionPhysics,artifact,HF1P-circuit.png,hardware/hf1/gallery/HF1P-circuit.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-hf1p-copper,local,ProjectionPhysics,artifact,HF1P-copper.png,hardware/hf1/gallery/HF1P-copper.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-layout,local,ProjectionPhysics,artifact,layout.png,hardware/hf1/gallery/layout.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-schematic,local,ProjectionPhysics,artifact,schematic.png,hardware/hf1/gallery/schematic.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-server-preview,local,ProjectionPhysics,artifact,server-preview.png,hardware/hf1/gallery/server-preview.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-view,local,ProjectionPhysics,artifact,view.png,hardware/hf1/gallery/view.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-wave,local,ProjectionPhysics,artifact,wave.png,hardware/hf1/gallery/wave.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-art-assembly-glb,local,ProjectionPhysics,artifact,assembly.glb,hardware/hf1/mechanical/assembly.glb,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-assembly-sculta,local,ProjectionPhysics,artifact,assembly.sculta,hardware/hf1/mechanical/assembly.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-carrier-3mf,local,ProjectionPhysics,artifact,carrier.3mf,hardware/hf1/mechanical/carrier.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-carrier-sculta,local,ProjectionPhysics,artifact,carrier.sculta,hardware/hf1/mechanical/carrier.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-cover-3mf,local,ProjectionPhysics,artifact,cover.3mf,hardware/hf1/mechanical/cover.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-cover-sculta,local,ProjectionPhysics,artifact,cover.sculta,hardware/hf1/mechanical/cover.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-hf1-glb,local,ProjectionPhysics,artifact,hf1.glb,hardware/hf1/mechanical/hf1.glb,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-hf1-sculta,local,ProjectionPhysics,artifact,hf1.sculta,hardware/hf1/mechanical/hf1.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-rack-3mf,local,ProjectionPhysics,artifact,rack.3mf,hardware/hf1/mechanical/rack.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-rack-sculta,local,ProjectionPhysics,artifact,rack.sculta,hardware/hf1/mechanical/rack.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-spacer-3mf,local,ProjectionPhysics,artifact,spacer.3mf,hardware/hf1/mechanical/spacer.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-spacer-sculta,local,ProjectionPhysics,artifact,spacer.sculta,hardware/hf1/mechanical/spacer.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-tray-3mf,local,ProjectionPhysics,artifact,tray.3mf,hardware/hf1/mechanical/tray.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-tray-sculta,local,ProjectionPhysics,artifact,tray.sculta,hardware/hf1/mechanical/tray.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-hf1s-preplace-gds,local,ProjectionPhysics,artifact,HF1S-preplace.gds,hardware/hf1/server/asic/HF1S-preplace.gds,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-hf1s-wafer-plan-gds,local,ProjectionPhysics,artifact,HF1S-wafer-plan.gds,hardware/hf1/server/asic/HF1S-wafer-plan.gds,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf2-readme-md,local,ProjectionPhysics,artifact,README.md,hardware/hf2/README.md,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-sculta,local,ProjectionPhysics,artifact,HF2.sculta,hardware/hf2/process/HF2.sculta,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-glb,local,ProjectionPhysics,artifact,HF2.glb,hardware/hf2/process/HF2.glb,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-png,local,ProjectionPhysics,artifact,HF2.png,hardware/hf2/process/HF2.png,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-mask-gds,local,ProjectionPhysics,artifact,HF2-mask.gds,hardware/hf2/process/HF2-mask.gds,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-mask-svg,local,ProjectionPhysics,artifact,HF2-mask.svg,hardware/hf2/process/HF2-mask.svg,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-bin,local,ProjectionPhysics,artifact,hf2.bin,hardware/hf2/fpga/hf2.bin,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-results-txt,local,ProjectionPhysics,artifact,results.txt,hardware/hf2/verification/results.txt,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-process-md,local,ProjectionPhysics,artifact,PROCESS.md,hardware/hf2/process/PROCESS.md,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-stack-glb,local,ProjectionPhysics,artifact,HF2-stack.glb,hardware/hf2/process/HF2-stack.glb,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-stack-sculta,local,ProjectionPhysics,artifact,HF2-stack.sculta,hardware/hf2/process/HF2-stack.sculta,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+gsc1-readme-md,local,ProjectionPhysics,artifact,README.md,hardware/gsc/README.md,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-report-md,local,ProjectionPhysics,artifact,REPORT.md,hardware/gsc/REPORT.md,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-protocol-md,local,ProjectionPhysics,artifact,PROTOCOL.md,hardware/gsc/PROTOCOL.md,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-language-md,local,ProjectionPhysics,artifact,LANGUAGE.md,hardware/gsc/LANGUAGE.md,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-readme-md,local,ProjectionPhysics,artifact,README.md,hardware/gsc/board/README.md,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-gsc-coil-kicad_pcb,local,ProjectionPhysics,artifact,GSC-Coil.kicad_pcb,hardware/gsc/board/GSC-Coil.kicad_pcb,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-gsc-coil-kicad_pro,local,ProjectionPhysics,artifact,GSC-Coil.kicad_pro,hardware/gsc/board/GSC-Coil.kicad_pro,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-gsc-coil-svg,local,ProjectionPhysics,artifact,GSC-Coil.svg,hardware/gsc/board/GSC-Coil.svg,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-interface-svg,local,ProjectionPhysics,artifact,interface.svg,hardware/gsc/board/interface.svg,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-bom-tsv,local,ProjectionPhysics,artifact,BOM.tsv,hardware/gsc/board/BOM.tsv,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-drc-json,local,ProjectionPhysics,artifact,DRC.json,hardware/gsc/board/DRC.json,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-fab,local,ProjectionPhysics,artifact,fab,hardware/gsc/board/fab/,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-examples,local,ProjectionPhysics,artifact,examples,hardware/gsc/examples/,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-fpga-gsc-bin,local,ProjectionPhysics,artifact,gsc.bin,hardware/gsc/fpga/gsc.bin,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-test-results-txt,local,ProjectionPhysics,artifact,RESULTS.txt,hardware/gsc/test/RESULTS.txt,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-coil-sculta,local,ProjectionPhysics,artifact,coil.sculta,hardware/gsc/board/coil.sculta,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-coil-glb,local,ProjectionPhysics,artifact,coil.glb,hardware/gsc/board/coil.glb,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+gsc1-board-coil-png,local,ProjectionPhysics,artifact,coil.png,hardware/gsc/board/coil.png,compiled,hardware/gsc/REPORT.md,GSC1 通信协议与工程验证
+hardware-reports,local,ProjectionPhysics,markdown,REPORTS.md,hardware/REPORTS.md,compiled,docs/wiki/current-status.md,硬件提交的总结提炼报告入口
+gsc1-resource-gsc-coil-b_cu-gbl,local,ProjectionPhysics,artifact,GSC-Coil-B_Cu.gbl,hardware/gsc/board/fab/GSC-Coil-B_Cu.gbl,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-gsc-coil-b_mask-gbs,local,ProjectionPhysics,artifact,GSC-Coil-B_Mask.gbs,hardware/gsc/board/fab/GSC-Coil-B_Mask.gbs,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-gsc-coil-edge_cuts-gm1,local,ProjectionPhysics,artifact,GSC-Coil-Edge_Cuts.gm1,hardware/gsc/board/fab/GSC-Coil-Edge_Cuts.gm1,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-gsc-coil-f_cu-gtl,local,ProjectionPhysics,artifact,GSC-Coil-F_Cu.gtl,hardware/gsc/board/fab/GSC-Coil-F_Cu.gtl,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-gsc-coil-f_mask-gts,local,ProjectionPhysics,artifact,GSC-Coil-F_Mask.gts,hardware/gsc/board/fab/GSC-Coil-F_Mask.gts,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-gsc-coil-f_silkscreen-gto,local,ProjectionPhysics,artifact,GSC-Coil-f_silkscreen.gto,hardware/gsc/board/fab/GSC-Coil-f_silkscreen.gto,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-gsc-coil-job-gbrjob,local,ProjectionPhysics,artifact,GSC-Coil-job.gbrjob,hardware/gsc/board/fab/GSC-Coil-job.gbrjob,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-gsc-coil-drl,local,ProjectionPhysics,artifact,GSC-Coil.drl,hardware/gsc/board/fab/GSC-Coil.drl,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-client-json,local,ProjectionPhysics,artifact,client.json,hardware/gsc/examples/client.json,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-locate-gsa,local,ProjectionPhysics,artifact,locate.gsa,hardware/gsc/examples/locate.gsa,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-locate-gsl,local,ProjectionPhysics,artifact,locate.gsl,hardware/gsc/examples/locate.gsl,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-locate-gvm,local,ProjectionPhysics,artifact,locate.gvm,hardware/gsc/examples/locate.gvm,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
+gsc1-resource-node-json,local,ProjectionPhysics,artifact,node.json,hardware/gsc/examples/node.json,compiled,hardware/gsc/REPORT.md,GSC1 配套文件
