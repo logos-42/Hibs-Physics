@@ -219,4 +219,7 @@ E_{\rm tot}\ge
 lake build ProjectionPhysics.Explorations.PESContinuousNoFiniteCapacity
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6624 jobs)
+- 仅 module-system 提示警告，无构建错误。

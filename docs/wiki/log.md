@@ -620,7 +620,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
 ## [2026-12-16] 形式化 | 连续相位不能被有限容量单射编码
 
-| 2026-12-16 | 形式化 | **新增 `PESContinuousNoFiniteCapacity.lean` + `theory-pes-continuous-capacity.md`** | leo：「继续推进数学线索，开始后续攻击」。攻击有限相位槽 q 的前提：证明任意有限 q 不存在 ℝ→Fin q 单射；任意有限目标不能被连续 N 层实相位单射；特别不能单射到 SignNestedState N 或 Fin(q^N)。结论：有限 2^N/q^N 容量只适用于离散粗粒化相位扇区，完整连续相位需额外离散化/物理等价商。边界：不证自然相位连续或离散。 | 本地不编译；待服务器构建验证后回写。 |
+| 2026-12-16 | 形式化 | **新增 `PESContinuousNoFiniteCapacity.lean` + `theory-pes-continuous-capacity.md`** | leo：「继续推进数学线索，开始后续攻击」。攻击有限相位槽 q 的前提：证明任意有限 q 不存在 ℝ→Fin q 单射；任意有限目标不能被连续 N 层实相位单射；特别不能单射到 SignNestedState N 或 Fin(q^N)。结论：有限 2^N/q^N 容量只适用于离散粗粒化相位扇区，完整连续相位需额外离散化/物理等价商。边界：不证自然相位连续或离散。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESContinuousNoFiniteCapacity` 成功（6624 jobs），仅 module-system warnings。 |
 
 ## [2026-12-16] 形式化 | 闭包符号容量不等于完整相位容量
 

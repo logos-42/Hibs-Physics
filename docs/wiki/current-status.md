@@ -18,7 +18,7 @@ status: current
 - 证明：对任意 \(q\)，不存在单射 \(\mathbb R\to Fin\,q\)；任意有限状态空间都不能被连续 N 层实相位单射。
 - 特别地，不存在单射 \((Fin\,N\to\mathbb R)\to SignNestedState(N)\)，也不存在单射到任何有限 \(q^N\) 槽。
 - 结论：\(2^N\) 或 \(q^N\) 只是离散粗粒化模型容量，不是完整连续相位容量；要恢复有限容量必须额外给出相位离散化/物理等价商。
-- 边界：不证明自然相位连续或离散；本地不编译，待服务器构建验证。
+- 边界：不证明自然相位连续或离散；本地不编译；服务器构建 `PESContinuousNoFiniteCapacity` 成功（6624 jobs），仅 module-system warnings。
 
 ## ★ 2026-12-16 session：闭包符号容量不等于完整相位容量
 
