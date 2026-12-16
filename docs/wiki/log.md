@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 能量上限 E_max 到全息容量界
+
+| 2026-12-16 | 形式化 | **新增 `PESHolographicEnergyCutoff.lean` + `theory-pes-energy-cutoff.md`** | leo：「继续推进干净的数学」。把截止 Ω 接到能量上限：用 E=ħω 证明 ħ>0 时 ħω≤E_max ⇔ ω≤E_max/ħ，取 Ω=E_max/ħ；联合紧致频率梯与符号全息编码得 L^d≤2^(⌊2R E_max/(ħc)⌋+1)；若层数上界低于 N_min 则不存在模型；具体 R=c=ħ=1,E_max=4 时上界 9、容量≤512，10^3 格宇宙不可能。边界：不证明 E_max 来源或自然全息。 | `lake build ProjectionPhysics.Explorations.PESHolographicEnergyCutoff` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-16] 形式化 | 紧致截止到闭式容量上界
 
 | 2026-12-16 | 形式化 | **新增 `PESHolographicCutoffCapacity.lean` + `theory-pes-cutoff-capacity.md`** | leo：「继续推进干净的数学，开始推进下去」。把紧致频率槽约束化成闭式层数界：定义 compactDepthBound(R,c,Ω)=⌊2RΩ/c⌋+1；证明截止内 N 层紧致梯满足 N≤该界；联合符号全息编码得 L^d≤2^(⌊2RΩ/c⌋+1)，超界判死；具体 R=c=1,Ω=9/2 时上界 10、容量≤1024。边界：不证明 Ω 的动力学来源或自然全息实现。 | `lake build ProjectionPhysics.Explorations.PESHolographicCutoffCapacity` 成功，无 sorry/admit；门禁后 push。 |

@@ -12,6 +12,23 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：能量上限 E_max 到全息容量界
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicEnergyCutoff.lean`：把截止 Ω 接到能量上限 \(E_{\max}\)。
+- 用模式能量模型 \(E=\hbar\omega\) 证明（\(\hbar>0\)）：
+  \[
+  \hbar\omega\le E_{\max}\leftrightarrow \omega\le E_{\max}/\hbar
+  \]
+  因此取 \(\Omega=E_{\max}/\hbar\)。
+- 结合紧致频率梯与符号全息编码得：
+  \[
+  L^d\le2^{\left\lfloor 2R E_{\max}/(\hbar c)\right\rfloor+1}
+  \]
+  若该层数上界低于最小容量深度，则不存在能量上限内的符号全息模型。
+- 具体：R=c=ħ=1,E_max=4 时层数上界 9、容量上界 512<1000，所以 10^3 格宇宙不可能。
+- 边界：不证明 E_max 来源、能量—频率模型适用域或真实全息；剩余缺口推进为 E_max 的动力学来源。
+- 编译成功，无 sorry/admit；新增 `theory-pes-energy-cutoff.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：紧致截止到闭式容量上界
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicCutoffCapacity.lean`：把截止 Ω 推进到闭式层数与容量界。
