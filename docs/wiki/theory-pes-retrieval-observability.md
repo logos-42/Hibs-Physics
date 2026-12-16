@@ -208,4 +208,7 @@ no_scan_injective_for_searchSpace_three
 lake build ProjectionPhysics.Explorations.PESRetrievalObservability
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (6630 jobs)
+- 仅 module-system 提示警告，无构建错误。
