@@ -89,6 +89,7 @@
 - [theory-pes-energy-budget.md](./theory-pes-energy-budget.md) — **总能量预算**：\(E_{\max}=E_{\rm tot}\)，\(L^d\le2^{\lfloor2R E_{\rm tot}/(\hbar c)\rfloor+1}\)；具体预算 4 不支持 1000 格宇宙
 - [theory-pes-energy-sum.md](./theory-pes-energy-sum.md) — **多模能量总和**：\(\sum_i E_i=\frac{\hbar c}{2R}(Nm_0+N(N-1)/2)\)，推出二次界 \(\frac{\hbar c}{4R}N(N-1)\le E_{\rm tot}\)；预算 4 时 5 层已超
 - [theory-pes-energy-minimum.md](./theory-pes-energy-minimum.md) — **最小总能量预算**：消去未知 N 得 \(E_{\rm tot}\ge\frac{\hbar c}{2R}\frac{N_{\min}(N_{\min}-1)}2\)；10³ 格宇宙在 \(R=c=\hbar=1\) 下要求 \(E_{\rm tot}\ge45/2\)
+- [theory-pes-field-budget.md](./theory-pes-field-budget.md) — **有限场源硬顶**：离散场源供给 ≤ \(M u_{\max}\)；全息要求 \(E_{\min}\le M u_{\max}\)，9 细胞×2 支撑不了 10³ 格宇宙
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见

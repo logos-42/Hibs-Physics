@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 有限场源供给硬顶
+
+| 2026-12-16 | 形式化 | **新增 `PESHolographicFieldBudget.lean` + `theory-pes-field-budget.md`** | leo：「在服务器运行编译，本地不运行编译」。把全息最小预算接到离散场源上限：定义 DiscreteFieldSource（M 细胞、每细胞能量≤u_max），证明总供给≤M·u_max；若模式总能量由场源供给且符号全息成立，则 E_min≤M·u_max，供给不足判死；具体 10^3 格宇宙最小预算 45/2，9 细胞×2 的供给 18 判死。边界：不证明自然场源或全息耦合。Lean 轻量类型检查通过；正式构建在服务器执行。 | 本地只做文档门禁；服务器构建后补记结果。 |
+
 ## [2026-12-16] 形式化 | 消去 N 的最小总能量预算
 
 | 2026-12-16 | 形式化 | **新增 `PESHolographicEnergyMinimum.lean` + `theory-pes-energy-minimum.md`** | leo：「继续推进干净的数学」。合并二次层数界与容量下界消去 N：证明 N_min≤N 且 N(N−1) 单调，故任意符号全息模型 E_tot≥(ħc/(2R))·N_min(N_min−1)/2；定义 holographicMinimumEnergyBudget；预算低于该值判死。具体 N_min(10,3)=10，R=c=ħ=1 时最小预算 45/2，10^3 格宇宙需 E_tot≥22.5。边界：仍假设共享总预算和紧致梯，不证预算来源或自然全息。 | `lake build ProjectionPhysics.Explorations.PESHolographicEnergyMinimum` 成功，无 sorry/admit；门禁后 push。 |

@@ -12,6 +12,19 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：有限场源供给硬顶
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicFieldBudget.lean`：把全息最小预算接到有限场源供给。
+- 定义 `DiscreteFieldSource`：M 个离散细胞，每细胞能量非负且不超 \(u_{\max}\)；证明总供给不超过 \(M u_{\max}\)。
+- 若紧致模式总能量由该场源供给且符号全息编码存在，则必有：
+  \[
+  holographicMinimumEnergyBudget(hbar,R,c,L,d)\le(M:\mathbb R)u_{\max}
+  \]
+  否则模型判死。
+- 具体：10³ 格宇宙最小预算 \(45/2\)；9 细胞×每细胞上限 2 的总供给 18<22.5，判死。
+- 边界：不证明自然存在离散场源、细胞上限或全息耦合；只给场源侧硬顶。
+- Lean 轻量类型检查通过；正式构建按用户要求改在服务器执行。新增 `theory-pes-field-budget.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：消去 N 的最小总能量预算
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicEnergyMinimum.lean`：把二次层数界和容量下界合并，消去未知 N。
