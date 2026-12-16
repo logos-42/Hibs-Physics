@@ -12,6 +12,18 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：消去 N 的最小总能量预算
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicEnergyMinimum.lean`：把二次层数界和容量下界合并，消去未知 N。
+- 证明 \(N_{\min}(L,d)\le N\) 且 \(N(N-1)\) 单调，因此任意符号全息模型必须满足：
+  \[
+  E_{\rm tot}\ge\frac{\hbar c}{2R}\cdot\frac{N_{\min}(L,d)(N_{\min}(L,d)-1)}2
+  \]
+- 定义 `holographicMinimumEnergyBudget`；若总预算低于该值，则不存在相应符号全息模型。
+- 具体：\(N_{\min}(10,3)=10\)，R=c=ħ=1 时最小预算为 \(45/2\)，所以 10^3 格宇宙要求 \(E_{\rm tot}\ge22.5\)，低于 22.5 直接判死。
+- 边界：仍假设 N 层同时共享总预算并采用紧致频率梯；不证明自然存在预算或真实全息。
+- 编译成功，无 sorry/admit；新增 `theory-pes-energy-minimum.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：多模能量总和的二次层数界
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicEnergySum.lean`：把总预算从“单项≤总预算”推进到精确总能量和。
