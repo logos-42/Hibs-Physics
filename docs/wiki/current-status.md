@@ -12,6 +12,19 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：符号型嵌套容量的 q 来源
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicSignSource.lean`：攻击上一轮留下的 \(q,N\) 自由参数缺口中的 \(q\)。
+- 定义 `ClosureSign = {σ : ℝ // σ²=1}`，证明：
+  \[
+  \sigma^2=1\Rightarrow\sigma=\pm1
+  \]
+  构造 `ClosureSign ≃ Fin 2`，因此 \(|ClosureSign|=2\)。
+- 复用旋量端点 \(spinorPhase(2π)=-I\)、\(spinorPhase(4π)=I\)，证明两端点不同；结合最多两类得到符号闭包层恰有 2 类。
+- 定义 `SignNestedState N = Fin N → ClosureSign`，证明 \(|SignNestedState N|=2^N\)；定义 `SignHolographicUniverse`，证明容量必要条件 \(L^d\le2^N\)。具体判死：\(2^9=512<10^3\)，9 层符号点不能无损编码 \(10^3\) 格宇宙。
+- 边界：只对“闭包符号层”推出 \(q=2\)；一般连续相位层 \(q\) 与层数 \(N\) 仍未物理化。不声明自然实现符号全息。
+- 编译成功，无 sorry/admit；新增 `theory-pes-sign-source.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：defect 信号窗口
 
 - 新增 `ProjectionPhysics/Explorations/PESDefectSignalWindow.lean`：把线性 defect→μ 模型推进到 3σ 可达窗口。

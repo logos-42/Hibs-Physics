@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 符号型嵌套容量的 q 来源
+
+| 2026-12-16 | 形式化 | **新增 `PESHolographicSignSource.lean` + `theory-pes-sign-source.md`** | leo：「继续推进缺口，数学要干净」。攻击上一轮 q,N 缺口中的 q：对闭包符号定义 ClosureSign={σ:ℝ|σ²=1}，证明 σ²=1⇔σ=±1 并构造 ClosureSign≃Fin2，故基数=2；复用旋量 2π=-I、4π=I 证明两端点不同，说明两类符号都真实出现；将符号层嵌套容量写成 2^N，证明全息充分必要条件 L^d≤2^N；具体判死 2^9=512<10^3。边界：只对符号层推出 q=2；一般相位层 q 与层数 N 仍未物理化。 | `lake build ProjectionPhysics.Explorations.PESHolographicSignSource` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-16] 形式化 | defect 信号窗口
 
 | 2026-12-16 | 形式化 | **新增 `PESDefectSignalWindow.lean` + `theory-pes-defect-signal-window.md`** | leo：「继续攻击真实缺口，给出干净的线索来推进」。把线性 defect→μ 模型推进到 3σ 信号窗口：取 μ_base=0 时 μ=cD，Pass3σ 等价于 cD>τ(σ)；若某点过 3σ 则 D>τ(σ)/c；若扫描上界 D≤Dcap 且 cDcap≤τ(σ)，全参数空间无信号；若已有信号则 Dcap>τ(σ)/c 且 c>τ(σ)/Dcap。真实缺口压成 c 与 Dcap 两量，判据 cDcap>τ(σ)。边界：不声明真实 c/Dcap/σ/信号存在。 | `lake build ProjectionPhysics.Explorations.PESDefectSignalWindow` 成功，无 sorry/admit；门禁后 push。 |

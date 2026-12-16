@@ -78,6 +78,7 @@
 - [theory-holographic-search-dimension.md](./theory-holographic-search-dimension.md) — **全息检索维度**：精确编码 n-bit 搜索空间需 \(2^n\le|Q|\)；全局扫描原语是显式额外假设，不等同于 P=NP 证明
 - [theory-pes-holographic-universe.md](./theory-pes-holographic-universe.md) — **全息宇宙基数攻击**：单点嵌套态 \(q^N\) 与宇宙格点 \(L^d\)；无损全息编码要求 \(L^d\le q^N\)，容量不足即判死
 - [theory-pes-defect-signal-window.md](./theory-pes-defect-signal-window.md) — **defect 信号窗口**：\(\mu=cD\) 下 \(3\sigma\) 要求 \(D>\tau(\sigma)/c\)；若 \(cD_{\rm cap}\le\tau(\sigma)\)，全参数空间无信号
+- [theory-pes-sign-source.md](./theory-pes-sign-source.md) — **符号型嵌套容量来源**：闭包符号 \(\sigma^2=1\Rightarrow\sigma=\pm1\)，2π/4π 端点不同 ⇒ 符号层 \(q=2\)，容量 \(2^N\)
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
