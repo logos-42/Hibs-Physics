@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：分支成功关系下的最小检索维度刻画
+
+- 新增 `ProjectionPhysics/Explorations/PESBranchSuccessDimension.lean`：把双分支/多分支/互斥 sharpness 统一成精确公式。
+- 定义 `successCount success s` 为状态 s 同时可成功的分支数。
+- 下界：任意多分支检索模型都把状态的成功标签子类型单射到坐标，故 `successCount ≤ d`。
+- 上界：若所有状态 `successCount ≤ k`，构造 d=k 模型（Point=Fin k→Option(Fin r)，把每个状态成功标签枚举进坐标），sound/complete 成立。
+- 精确刻画：`∃ H ... (∀s b, branchSuccessful ↔ success) ↔ ∀s, successCount ≤ k`；即最小检索维度 = 最大同时成功分支数。互斥=1、双分支=2、全 r=r 均为特例。
+- 边界：不证明自然分支成功关系、最大同时成功数、图灵机时间或 P=NP。本地不编译；待服务器构建验证。
+
 ## ★ 2026-12-16 session：互斥分支把检索维度降到 1
 
 - 新增 `ProjectionPhysics/Explorations/PESMutualExclusionRetrieval.lean`：攻击“标签总数 r 决定维度下界”的误读。
