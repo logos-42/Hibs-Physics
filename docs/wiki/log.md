@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-16] 形式化 | 多模能量总和的二次层数界
+
+| 2026-12-16 | 形式化 | **新增 `PESHolographicEnergySum.lean` + `theory-pes-energy-sum.md`** | leo：「继续推进干净的数学线索」。把总预算从单项界推进到精确总和：证明 ∑ ladderEnergy = (ħc/(2R))(N m0 + N(N-1)/2)，去掉非负 m0 项得二次必要条件 (ħc/(4R))N(N-1)≤E_tot；二次项超预算则无 EnergyBudget。具体 R=c=ħ=1、预算 4 时 5 层需 5>4，任何 5 层梯超预算；比单模截止允许到 9 层强。边界：假设 N 层共享同一总预算，不证明预算来源或自然全息。 | `lake build ProjectionPhysics.Explorations.PESHolographicEnergySum` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-16] 形式化 | 总能量预算 E_tot 到全息容量
 
 | 2026-12-16 | 形式化 | **新增 `PESHolographicEnergyBudget.lean` + `theory-pes-energy-budget.md`** | leo：「继续推进干净的数学线索」。把 E_max 接到有限总能量预算 E_tot：定义 ladderEnergy 与 EnergyBudget（模式能量非负、总和≤E_tot），用有限非负和单项≤总和证明每个模式能量≤E_tot；代入能量截止容量界得 L^d≤2^(⌊2R E_tot/(ħc)⌋+1)，层数界低于 N_min 则不存在模型；具体 E_tot=4,R=c=ħ=1 时 512<1000，10^3 格宇宙不可能。边界：不证明总预算来源或自然存在。 | `lake build ProjectionPhysics.Explorations.PESHolographicEnergyBudget` 成功，无 sorry/admit；门禁后 push。 |

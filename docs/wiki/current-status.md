@@ -12,6 +12,25 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-16 session：多模能量总和的二次层数界
+
+- 新增 `ProjectionPhysics/Explorations/PESHolographicEnergySum.lean`：把总预算从“单项≤总预算”推进到精确总能量和。
+- 证明紧致频率梯能量闭式和：
+  \[
+  \sum_{i=0}^{N-1}E_i
+  =\frac{\hbar c}{2R}\left(Nm_0+\frac{N(N-1)}2\right)
+  \]
+- 去掉非负项 \(Nm_0\) 得二次必要条件：
+  \[
+  \frac{\hbar c}{2R}\cdot\frac{N(N-1)}2\le E_{\rm tot}
+  \iff
+  \frac{\hbar c}{4R}N(N-1)\le E_{\rm tot}
+  \]
+  若二次项超过预算，则不存在 `EnergyBudget`。
+- 具体：R=c=ħ=1、预算 4 时 5 层需 5>4，故任何 5 层紧致梯都超预算（单模截止此前只给到 9 层）。
+- 边界：假设 N 层共享同一总能量预算且同时计入；不证明自然存在预算或真实全息。
+- 编译成功，无 sorry/admit；新增 `theory-pes-energy-sum.md` 并补 index/log。
+
 ## ★ 2026-12-16 session：总能量预算 E_tot 到全息容量
 
 - 新增 `ProjectionPhysics/Explorations/PESHolographicEnergyBudget.lean`：把 \(E_{\max}\) 接到有限总能量预算 \(E_{\rm tot}\)。

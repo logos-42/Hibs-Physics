@@ -87,6 +87,7 @@
 - [theory-pes-energy-cutoff.md](./theory-pes-energy-cutoff.md) — **能量上限到全息容量界**：\(E=\hbar\omega\) 令 \(\Omega=E_{\max}/\hbar\)，给 \(L^d\le2^{\lfloor2R E_{\max}/(\hbar c)\rfloor+1}\)；具体 \(E_{\max}=4\) 时 1000 格宇宙不可能
 - [theory-pes-energy-unbounded.md](./theory-pes-energy-unbounded.md) — **紧致圆不给最大能量**：\(\omega_m=cm/(2R)\) 无上界，任意 \(E_{\max}\) 都被更高模超过；\(E_{\max}\) 必须是独立物理输入
 - [theory-pes-energy-budget.md](./theory-pes-energy-budget.md) — **总能量预算**：\(E_{\max}=E_{\rm tot}\)，\(L^d\le2^{\lfloor2R E_{\rm tot}/(\hbar c)\rfloor+1}\)；具体预算 4 不支持 1000 格宇宙
+- [theory-pes-energy-sum.md](./theory-pes-energy-sum.md) — **多模能量总和**：\(\sum_i E_i=\frac{\hbar c}{2R}(Nm_0+N(N-1)/2)\)，推出二次界 \(\frac{\hbar c}{4R}N(N-1)\le E_{\rm tot}\)；预算 4 时 5 层已超
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
