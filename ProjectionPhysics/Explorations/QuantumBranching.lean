@@ -91,7 +91,8 @@ theorem bornDenominator_nonneg (a b : ℂ) :
 
 theorem born_weights_sum (a b : ℂ) (hden : bornDenominator a b ≠ 0) :
     bornA a b + bornB a b = 1 := by
-  unfold bornA bornB bornDenominator at hden ⊢
+  unfold bornDenominator at hden
+  unfold bornA bornB bornDenominator
   field_simp [hden]
   ring
 
