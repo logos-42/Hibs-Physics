@@ -88,7 +88,7 @@ theorem escapeSpeedSq_eq_c_sq_iff_radius_eq {G M c r : ℝ}
     exact escapeSpeedSq_at_horizon hG hM hc
 
 theorem inside_horizon_iff_escapeSpeedSq_gt {G M c r : ℝ}
-    (hG : 0 < G) (hM : 0 < M) (hc : 0 < c) (hr : 0 < r) :
+    (_hG : 0 < G) (_hM : 0 < M) (hc : 0 < c) (hr : 0 < r) :
     r < horizonRadius G M c ↔ c ^ 2 < escapeSpeedSq G M r := by
   constructor
   · intro hlt
@@ -130,19 +130,19 @@ theorem redshiftFactorSq_eq_zero_at_horizon {G M c : ℝ}
     ne_of_gt (horizonRadius_pos hG hM hc)
   unfold redshiftFactorSq
   field_simp [hr]
+  ring
 
 theorem redshiftFactorSq_pos_of_outside {G M c r : ℝ}
     (hG : 0 < G) (hM : 0 < M) (hc : 0 < c) (hr : 0 < r)
     (hout : horizonRadius G M c < r) :
     0 < redshiftFactorSq G M c r := by
-  have hrh : 0 < horizonRadius G M c := horizonRadius_pos hG hM hc
   unfold redshiftFactorSq
   field_simp [ne_of_gt hr]
   have hmul : horizonRadius G M c < r := hout
   nlinarith
 
 theorem redshiftFactorSq_neg_inside {G M c r : ℝ}
-    (hG : 0 < G) (hM : 0 < M) (hc : 0 < c) (hr : 0 < r)
+    (_hG : 0 < G) (_hM : 0 < M) (_hc : 0 < c) (hr : 0 < r)
     (hin : r < horizonRadius G M c) :
     redshiftFactorSq G M c r < 0 := by
   unfold redshiftFactorSq
