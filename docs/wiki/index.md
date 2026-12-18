@@ -104,6 +104,7 @@
 - [theory-pes-multi-branch-scan.md](./theory-pes-multi-branch-scan.md) — **多分支扫描容量**：聚合支持扫描 `Fin r→Bool` 容量 \(2^r\)，与坐标数 d 无关；完整签名容量为 \((r+1)^d\)
 - [theory-blackhole-derivation.md](./theory-blackhole-derivation.md) — **黑洞结构干净推导**：\(\Phi_{\rm flow}=v^2/2\) 接牛顿势 \(GM/r\)，推 \(r_s=2GM/c^2\)、红移归零、向外相位前缘冻结及 SLS2 统一
 - [theory-blackhole-phase-core.md](./theory-blackhole-phase-core.md) — **奇点与有限相位核心**：\(r\to0\) 逃逸速度/红移/相位前缘发散；有限流势预算给 \(r\ge GM/E_{\rm tot}\) 截断，黑洞利用只在视界外/视界上
+- [theory-quantum-branching.md](./theory-quantum-branching.md) — **双缝、退相干与多分支**：\(|z_1+z_2|^2=2+2\cos\Delta\phi\)，路径信息乘退相干因子，Born 权重下多分支与坍缩同预测
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
