@@ -57,10 +57,13 @@ theorem redshiftFactorSq_unbounded_below {G M c : ℝ}
     linarith
   have hr : 0 < r := div_pos hrs hden
   refine ⟨r, hr, ?_⟩
+  have hrs' : horizonRadius G M c ≠ 0 := by
+    simpa [rs] using (ne_of_gt hrs)
   have hcalc : redshiftFactorSq G M c r = 1 - (|B| + 2) := by
     unfold r
     unfold redshiftFactorSq
-    field_simp [ne_of_gt hrs, ne_of_gt hden]
+    field_simp [hrs', ne_of_gt hden]
+    ring
   rw [hcalc]
   by_cases hB : 0 ≤ B
   · have habs : |B| = B := abs_of_nonneg hB
@@ -99,7 +102,7 @@ theorem radius_ge_of_flow_budget {G M E_tot r : ℝ}
 /-! ### PC3. 视界外仍有向外相位前缘 -/
 
 theorem outside_horizon_iff_escapeSpeedSq_lt {G M c r : ℝ}
-    (hG : 0 < G) (hM : 0 < M) (hc : 0 < c) (hr : 0 < r) :
+    (_hG : 0 < G) (_hM : 0 < M) (hc : 0 < c) (hr : 0 < r) :
     horizonRadius G M c < r ↔ escapeSpeedSq G M r < c ^ 2 := by
   constructor
   · intro hout
@@ -118,7 +121,7 @@ theorem outside_horizon_iff_escapeSpeedSq_lt {G M c r : ℝ}
     nlinarith
 
 theorem outwardPhaseVelocity_pos_of_outside {G M c r v : ℝ}
-    (hG : 0 < G) (hM : 0 < M) (hc : 0 < c) (hr : 0 < r)
+    (_hG : 0 < G) (_hM : 0 < M) (hc : 0 < c) (hr : 0 < r)
     (hv_nonneg : 0 ≤ v) (hv2 : v ^ 2 = escapeSpeedSq G M r)
     (hout : horizonRadius G M c < r) :
     0 < outwardPhaseVelocity v c := by
