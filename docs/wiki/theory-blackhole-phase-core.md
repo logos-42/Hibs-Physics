@@ -331,4 +331,9 @@ Z=0,\qquad w_{\rm out}=0.
 lake build ProjectionPhysics.Explorations.BlackHolePhaseCore
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (18294 jobs)
+- 仅 module-system 提示，无构建错误。
+
+首次构建在红移 let 展开与下划线假设引用处失败；修复 `65601aa`、`e6d6616` 后通过。
