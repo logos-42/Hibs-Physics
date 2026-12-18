@@ -229,4 +229,9 @@ branch_expectation_eq_collapse_expectation
 lake build ProjectionPhysics.Explorations.QuantumBranching
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (18294 jobs)
+- 仅 module-system 提示，无构建错误。
+
+修复记录：`55c6d86` 闭合复数模方与 Born 分母证明；`a4999ce` 分离分母展开；`ac38005` 移除多余 `ring` 后通过。
