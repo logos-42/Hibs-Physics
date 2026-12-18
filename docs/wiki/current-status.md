@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-15
+last_confirmed: 2026-12-18
 audience: self
 stage: draft
 schema_version: 2
@@ -12,6 +12,13 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-18 session：直播讲义 v2（33 页）
+
+- 保留原 `docs/talk/antigravity-live/antigravity-live.pdf`（25 页）；备份原 `index.html` 为 `index-v1.html`，修改 `index.html` 后用 Chrome headless 重新渲染为 `docs/talk/antigravity-live/antigravity-live-v2.pdf`（33 页 = 封面 + 正文 01–32，16:9）。
+- 新增内容：BLU 最新进展（模组化、外壳与屏蔽、热与安全边界、单 BLU 验证，使用仓库既有 3D 图）；相位振动物理学 2 页（第 27–28 页：相位闭包/半角旋量/第三法向；质量取消 `R_ci` 读出、空间流与 Gordon 度规、QFTFlow）；统一与形式化、PES 容量与能量界；封面、图注与页码同步更新。
+- 诚实边界：按仓库既有口径，形式框架不证明 `μ` 主动产生机制、流场绝对幅度或可观测升力；未把未标定硬件参数写入 wiki/log。
+- `docs/talk/antigravity-live/antigravity-live-v2.pdf` 已登记到 `manifests/raw_sources.csv`（`session-20261218-antigravity-live-v2`）；未 commit。
+
 ## ★ 2026-12-18 session：黑洞结构的干净推导
 
 - 新增 `ProjectionPhysics/Explorations/BlackHoleDerivation.lean`：把空间流势 \(\Phi=v^2/2\)、牛顿势 \(GM/r\) 与光速面条件接成黑洞代数链。
@@ -19,7 +26,7 @@ status: current
 - 已证：`escapeSpeedSq(r_s)=c²`；对 `r>0`，`escapeSpeedSq(r)=c² ↔ r=r_s`；`r<r_s ↔ c²<escapeSpeedSq(r)`。
 - 已证：红移因子平方 `Z=1−2Φ_N/c²=1−v_esc²/c²`，在视界归零，外部正、内部负。
 - 已证：向外相位前缘 `w_out=c−v` 在视界冻结、内部反向、外部可出；并统一 SLS2 口径下“随流光子无法逃逸”。
-- 边界：不证明三维流场解、曲率/场方程、黑洞熵/Hawking 温度、信息悖论或真实天体势匹配。本地不编译；待服务器构建验证。
+- 边界：不证明三维流场解、曲率/场方程、黑洞熵/Hawking 温度、信息悖论或真实天体势匹配。本地不编译；修复 `f1d501e`、`637c3ac` 后服务器构建 `BlackHoleDerivation` 成功（18292 jobs），仅 module-system 提示。
 
 ## ★ 2026-12-16 session：多分支聚合扫描容量 2^r
 

@@ -264,4 +264,9 @@ r_s=\frac{2GM}{c^2}
 lake build ProjectionPhysics.Explorations.BlackHoleDerivation
 ```
 
-结果待填。
+结果：
+
+- Build completed successfully (18292 jobs)
+- 仅 `import Mathlib` 的 module-system 提示，无构建错误。
+
+首次构建在视界红移算术与势展开处失败；修复 `f1d501e`、`637c3ac` 后通过。

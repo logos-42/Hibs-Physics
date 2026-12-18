@@ -620,7 +620,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
 ## [2026-12-18] 形式化 | 黑洞结构的干净推导
 
-| 2026-12-18 | 形式化 | **新增 `BlackHoleDerivation.lean` + `theory-blackhole-derivation.md`** | leo：「在我们的物理学口径下推导现有的黑洞问题」。把空间流势 Φ=v²/2、牛顿势 GM/r 与光速面条件接成链：v_esc²=2GM/r；视界 v=c ⟹ r_s=2GM/c²；红移因子 Z=1−r_s/r=1−2Φ_N/c² 在视界归零；向外相位前缘 w=c−v 视界冻结、内部反向，并统一 SLS2 随流光子无法逃逸。边界：不证明三维流场解、曲率/场方程、黑洞熵/Hawking 温度或真实天体势匹配。 | 本地不编译；待服务器构建验证后回写。 |
+| 2026-12-18 | 形式化 | **新增 `BlackHoleDerivation.lean` + `theory-blackhole-derivation.md`** | leo：「在我们的物理学口径下推导现有的黑洞问题」。把空间流势 Φ=v²/2、牛顿势 GM/r 与光速面条件接成链：v_esc²=2GM/r；视界 v=c ⟹ r_s=2GM/c²；红移因子 Z=1−r_s/r=1−2Φ_N/c² 在视界归零；向外相位前缘 w=c−v 视界冻结、内部反向，并统一 SLS2 随流光子无法逃逸。边界：不证明三维流场解、曲率/场方程、黑洞熵/Hawking 温度或真实天体势匹配。 | 修复 `f1d501e`、`637c3ac` 后服务器 `lake build ProjectionPhysics.Explorations.BlackHoleDerivation` 成功（18292 jobs），仅 module-system 提示。 |
 
 ## [2026-12-16] 形式化 | 多分支聚合扫描容量 2^r
 
@@ -737,3 +737,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-16] 迁移 | A 类相位判死与 R_ci 读出模块进入 physics
 
 | 2026-12-16 | 迁移 | **同步 A 类 14 个相位模块到 `~/Downloads/physics` 并推送** | leo：「开始迁 A 类 14 个模块。走之前的流程，然后 push」「运行没有问题就直接放进去」。同步 `HiddenPhaseTransducerNoGo`、`WeakVertexAccessNoGo`、`HiddenPhasePowerNoGo`、`HiddenPhaseCouplingNoGo`、`HiddenPhaseCouplingNecessity`、`CrossSectionPowerNoGo`、`PPSCore`、`PPSHolonomyCP`、`PPSNeutrinoFocus`、`PhaseToMuTransducer`、`RciDecisionRule`、`RciSystematics`、`MuSearchProtocol`、`MuMainlineBridge`；清洗源注释并重建聚合入口。两版 README 文件数更新为 114（Explorations 69），Step 9 补入隐相位 no-go 与 R_ci/μ 读出边界。 | `lake build` 成功（11100 jobs）；`sorry/admit/axiom = 0`、注释文件 = 0；提交并推送 `origin/master`。 |
+
+## [2026-12-18] 讲义 | 直播讲义 v2：补充相位振动物理学与 BLU 进展
+
+| 2026-12-18 | 讲义 | **更新直播讲义为 v2（33 页），补入相位振动物理学 2 页与 BLU 最新进展** | leo：「更新这个讲义，加一下 BLU 最新进度、仓库已有示意图、最新物理学进度，再补相位振动物理学」。保留原 `antigravity-live.pdf`（25 页）与 `antigravity-live.pptx`；备份 `index-v1.html` 后修改 `index.html`，用 Chrome headless 重新渲染 `antigravity-live-v2.pdf`（33 页 = 封面 + 正文 01–32，页面尺寸 1200×675.12）。新增 SLIDE 23–28：BLU 模组化、外壳与屏蔽、热与安全边界、单 BLU 验证（引用仓库既有 3D 图与边界口径），以及相位振动物理学两页（闭包 σ=±1、半角旋量 2π→−/4π 复原、反交换平面生成第三法向 σ₃；质量取消 `R_ci` 读出、空间流 u 与 Gordon 度规、QFTFlow；引用既有 `fig_phase_closure.png` / `fig_flow_metric.png`）；原统一与形式化、PES 容量与能量界顺延为 29–30，判决/收尾为 31–32；封面、图注、页码同步更新。诚实边界：形式框架不证明 μ 主动产生机制或流场绝对幅度；不宣称已验证升力或场通讯；未写入硬件私有参数。PDF 已登记 `manifests/raw_sources.csv`（`session-20261218-antigravity-live-v2`）。未 commit。 |
