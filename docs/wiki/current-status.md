@@ -19,6 +19,15 @@ status: current
 - 诚实边界：按仓库既有口径，形式框架不证明 `μ` 主动产生机制、流场绝对幅度或可观测升力；未把未标定硬件参数写入 wiki/log。
 - `docs/talk/antigravity-live/antigravity-live-v2.pdf` 已登记到 `manifests/raw_sources.csv`（`session-20261218-antigravity-live-v2`）；未 commit。
 
+## ★ 2026-12-18 session：奇点发散与有限相位核心
+
+- 新增 `ProjectionPhysics/Explorations/BlackHolePhaseCore.lean`：形式化黑洞奇点问题的连续发散与有限能量截断。
+- 证明：对任意 \(B\)，存在 \(r>0\) 使 \(B<v_{\rm esc}^2(r)\)；存在 \(r>0\) 使 \(Z(r)<B\)；存在 \(v\) 使 \(w_{\rm out}=c-v<B\)。连续 \(r\to0\) 极限不可当普通物理点。
+- 证明：若单位质量流势预算 \(v^2/2\le E_{\rm tot}\) 且 \(v^2=v_{\rm esc}^2\)，则 \(r\ge GM/E_{\rm tot}\)。有限预算把 \(r=0\) 发散截断为有限相位核心。
+- 证明：视界外 \(r>r_s\iff v_{\rm esc}^2<c^2\)；若 \(v^2=v_{\rm esc}^2\)、\(v\ge0\)，则 \(w_{\rm out}>0\)。黑洞利用只能在视界外/视界上。
+- 物理解释：奇点是连续流场地图破掉的地方；真实核心应由有限相位层数/容量/能量预算决定。信息不是消失，而是转成视界冻结相位闭合结构。
+- 边界：不证明量子引力、黑洞熵/Hawking 温度、信息悖论完全解决或工程能量提取。本地不编译；待服务器构建验证。
+
 ## ★ 2026-12-18 session：黑洞结构的干净推导
 
 - 新增 `ProjectionPhysics/Explorations/BlackHoleDerivation.lean`：把空间流势 \(\Phi=v^2/2\)、牛顿势 \(GM/r\) 与光速面条件接成黑洞代数链。

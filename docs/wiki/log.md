@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-18] 形式化 | 奇点发散与有限相位核心
+
+| 2026-12-18 | 形式化 | **新增 `BlackHolePhaseCore.lean` + `theory-blackhole-phase-core.md`** | leo：「顺便解释黑洞奇点问题以及如何利用黑洞，相位振动物理学也拿来用」。形式化连续极限发散：v_esc²、红移因子、向外相位前缘均无界；有限流势预算 v²/2≤E_tot 与 v²=2GM/r 给 r≥GM/E_tot，作为有限相位核心截断；视界外 v_esc²<c²，向外相位前缘仍为正。物理解释：奇点是连续地图破掉的地方，黑洞利用只在视界外/视界上（红移、外部旋转流、单向信息边界、引力控制实验台）。边界：不证明量子引力、熵/温度或信息悖论完全解决。 | 本地不编译；待服务器构建验证后回写。 |
+
 ## [2026-12-18] 形式化 | 黑洞结构的干净推导
 
 | 2026-12-18 | 形式化 | **新增 `BlackHoleDerivation.lean` + `theory-blackhole-derivation.md`** | leo：「在我们的物理学口径下推导现有的黑洞问题」。把空间流势 Φ=v²/2、牛顿势 GM/r 与光速面条件接成链：v_esc²=2GM/r；视界 v=c ⟹ r_s=2GM/c²；红移因子 Z=1−r_s/r=1−2Φ_N/c² 在视界归零；向外相位前缘 w=c−v 视界冻结、内部反向，并统一 SLS2 随流光子无法逃逸。边界：不证明三维流场解、曲率/场方程、黑洞熵/Hawking 温度或真实天体势匹配。 | 修复 `f1d501e`、`637c3ac` 后服务器 `lake build ProjectionPhysics.Explorations.BlackHoleDerivation` 成功（18292 jobs），仅 module-system 提示。 |
