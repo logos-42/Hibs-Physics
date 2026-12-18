@@ -91,7 +91,7 @@ theorem outwardPhaseVelocity_unbounded_below (c : ℝ) :
 /-! ### PC2. 有限流势预算给出正半径截断 -/
 
 theorem radius_ge_of_flow_budget {G M E_tot r : ℝ}
-    (hG : 0 < G) (hM : 0 < M) (hE : 0 < E_tot) (hr : 0 < r)
+    (_hG : 0 < G) (_hM : 0 < M) (hE : 0 < E_tot) (hr : 0 < r)
     (hcap : escapeSpeedSq G M r ≤ 2 * E_tot) :
     G * M / E_tot ≤ r := by
   unfold escapeSpeedSq at hcap
@@ -126,7 +126,7 @@ theorem outwardPhaseVelocity_pos_of_outside {G M c r v : ℝ}
     (hout : horizonRadius G M c < r) :
     0 < outwardPhaseVelocity v c := by
   have hlt : escapeSpeedSq G M r < c ^ 2 :=
-    (outside_horizon_iff_escapeSpeedSq_lt hG hM hc hr).mp hout
+    (outside_horizon_iff_escapeSpeedSq_lt _hG _hM hc hr).mp hout
   rw [← hv2] at hlt
   have habs : |v| < |c| := sq_lt_sq.mp hlt
   have hvabs : |v| = v := abs_of_nonneg hv_nonneg
