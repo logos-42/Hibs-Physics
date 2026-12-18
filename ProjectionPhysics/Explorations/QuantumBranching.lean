@@ -29,7 +29,8 @@ def phaseAmplitude (φ : ℝ) : ℂ :=
 
 theorem phaseAmplitude_normSq (φ : ℝ) :
     Complex.normSq (phaseAmplitude φ) = 1 := by
-  simp [phaseAmplitude, Complex.normSq, Real.sin_sq_add_cos_sq]
+  simp [phaseAmplitude, Complex.normSq]
+  nlinarith [Real.sin_sq_add_cos_sq φ]
 
 theorem phaseAmplitude_cross_re (φ ψ : ℝ) :
     (phaseAmplitude φ * star (phaseAmplitude ψ)).re = Real.cos (φ - ψ) := by
@@ -86,11 +87,11 @@ def bornB (a b : ℂ) : ℝ :=
 theorem bornDenominator_nonneg (a b : ℂ) :
     0 ≤ bornDenominator a b := by
   unfold bornDenominator
-  positivity
+  exact add_nonneg (Complex.normSq_nonneg a) (Complex.normSq_nonneg b)
 
 theorem born_weights_sum (a b : ℂ) (hden : bornDenominator a b ≠ 0) :
     bornA a b + bornB a b = 1 := by
-  unfold bornA bornB
+  unfold bornA bornB bornDenominator at hden ⊢
   field_simp [hden]
   ring
 
