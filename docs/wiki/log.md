@@ -618,6 +618,10 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] GSC-1 | 引力场通信协议、编程语言与试片
 
 落实 GSC1–GSC12 的配对帧、频段、位置观测接口和独立 HF2 快照检查。六组主机测试、双进程回环、三档基带收发仿真、FPGA 布线、KiCad 试片 DRC 及 Sculta 导出完成。新增报告索引。未改变理论、Lean 或数值研究脚本。物理通信与位置精度未实测。
+## [2026-12-18] 形式化 | 黑洞结构的干净推导
+
+| 2026-12-18 | 形式化 | **新增 `BlackHoleDerivation.lean` + `theory-blackhole-derivation.md`** | leo：「在我们的物理学口径下推导现有的黑洞问题」。把空间流势 Φ=v²/2、牛顿势 GM/r 与光速面条件接成链：v_esc²=2GM/r；视界 v=c ⟹ r_s=2GM/c²；红移因子 Z=1−r_s/r=1−2Φ_N/c² 在视界归零；向外相位前缘 w=c−v 视界冻结、内部反向，并统一 SLS2 随流光子无法逃逸。边界：不证明三维流场解、曲率/场方程、黑洞熵/Hawking 温度或真实天体势匹配。 | 本地不编译；待服务器构建验证后回写。 |
+
 ## [2026-12-16] 形式化 | 多分支聚合扫描容量 2^r
 
 | 2026-12-16 | 形式化 | **新增 `PESMultiBranchScan.lean` + `theory-pes-multi-branch-scan.md`** | leo：「继续推进数学线索」。定义 multiRetrievalScan:Fin r→Bool 表示每标签是否有坐标读出 some b，证明其精确等价 branchSuccessful；聚合并发扫描容量 2^r，若单射则 |State|≤2^r；与完整多分支坐标签名容量 (r+1)^d 对照；r=2 时聚合容量 4。边界：不证明物理读出方式或 P=NP。 | 本地不编译；服务器 `lake build ProjectionPhysics.Explorations.PESMultiBranchScan` 成功（6608 jobs），仅 module-system warnings。 |

@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-18 session：黑洞结构的干净推导
+
+- 新增 `ProjectionPhysics/Explorations/BlackHoleDerivation.lean`：把空间流势 \(\Phi=v^2/2\)、牛顿势 \(GM/r\) 与光速面条件接成黑洞代数链。
+- 定义逃逸速度平方 `escapeSpeedSq = 2GM/r`、Schwarzschild 半径 `horizonRadius = 2GM/c^2`、红移因子平方 `redshiftFactorSq = 1 − r_s/r`、向外相位前缘速度 `outwardPhaseVelocity = c − v`。
+- 已证：`escapeSpeedSq(r_s)=c²`；对 `r>0`，`escapeSpeedSq(r)=c² ↔ r=r_s`；`r<r_s ↔ c²<escapeSpeedSq(r)`。
+- 已证：红移因子平方 `Z=1−2Φ_N/c²=1−v_esc²/c²`，在视界归零，外部正、内部负。
+- 已证：向外相位前缘 `w_out=c−v` 在视界冻结、内部反向、外部可出；并统一 SLS2 口径下“随流光子无法逃逸”。
+- 边界：不证明三维流场解、曲率/场方程、黑洞熵/Hawking 温度、信息悖论或真实天体势匹配。本地不编译；待服务器构建验证。
+
 ## ★ 2026-12-16 session：多分支聚合扫描容量 2^r
 
 - 新增 `ProjectionPhysics/Explorations/PESMultiBranchScan.lean`：区分完整多分支坐标签名与聚合支持扫描。
