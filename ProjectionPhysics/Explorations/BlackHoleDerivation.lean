@@ -51,7 +51,7 @@ theorem escapeSpeedSq_eq_twice_newtonPotential (G M r : ℝ) :
 theorem flowPotential_eq_newtonPotential_of_sq
     (G M r v : ℝ) (hv : v ^ 2 = escapeSpeedSq G M r) :
     flowPotential v = newtonPotential G M r := by
-  unfold flowPotential
+  unfold flowPotential newtonPotential
   rw [hv, escapeSpeedSq]
   ring
 
@@ -71,7 +71,6 @@ theorem escapeSpeedSq_at_horizon {G M c : ℝ}
     ne_of_gt (horizonRadius_pos hG hM hc)
   unfold escapeSpeedSq horizonRadius
   field_simp [hr, ne_of_gt hc]
-  ring
 
 theorem escapeSpeedSq_eq_c_sq_iff_radius_eq {G M c r : ℝ}
     (hG : 0 < G) (hM : 0 < M) (hc : 0 < c) (hr : 0 < r) :
@@ -133,7 +132,7 @@ theorem redshiftFactorSq_eq_zero_at_horizon {G M c : ℝ}
   ring
 
 theorem redshiftFactorSq_pos_of_outside {G M c r : ℝ}
-    (hG : 0 < G) (hM : 0 < M) (hc : 0 < c) (hr : 0 < r)
+    (_hG : 0 < G) (_hM : 0 < M) (_hc : 0 < c) (hr : 0 < r)
     (hout : horizonRadius G M c < r) :
     0 < redshiftFactorSq G M c r := by
   unfold redshiftFactorSq
