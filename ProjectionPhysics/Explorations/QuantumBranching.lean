@@ -94,7 +94,6 @@ theorem born_weights_sum (a b : ℂ) (hden : bornDenominator a b ≠ 0) :
   unfold bornDenominator at hden
   unfold bornA bornB bornDenominator
   field_simp [hden]
-  ring
 
 /-! ### QB4. 多分支表示与坍缩表示同预测 -/
 
