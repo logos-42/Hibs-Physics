@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-21 session（续）：PhaseParametricTransducer 严格化 PPT11–PPT33
+
+- **缺口补全**：`ProjectionPhysics/Explorations/PhaseParametricTransducer.lean` 从 PPT1–PPT10 扩到 PPT1–PPT33（零 sorry/admit）。
+- **阈值推导（PPT11–PPT16）**：慢包络/旋转波映射 `envelopeStep` 的对称模特征值 = `hω0/4 − γ`；证明阈值定义 ⇔ 净增长率 > 0、⇔ `h·Q > 2`、未达阈值 ⇒ 增长率 ≤ 0、边界 `h=4γ/ω0` 增长率恰为 0。
+- **\(R_{ci}\leftrightarrow\mu\)（PPT17–PPT21）**：复用 `RciDecisionRule` 证 `R_ci>3σ ⇔ μ>3σ/(1+3σ)`、未达标 ⇔ `μ≤μ_min`、`μ=0` 必不达标、`μ_min∈(0,1)`、`R_ci` 在 \(\mu<1\) 严格递增。
+- **差分与账本（PPT22–PPT29）**：`rciDelta` 判据；纯平移差分为 0；bench 通过 ⇔ 差分非零；n 期账本 `ΣW_out ≤ ΣW_pump + ΣΔU_nonEq`；每期非平衡项 ≤0 ⇒ 累计输出 ≤ 累计泵浦；累计正净增益必有一期 `ΔU_nonEq>0`。
+- **桥接边界（PPT30–PPT33）**：给出反例 `bridge_not_tautology`（达阈值但 \(R_{ci}\) 未达标）说明「阈值 → \(R_{ci}\) 响应」是额外物理假设而非代数定理；补判决二分与显式上界。
+- **验证**：服务器工具链 `lake build ProjectionPhysics.Explorations.PhaseParametricTransducer` 成功（6624 jobs，exit 0，无 error）；主仓版与边缘仓清洗版均通过；未 commit。
+
 ## ★ 2026-12-21 session：PPT-1 控制 PCB 电路与 PhaseParametricTransducer Lean
 
 - **电路/PCB**：回答「电路需要吗、控制 PCB 需要吗、怎么做」——需要：相位源驱动、2ω₀ 参量调制与锁相、μ/R_ci 读出、整流负载与安全账本。设计文档 `artifacts/phase_parametric_transducer/PCB/README.md`（拓扑/网表/安全状态机/元件族/BOM 接口，电气数值全部待标定）。
