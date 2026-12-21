@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-18
+last_confirmed: 2026-12-21
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,23 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-21 session：PPT-1 控制 PCB 电路与 PhaseParametricTransducer Lean
+
+- **电路/PCB**：回答「电路需要吗、控制 PCB 需要吗、怎么做」——需要：相位源驱动、2ω₀ 参量调制与锁相、μ/R_ci 读出、整流负载与安全账本。设计文档 `artifacts/phase_parametric_transducer/PCB/README.md`（拓扑/网表/安全状态机/元件族/BOM 接口，电气数值全部待标定）。
+- **3D 与图纸**：`PCB/3d/ppt1_ctrl.sculta` + `.glb` + `_blueprint.svg` + `_iso.png`（120×80 mm 双层板，26 元件 / 12 网络 / 4 安装孔，33 部件全部 watertight）；`PPT-1-CTRL-SCHEM.svg/.png`（接口级电路框图）、`PPT-1-CTRL-LAYOUT.svg/.png`（元件布局）、`PCB/assembly/bom.csv`；生成器 `PCB/src/board_spec.py` + `make_board.py`。
+- **Lean**：新增 `ProjectionPhysics/Explorations/PhaseParametricTransducer.lean`（PPT1–PPT10）：参量阈值 \(h>4\gamma/\omega_0=2/Q\) 等价、\(R_{ci}>3\sigma\) 判据、纯平移不改 \(R_{ci}\)、开/关对照判据、能量账本 \(W_{out}\le W_{pump}+\Delta U_{nonEq}\)、平衡态零泵浦不净增益、未达阈值只给上界不反推证伪；零 sorry/admit。
+- **服务器编译**：A100 服务器 `/work/liuyuanjie/ProjectionPhysics`，工具链 lake 单模块构建成功（6622 jobs，exit 0，无 error，仅 mathlib module-system 提示）；`PhaseToMuTransducer.olean` 与 `PhaseParametricTransducer.olean` 生成。服务器为 215 文件主仓镜像；恢复了此前误覆盖的聚合入口（118 imports 主仓版）。
+- **边界**：控制板是原理验证载体；θ→μ 真实耦合、阈值数值、Q 值、耦合强度均未标定；平衡态真空零点能不能持续净取能；不宣称已验证能量机器。本地 mathlib 未构建，验证以服务器编译为准。
+- **提交**：主仓提交 `PhaseParametricTransducer.lean` + wiki；边缘仓提交 `ProjectionPhysics.lean` + 注释清洗版模块 + 两版 README（文件数 114→115，Explorations 69→70）；服务器复验清洗版 6622 jobs 成功。
+
+## ★ 2026-12-21 session：PPT-1 相位参量共振换能器原理图纸包（本地）
+
+- 按「高 Q 谐振 + \(2\omega_0\) 参量调制 + \(\mu/R_{ci}\) 读出 + 锁相反馈 + 整流负载」的既有设计，用本地 `sculta-3d@0.4.7` 产出桌面级 3D 设备与可制造图纸，全部位于本地 `artifacts/phase_parametric_transducer/`（按硬件私有化纪律，细节不入库、未 commit）。
+- **3D**：`transducer.sculta`（33 部件，单位 mm，全部 WT=ok / NM=0）、`transducer.glb`、等轴测/俯视/正视预览；`transducer_exploded.sculta/.glb`（六层爆炸视图）。
+- **图纸**：`PPT-1-GA.svg/.png`（主视/右视/俯视 + 尺寸链 + 公差 + 标题栏 + BOM 球）、`PPT-1-PARTS.svg/.png`（7 个关键零件图）、`dimensions.csv`、`assembly/bom.csv`（22 项）、`FAB_NOTES.md`（装配顺序与预写判定）。
+- **验证**：模型 lint 仅装配接触警告（螺栓/绕组/引线紧固件），无几何错误；SVG XML 解析合法；Chrome headless 按真实比例渲染；未改 Lean 源码、未跑编译。
+- **边界**：原理验证装置，**不是已验证能量机器**；\(h>2/Q\)、\(R_{ci}>3\sigma\)、\(\theta\to\mu\) 耦合均未标定；平衡态真空零点能不能持续净取能，装置只转换非平衡相位自由能/泵浦能。
 
 ## ★ 2026-12-18 session：直播讲义 v2（33 页）
 
