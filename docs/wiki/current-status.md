@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-21 session（续）：PPT-1 图像与 3D 服务器重做
+
+- 用户反馈旧图质量差、3D 粗糙；改在 A100 服务器完成全部生成/渲染，本地只接收产物；本地不运行 three.js。
+- **服务器环境**：Ubuntu 20.04 / Node 26 / Playwright Chromium + SwiftShader（WebGL）/ Python3 PIL+numpy+scipy + 中文字体；sculta-3d 0.4.7 复制到服务器。
+- **真实布线**：`PCB/src/board_v2.py`（26 元件 / 204 焊盘 / 12 网）+ `router_v2.py`（双层栅格 A*，0.25 mm，8 邻域 + 过孔）；服务器 2.06 s 完成，**12 网全通 / 711 段走线 / 24 过孔 / 0 失败**，输出 `PCB/route.json`。
+- **高细节 3D**：整机 1559 部件（底座/支脚/玻璃罩/顶盖玻璃观察窗/谐振器/绕线线圈/读出环/相位源陶瓷栈/嵌入控制 PCB/线缆），`transducer.sculta→.glb`（2.2M）、`transducer_exploded.sculta→.glb`（2.1M）；控制板 1370 部件 `PCB/ppt1_ctrl.sculta→.glb`（677K）。
+- **渲染**：用 Three.js PBR + RoomEnvironment + 软阴影在服务器无头 Chromium 渲染 5 张 1400×1400 PNG：`preview_iso_v2.png` / `preview_front_v2.png` / `preview_top_v2.png` / `preview_exploded_v2.png` / `PCB/ppt1_ctrl_iso_v2.png`；`PCB/PPT-1-CTRL-LAYOUT.png`（真实走线+焊盘+丝印+尺寸）；`principle_annotated_v2.png`（新渲染图 + 六条原理标注）。全部复制回本地 `artifacts/phase_parametric_transducer/`。
+- **边界**：高细节几何仍是原理示意；电气数值/载流/阻抗/DRC 未签核；本地 mathlib 未构建，Lean 验证仍以服务器为准。
+
 ## ★ 2026-12-21 session（续）：PhaseParametricTransducer 严格化 PPT11–PPT33
 
 - **缺口补全**：`ProjectionPhysics/Explorations/PhaseParametricTransducer.lean` 从 PPT1–PPT10 扩到 PPT1–PPT33（零 sorry/admit）。
