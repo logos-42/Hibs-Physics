@@ -765,3 +765,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-23] 维护 | 修复本地 Git 卡住：lefthook 按 Lean 变更条件触发 lake build
 
 | 2026-12-23 | 维护 | 修复本地 Git commit/push 卡住 | leo：「本地 Git 卡住了，为什么，修一下」。诊断：`.git/*.lock` 为空、`ls-remote` 5 s 正常、HTTP 代理 7890 在线，排除锁与网络；根因是 `.lefthook.yml` 的 `pre-commit` / `pre-push` 无条件 `lake build`，而本地 mathlib 只编了 1295 个 olean，每次全量从零编译；此前多次中断的 push 遗留 4 个 `lake build` + 39 个 `lean` 子进程，load average 600+。修复：`pkill` 清理遗留 `lake build`/`lean` 进程；`.lefthook.yml` 改为仅当 staged / 待推送文件含 `.lean`、`*.toml`、`lean-toolchain` 时执行 `lake build`，否则 skip（保留 Lean 源码硬门禁）。验证：`lefthook run pre-push` 0.06 s、`pre-commit` 0.18 s、`git status` 0.07 s，无残留锁；本地数学库仍未完整构建，Lean 验证继续以服务器 6624 jobs 为准。 |
+
+## [2026-12-23] 维护 | 停用本地 Lean 编译与 Git 推送钩子
+
+| 2026-12-23 | 维护 | 删除本地编译缓存与 lefthook 钩子 | leo：「不再本地编译了，删除编译，和这个推送的钩子」。删除 `.lefthook.yml`（原 `pre-commit` / `pre-push` 均触发 `lake build`）、`.git/hooks/pre-commit` 与 `.git/hooks/pre-push`、以及 3.1 G 本地 `.lake/`（mathlib 与 olean 缓存）；保留 `lakefile.toml` / `lean-toolchain` 供服务器复现。此后本地 `git commit` / `git push` 无编译钩子阻塞；**所有 Lean 编译与验证只在 A100 服务器进行**（以 `PhaseParametricTransducer` 6624 jobs、零 sorry/admit 为准），提交门禁改为 wiki 三检查 + 服务器编译记录核对。 |

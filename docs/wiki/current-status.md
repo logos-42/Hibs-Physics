@@ -16,8 +16,8 @@ status: current
 
 - **症状**：本地 `git commit` / `git push` 持续数分钟无输出，多次中断后机器 load average 飙到 600+。
 - **根因**：`.lefthook.yml` 对每次 commit/push 无条件跑 `lake build`；本地 mathlib 缓存不完整（仅 1295 个 olean），每次从零编译数千文件；被中断的 push 遗留 4 个 `lake build` 子进程 + 39 个 `lean` 子进程互相争抢 CPU 与构建目录，并非 Git 锁或网络故障（`.git/*.lock` 为空、`ls-remote` 5 秒正常）。
-- **修复**：清理遗留 `lake build` / `lean` 进程；`.lefthook.yml` 改为只在 staged / 待推送提交包含 `.lean`、`lakefile.toml`、`lean-toolchain` 变更时才跑 `lake build`，纯文档提交秒级通过；保留 Lean 源码的编译硬门禁。
-- **验证**：`lefthook run pre-push` 0.06 s、`pre-commit` 0.18 s、`git status` 0.07 s；无残留锁文件。本地 Lean 验证仍以服务器为准（本地 mathlib 未完整构建）。
+- **最终决定（用户）**：**不再本地编译**。已删除 `.lefthook.yml`、`.git/hooks/pre-commit`、`.git/hooks/pre-push` 与 3.1 G 的本地 `.lake` 编译缓存；保留 `lakefile.toml` / `lean-toolchain` 作为服务器端复现配置。
+- **验证**：`.git/hooks/` 无活动钩子，`.lake` 已删除，`git status` / `git commit` / `git push` 秒级完成。所有 Lean 验证以 A100 服务器为准（此前 `PhaseParametricTransducer` 6624 jobs、零 sorry/admit）。
 
 ## ★ 2026-12-21 session（续）：PPT-1 图像与 3D 服务器重做
 
