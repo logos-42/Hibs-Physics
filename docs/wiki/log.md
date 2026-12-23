@@ -769,3 +769,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-23] 维护 | 停用本地 Lean 编译与 Git 推送钩子
 
 | 2026-12-23 | 维护 | 删除本地编译缓存与 lefthook 钩子 | leo：「不再本地编译了，删除编译，和这个推送的钩子」。删除 `.lefthook.yml`（原 `pre-commit` / `pre-push` 均触发 `lake build`）、`.git/hooks/pre-commit` 与 `.git/hooks/pre-push`、以及 3.1 G 本地 `.lake/`（mathlib 与 olean 缓存）；保留 `lakefile.toml` / `lean-toolchain` 供服务器复现。此后本地 `git commit` / `git push` 无编译钩子阻塞；**所有 Lean 编译与验证只在 A100 服务器进行**（以 `PhaseParametricTransducer` 6624 jobs、零 sorry/admit 为准），提交门禁改为 wiki 三检查 + 服务器编译记录核对。 |
+
+## [2026-12-23] 理论 | 卡西米尔效应与零点能的流动空间解释
+
+| 2026-12-23 | 理论 | **新增 `theory-casimir-effect.md`：卡西米尔效应 × 流动空间** | leo 要求用框架详细阐述卡西米尔效应、零点能、QFT 真空涨落与基态能量及自洽性。页面给出标准理想导体公式 `E=−π²ħcA/(720a³)`、`F/A=−π²ħc/(240a⁴)`（`1 μm` 约 `1.3 mPa`、`10 nm` 约 `1.3 atm`）与有限温度/真实材料/实验概览，并给框架解释：电磁=`C` 运动学（MS1–MS5，`c=1/√(μ₀ε₀)`）；导体边界=`C` 相位约束（`k_z a=nπ`，呼应 VBC1 闭合⟹整数）；真空=空间场基态流动与相位随机涨落（QFT1–3、HiddenQFT）；零点能=未激发模式基态能量记账基线而非免费能源（PPT8、HQ6、H8）；卡西米尔力保守、循环无净取能。诚实边界：公式为标准 QED 输入，仓库无卡西米尔 Lean 定理/专属数值脚本；`ħ` 与 `½ħω` 未从公设导出（SC6–SC7 缺口）；真实材料/Lifshitz、有限温度、约束量子化与应力张量未形式化；目前无新可检验预言。 | 只新增 wiki 页并同步 `index.md` / `current-status.md` / `log.md`；未改 Lean 源码、未跑本地编译；门禁后提交。 |
