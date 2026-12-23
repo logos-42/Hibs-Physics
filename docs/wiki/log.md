@@ -761,3 +761,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-18] 讲义 | 直播讲义 v2：补充相位振动物理学与 BLU 进展
 
 | 2026-12-18 | 讲义 | **更新直播讲义为 v2（33 页），补入相位振动物理学 2 页与 BLU 最新进展** | leo：「更新这个讲义，加一下 BLU 最新进度、仓库已有示意图、最新物理学进度，再补相位振动物理学」。保留原 `antigravity-live.pdf`（25 页）与 `antigravity-live.pptx`；备份 `index-v1.html` 后修改 `index.html`，用 Chrome headless 重新渲染 `antigravity-live-v2.pdf`（33 页 = 封面 + 正文 01–32，页面尺寸 1200×675.12）。新增 SLIDE 23–28：BLU 模组化、外壳与屏蔽、热与安全边界、单 BLU 验证（引用仓库既有 3D 图与边界口径），以及相位振动物理学两页（闭包 σ=±1、半角旋量 2π→−/4π 复原、反交换平面生成第三法向 σ₃；质量取消 `R_ci` 读出、空间流 u 与 Gordon 度规、QFTFlow；引用既有 `fig_phase_closure.png` / `fig_flow_metric.png`）；原统一与形式化、PES 容量与能量界顺延为 29–30，判决/收尾为 31–32；封面、图注、页码同步更新。诚实边界：形式框架不证明 μ 主动产生机制或流场绝对幅度；不宣称已验证升力或场通讯；未写入硬件私有参数。PDF 已登记 `manifests/raw_sources.csv`（`session-20261218-antigravity-live-v2`）。未 commit。 |
+
+## [2026-12-23] 维护 | 修复本地 Git 卡住：lefthook 按 Lean 变更条件触发 lake build
+
+| 2026-12-23 | 维护 | 修复本地 Git commit/push 卡住 | leo：「本地 Git 卡住了，为什么，修一下」。诊断：`.git/*.lock` 为空、`ls-remote` 5 s 正常、HTTP 代理 7890 在线，排除锁与网络；根因是 `.lefthook.yml` 的 `pre-commit` / `pre-push` 无条件 `lake build`，而本地 mathlib 只编了 1295 个 olean，每次全量从零编译；此前多次中断的 push 遗留 4 个 `lake build` + 39 个 `lean` 子进程，load average 600+。修复：`pkill` 清理遗留 `lake build`/`lean` 进程；`.lefthook.yml` 改为仅当 staged / 待推送文件含 `.lean`、`*.toml`、`lean-toolchain` 时执行 `lake build`，否则 skip（保留 Lean 源码硬门禁）。验证：`lefthook run pre-push` 0.06 s、`pre-commit` 0.18 s、`git status` 0.07 s，无残留锁；本地数学库仍未完整构建，Lean 验证继续以服务器 6624 jobs 为准。 |

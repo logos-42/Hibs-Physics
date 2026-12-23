@@ -1,11 +1,16 @@
-# lefthook 配置：lean 编译成功才能 commit/push
-# 触发: pre-commit / pre-push 自动跑 lake build，失败即阻止
+# lefthook 配置：涉及 Lean 源码时，编译成功才能 commit/push
+# 纯文档/脚本改动不触发 lake build，避免 mathlib 全量编译阻塞 Git
 
 pre-commit:
   parallel: false
   commands:
     lean-build:
-      run: lake build
+      run: |
+        if git diff --cached --name-only | grep -qE '\.(lean|toml)$|^lean-toolchain$'; then
+          lake build
+        else
+          echo "skip lake build: no Lean source staged"
+        fi
       tags: [lean]
       fail_text: "❌ Lean 编译失败——修复后再提交 (lake build)"
 
@@ -13,6 +18,11 @@ pre-push:
   parallel: false
   commands:
     lean-build:
-      run: lake build
+      run: |
+        if git diff --name-only HEAD @{upstream} 2>/dev/null | grep -qE '\.(lean|toml)$|^lean-toolchain$'; then
+          lake build
+        else
+          echo "skip lake build: no Lean source to push"
+        fi
       tags: [lean]
       fail_text: "❌ Lean 编译失败——修复后再推送 (lake build)"

@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-21
+last_confirmed: 2026-12-23
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,13 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-23 session：修复本地 Git 卡住（lefthook 触发 mathlib 全量编译）
+
+- **症状**：本地 `git commit` / `git push` 持续数分钟无输出，多次中断后机器 load average 飙到 600+。
+- **根因**：`.lefthook.yml` 对每次 commit/push 无条件跑 `lake build`；本地 mathlib 缓存不完整（仅 1295 个 olean），每次从零编译数千文件；被中断的 push 遗留 4 个 `lake build` 子进程 + 39 个 `lean` 子进程互相争抢 CPU 与构建目录，并非 Git 锁或网络故障（`.git/*.lock` 为空、`ls-remote` 5 秒正常）。
+- **修复**：清理遗留 `lake build` / `lean` 进程；`.lefthook.yml` 改为只在 staged / 待推送提交包含 `.lean`、`lakefile.toml`、`lean-toolchain` 变更时才跑 `lake build`，纯文档提交秒级通过；保留 Lean 源码的编译硬门禁。
+- **验证**：`lefthook run pre-push` 0.06 s、`pre-commit` 0.18 s、`git status` 0.07 s；无残留锁文件。本地 Lean 验证仍以服务器为准（本地 mathlib 未完整构建）。
 
 ## ★ 2026-12-21 session（续）：PPT-1 图像与 3D 服务器重做
 
