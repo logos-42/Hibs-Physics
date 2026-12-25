@@ -110,3 +110,13 @@ R_s=\sqrt{\frac{\omega\mu_0}{2\sigma}}.
 - 提交前跑 `wiki_check.py`、`wiki_lint.py --strict=v2`、`supersede_check.py`；改 `log.md`/`current-status.md` 并按仓库纪律 commit（只 add 相关文件）。
 
 > 诚实一句：球形让「紧致体积下的表面损耗」变小一点，阈值/灵敏度可能好一点；它不让被动谐振器突破能量账本，也不让未标定的 \(\theta\to\mu\) 变成真。
+## 8. 3D 模型与渲染产物（2026-12-25 追加）
+
+- 生成器：`artifacts/phase_parametric_transducer/src/gen_sphere.py`（sculta，单位 mm）；标注：`src/annotate_sphere.py`。
+- 模型三套（均 R=100 mm、壁厚 3.5 mm、球心 z=140 mm）：
+  - `sphere_transducer.sculta` / `.glb`：闭合球壳整机（1540 部件，铜壳 + 赤道法兰 16 螺栓 + 顶部玻璃窗 + 3 径向端口 + 内部谐振环/内外调制绕组/读出环/相位源 + 底座与控制 PCB）。
+  - `sphere_transducer_cutaway.sculta` / `.glb`：去掉 +X 半边球壳的剖切图（1500 部件），内部结构可见。
+  - `sphere_transducer_exploded.sculta` / `.glb`：上半球抬 90 mm 的爆炸图（1524 部件）。
+- 渲染（服务器 A100，Three.js PBR + Playwright 无头 Chromium / SwiftShader，1400×1400）：
+  `sphere_iso.png`、`sphere_front.png`、`sphere_top.png`、`sphere_cutaway_iso.png`、`sphere_cutaway_front.png`、`sphere_exploded_iso.png`、`sphere_principle_annotated.png`。
+- 说明：几何/渲染示意，不是加工图；Q/阈值/能量账本数字仍为第 3–4 节估算，未标定。
