@@ -783,3 +783,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-25] 文档 | free-energy README 写入完整数学推导
 
 | 2026-12-25 | 文档 | 更新 free-energy 子仓库 README：删项目树、写入完整数学推导 | leo：「free-energy，更新子仓库的 readme 文档，项目树分支不用写进去，数学公式推导过程写在 readme 上」。重写 `/Users/apple/Downloads/free-energy/README.md`：删除 Repository layout 目录树与文件清单表，改为一段物理链路叙述 + 9 节完整数学推导（阻尼参量振子 → 复慢包络 RWA 共振项与 envelopeStep 矩阵 → 特征模 λ± 与 h>4γ/ω0=2/Q → m_eff=s(1-μ) 推 R_ci=μ/(1-μ) 与 R_ci>3σ⇔μ>3σ/(1+3σ) → 单期/多期能量账本 → 桥接非恒真反例 → 球腔 f≈0.437c/R、Rs、Q≈(ωμ0/2Rs)(V/A)、U=2P_in/ω、η_c=Q_c/Q → Lean 对应与硬件映射 → 诚实边界）；同步校核 RWA 载波相位约定使包络矩阵/特征模与 Lean 一致。提交 `0cee8f2` 已 push GitHub，型号字样 0 命中，数学分隔符配平。 |
+
+## [2026-12-25] 文档 | free-energy README 公式改 GitHub MathJax + 中文版
+
+| 2026-12-25 | 文档 | 修复 GitHub 公式不渲染并新增中文 README | leo：「公式不符合 GitHub 规范，所有没有成功显示出来，重新排公式」「顺便写一个中文版 readme」。GitHub 原生 MathJax 只认 `$...$` / `$$...$$`，不认 `\(...\)` / `\[...\]`；将 `README.md` 全部 24 个块级公式与 105 处行内公式转换，标题去除公式定界符，另校核 RWA 载波相位约定与 Lean 一致。新增同结构 `README.zh-CN.md`（24 个块级公式、逐节对应中文推导与诚实边界），两版互加语言链接；均无项目树/分支、型号字样 0 命中、定界符全配平。提交 `9b7a125` 已 push GitHub。 |
