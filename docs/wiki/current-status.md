@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-23
+last_confirmed: 2026-12-25
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,13 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-25 session：球形相位共振换能器（PPT-1 几何变体，估算）
+
+- 用户问：项目里的相位共振/能源能不能做成球形、是否更高效，算一下。
+- 结论：PPT-1 是相位参量换能器/判据台，不是已验证能量机器；`PhaseParametricTransducer.lean` 的账本 \(W_{out}\le W_{pump}+\Delta U_{nonEq}\)，平衡态净输出≤泵浦。球形只改变几何/损耗，不改变能量守恒。
+- 估算（R=0.10 m、f≈1.309 GHz、V=4.189 L，表面损耗主导/理想金属/模形因子1）：球 Q≈18.5k，同体积立方≈14.9k、圆柱≈16.2k（球 +24%/+14%）；\(h_{th}=2/Q\) 低 19%/13%。1 W 临界耦合储能 ≈2.4e-10 J（H≈0.30 A/m）；固定 Qc=1000 提取效率球 5.4% < 立方 6.7%。净输出>泵浦需 ΔU_nonEq>0/隐藏输入。
+- 边界：非实测/标定，Q 公式假设表面损耗/无介质/辐射/孔洞/接头；多模/串扰/匹配/粗糙度会抵消增益；未测 θ→μ。产物 `docs/wiki/design-spherical-phase-resonator.md`，index/log 已更新；Lean/代码未改。
 
 ## ★ 2026-12-23 session：修复本地 Git 卡住（lefthook 触发 mathlib 全量编译）
 
