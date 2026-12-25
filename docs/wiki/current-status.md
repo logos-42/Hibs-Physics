@@ -17,7 +17,7 @@ status: current
 - 按 `docs/wiki/design-spherical-phase-resonator.md` 做球形整机 3D（sculta，单位 mm，R=100 mm 铜壳、壁厚 3.5 mm、球心高 140 mm）：上下半球 + 赤道法兰（16 螺栓）、顶部玻璃观察窗 + 黄铜压环、3 个径向端口（下半球 −10°）、内部 Ø100 黄铜谐振环 + 相位波螺旋、内外两对 2ω0 环形调制绕组（铜线螺旋）、PCB 读出环（8 SMD + 4 探针）、相位源陶瓷栈 + 金发射球、底部穿墙套管与线束、底座 + 控制 PCB（真实 A* 布线，pcb_model 复用）。
 - 生成器 `artifacts/phase_parametric_transducer/src/gen_sphere.py`（本地/服务器一致）：输出 `sphere_transducer.sculta`（闭合 1540 部件）、`sphere_transducer_cutaway.sculta`（去掉 +X 半边球壳的剖切，1500 部件）、`sphere_transducer_exploded.sculta`（上半球抬起 90 mm，1524 部件）；sculta lint 无 ERR，仅 THIN_WALL/接触 WARN。
 - 服务器（A100）导出 GLB 并用 Three.js PBR + Playwright 无头 Chromium 渲染 1400×1400 PNG：`sphere_iso.png` / `sphere_front.png` / `sphere_top.png` / `sphere_cutaway_iso.png` / `sphere_cutaway_front.png` / `sphere_exploded_iso.png`；`src/annotate_sphere.py` 生成 `sphere_principle_annotated.png`（中文标注：6 条原理 + 估算 f≈1.31 GHz、Q≈18,500、h_th≈1.08e-4、能量账本边界）。全部产物已复制回本地 `artifacts/phase_parametric_transducer/`（sculta + glb + png）。
-- 铭牌与标注使用通用名（无型号字样），同步发布到 `free-energy` 子仓库（GitHub）。边界不变：几何/渲染示意，未标定 Q/增益/θ→μ，不是已验证能量机器。
+- 铭牌与标注使用通用名（无型号字样），同步发布到 `free-energy` 子仓库（GitHub）。`free-energy/README.md` 已按用户要求去掉项目树/分支，写入 9 节完整数学推导（RWA 包络矩阵、阈值、R_ci、账本、球腔 Q 估算），提交 `0cee8f2`。边界不变：几何/渲染示意，未标定 Q/增益/θ→μ，不是已验证能量机器。
 
 ## ★ 2026-12-25 session：球形相位共振换能器（PPT-1 几何变体，估算）
 
