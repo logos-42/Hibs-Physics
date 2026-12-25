@@ -787,3 +787,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-25] 文档 | free-energy README 公式改 GitHub MathJax + 中文版
 
 | 2026-12-25 | 文档 | 修复 GitHub 公式不渲染并新增中文 README | leo：「公式不符合 GitHub 规范，所有没有成功显示出来，重新排公式」「顺便写一个中文版 readme」。GitHub 原生 MathJax 只认 `$...$` / `$$...$$`，不认 `\(...\)` / `\[...\]`；将 `README.md` 全部 24 个块级公式与 105 处行内公式转换，标题去除公式定界符，另校核 RWA 载波相位约定与 Lean 一致。新增同结构 `README.zh-CN.md`（24 个块级公式、逐节对应中文推导与诚实边界），两版互加语言链接；均无项目树/分支、型号字样 0 命中、定界符全配平。提交 `9b7a125` 已 push GitHub。 |
+
+## [2026-12-25] 文档 | free-energy README 公式改为 GitHub 安全 MathJax 子集
+
+| 2026-12-25 | 文档 | 按 GitHub 报错重排两份 README 的公式为安全子集 | leo 贴出 GitHub 渲染报错 `The following macros are not allowed: operatorname`，并指出公式未显示。根因：GitHub MathJax 禁用 `\operatorname` 等宏，且 `A^*`、`\,`、`\;`、`\!` 在部分渲染管线中被吞。将 `README.md` 与 `README.zh-CN.md` 全部公式统一改为 `$...$` / `$$...$$` + 安全基础命令：`\operatorname{Re}`→`\mathrm{Re}`、`A^*`→`A^{\ast}`、`\tfrac`→`\frac`、`\boxed`/`\text`/`\rm`/`\begin{pmatrix}`/`\underbrace`/`\bigl`/`\left` 全部去掉，包络矩阵改为两条标量方程，共振项用下标 `_{\mathrm{resonant}}` 表示，清除所有 `\,`/`\;`/`\!`/`\quad`/`\qquad` 与公式块内空行。校验：两份各 24 个 `$$` 块，公式命令全在白名单内，定界符配平，型号字样 0。提交 `a1b4327` 已 push GitHub。 |
